@@ -1,47 +1,35 @@
 export const profile = {
   name: "Didar Ali",
-  firstName: "Didar",
-  title: "Junior Data Scientist | Machine Learning | Data Analytics",
-  roleLine: "Data Analyst · AI/ML Engineer",
+  roleLine: "Data Analysis · AI/ML Engineering · Python Development",
   location: "Rawalpindi, Pakistan",
-  locationNote: "open to relocation",
   email: "didarali1129@gmail.com",
   phone: "+92 342 0032958",
   github: "https://github.com/didar-ali-deed",
   linkedin: "https://linkedin.com/in/didar-ali-deed",
-  photo: "/Deed.png",
-  resume: "/Didar_Ali_Data_Analyst.pdf",
+  photo: "/profile/portrait.png",
+  resumes: [
+    {
+      label: "Data Analyst CV",
+      href: "/resumes/Didar_Ali_Data_Analyst_Resume.pdf",
+    },
+    {
+      label: "AI/ML Engineer CV",
+      href: "/resumes/Didar_Ali_AI_ML_Engineer_Resume.pdf",
+    },
+    {
+      label: "Python Developer CV",
+      href: "/resumes/Didar_Ali_Python_Software_Engineer_CV.pdf",
+    },
+  ],
   summary:
-    "Data analyst and AI/ML builder with a Computer Systems Engineering background and hands-on experience turning messy data and research ideas into useful systems. I work across Python, SQL, dashboards, machine learning, computer vision, OCR, and production AI workflows — with a focus on making the result clear, testable, and ready to use.",
-  tagline: "Turning raw data into decisions and models into useful tools.",
+    "I am a Computer Systems Engineering graduate from UET Peshawar, working across data analysis, AI/ML engineering, and Python development. My experience includes OCR and identity-verification workflows at Xflow Research, published research in speech emotion recognition, and projects in business analytics, NLP, and backend development. I use Python, SQL, and machine learning to turn raw data into clear insights and working applications, with a focus on data quality, careful evaluation, and maintainable code.",
   availability: "Available for opportunities",
   heroStats: [
-    { value: "~79%", label: "SER accuracy" },
-    { value: "1M", label: "cleaned taxi trips" },
-    { value: "2025", label: "published research" },
+    { value: "1M", label: "validated taxi trips" },
+    { value: "93.66%", label: "BERT test accuracy" },
+    { value: "10 stages", label: "identity workflow" },
   ],
 };
-
-export const focusAreas = [
-  {
-    eyebrow: "DATA ANALYSIS",
-    title: "From raw tables to decisions.",
-    copy: "I clean, model, query, and visualize data so patterns become clear enough to support a real decision.",
-    tags: ["SQL", "Pandas", "Power BI"],
-  },
-  {
-    eyebrow: "AI / ML ENGINEERING",
-    title: "From models to usable systems.",
-    copy: "I connect machine-learning ideas to practical interfaces, APIs, validation steps, and end-to-end workflows.",
-    tags: ["PyTorch", "Transformers", "FastAPI"],
-  },
-  {
-    eyebrow: "DELIVERY",
-    title: "Clear, testable, production-minded.",
-    copy: "I care about the layer around the model: reproducible pipelines, readable outputs, and tools people can actually use.",
-    tags: ["Docker", "Git", "Linux"],
-  },
-];
 
 export const experience = [
   {
@@ -50,12 +38,15 @@ export const experience = [
     location: "Islamabad",
     period: "Feb 2026 – May 2026",
     points: [
-      "Built OCR, computer-vision, and identity-verification pipelines.",
-      "Worked with NFC e-passport chip reading and document intelligence workflows.",
-      "Tested and validated multi-stage AI pipelines for production use cases.",
+      "Built OCR pipelines for ID cards and passports with field-level validation.",
+      "Developed face-recognition and anti-spoofing workflows for identity verification, and integrated NFC e-passport chip reading.",
+      "Connected OCR, MRZ parsing, NFC, and verification logic in multi-stage backend workflows; tested and debugged the pipeline with Git and SDLC practices.",
     ],
   },
 ];
+
+export type Discipline =
+  "Data Analysis" | "AI/ML Engineering" | "Python Development";
 
 export type Project = {
   number: string;
@@ -67,122 +58,176 @@ export type Project = {
   bullets: string[];
   image?: string;
   imageLabel?: string;
-  gallery?: string[];
   metrics?: string[];
+  disciplines: Discipline[];
   repository?: string;
   demo?: string;
+  demoNote?: string;
 };
 
 export const projects: Project[] = [
   {
     number: "01",
     title: "NYC Taxi Pulse",
-    type: "Data Analytics · Business Intelligence",
-    description: "An end-to-end analytics project turning public NYC TLC Yellow Taxi records into decision-ready demand, revenue, zone, and traffic insights.",
-    impact: "1M cleaned trips · $27.30M recorded revenue",
+    type: "Data Analysis · Business Intelligence",
+    disciplines: ["Data Analysis"],
+    description:
+      "An end-to-end Python, SQL, and Power BI analysis of public NYC TLC Yellow Taxi trips, covering demand, revenue, pickup zones, and time patterns.",
+    impact: "1M validated trips · $27.30M recorded revenue",
     tags: ["Python", "SQL", "SQLite", "Power BI"],
-    image: "/nyc-taxi-pulse/overview.png",
+    image: "/projects/nyc-taxi-analytics.png",
     imageLabel: "POWER BI / ANALYTICS",
-    gallery: ["/nyc-taxi-pulse/geography.png", "/nyc-taxi-pulse/time-patterns.png", "/nyc-taxi-pulse/demand-heatmap.png"],
-    metrics: ["18:00 busiest pickup hour", "JFK: 49,673 trips", "12.37 mph average speed"],
+    metrics: [
+      "18:00 peak · 71,329 trips",
+      "JFK · 49,673 pickups",
+      "Card-trip recorded tips · 25.21% average",
+    ],
     repository: "https://github.com/didar-ali-deed/nyc-taxi-pulse",
     bullets: [
       "Built a reproducible workflow from public TLC Parquet ingestion through pandas/NumPy cleaning, SQLite modeling, analytical SQL, and dashboard design.",
       "Retained 1,000,000 cleaned trips from January 1 through February 28, 2023 after validation and filtering.",
-      "Found that 18:00 was the busiest pickup hour with 71,329 trips and that JFK Airport led pickup volume with 49,673 trips.",
-      "Created Python visualizations and a three-page Power BI report covering overview, geography, and time patterns.",
+      "Found that 18:00 was the busiest pickup hour with 71,329 trips; JFK Airport led pickup volume with 49,673 trips and $3.90M in recorded revenue.",
+      "Built a Streamlit dashboard, Python visualizations, and a Power BI report specification for demand, revenue, geography, and time patterns.",
     ],
   },
   {
     number: "02",
-    title: "Speech Emotion Recognition System",
-    type: "Research · Audio ML",
-    description: "A transformer-based pipeline that recognizes emotion from speech and turns raw audio into meaningful vocal sentiment signals.",
-    impact: "~79% accuracy · Published research",
-    tags: ["Wav2Vec2", "Transformers", "Signal Processing"],
-    image: "/projects/speech-training-curves.png",
-    imageLabel: "RESEARCH / TRAINING",
-    gallery: ["/projects/speech-class-metrics.png"],
-    repository: "https://github.com/didar-ali-deed/Vocal-Sentiment-Transformer-Based-Speech-Emotion-Recognition",
+    title: "NovaCart E-Commerce Analytics",
+    type: "Data Analysis · Business Intelligence",
+    disciplines: ["Data Analysis"],
+    description:
+      "A synthetic e-commerce case study that combines data cleaning, 25 SQLite business queries, and a four-page Power BI report for sales, profitability, customers, returns, and operations.",
+    impact: "$16.44M revenue · 29.98% profit margin",
+    tags: ["Python", "Pandas", "SQLite", "Power BI", "DAX"],
+    image: "/projects/novacart-ecommerce-analytics.png",
+    imageLabel: "POWER BI / E-COMMERCE",
+    repository:
+      "https://github.com/didar-ali-deed/novacart-ecommerce-analytics",
+    metrics: ["$16.44M revenue", "$4.93M profit", "7.07% return rate"],
     bullets: [
-      "Built an end-to-end speech emotion recognition pipeline around Wav2Vec2.",
-      "Applied signal processing and transformer fine-tuning to audio inputs.",
-      "Achieved ~79% accuracy and published the work in VFAST Transactions 2025.",
+      "Audited, cleaned, and validated six raw CSV tables with Pandas, then modeled the data in SQLite and wrote 25 business queries.",
+      "Built a four-page Power BI dashboard with a relational model, DAX measures, and Power Query transformations.",
+      "Reported $16.44M revenue, $4.93M profit, 29.98% margin, and 7.07% returns; the figures come from synthetic case-study data.",
     ],
   },
   {
     number: "03",
-    title: "Identity Verification & Document Intelligence",
-    type: "Computer Vision · Automation",
-    description: "A multi-stage workflow for extracting, verifying, and validating identity data from documents and NFC e-passports.",
-    impact: "OCR + CV + NFC validation pipeline",
-    tags: ["OCR", "Computer Vision", "NFC", "Data Validation"],
-    image: "/projects/idv-pipeline.svg",
-    imageLabel: "OCR / IDENTITY PIPELINE",
+    title: "Identity Verification System",
+    type: "Python Backend · AI Engineering",
+    disciplines: ["AI/ML Engineering", "Python Development"],
+    description:
+      "A KYC workflow that combines document and biometric checks, weighted identity scoring, decision rules, and an auditable review process.",
+    impact: "10 pipeline stages · 9 PostgreSQL tables",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "OCR"],
+    image: "/projects/identity-verification.png",
+    imageLabel: "KYC / DOCUMENT INTELLIGENCE",
+    repository:
+      "https://github.com/didar-ali-deed/Identity-Verification-System",
+    metrics: [
+      "10 verification stages",
+      "5-channel weighted score",
+      "11 hard-rule overrides",
+    ],
     bullets: [
-      "Designed OCR and computer-vision steps for document understanding.",
-      "Worked with NFC e-passport chip reading as part of identity verification.",
-      "Tested multi-stage validation flows for consistency and reliability.",
+      "Built a FastAPI pipeline for MRZ/VIZ extraction and normalization, cross-validation, liveness checks, duplicate detection, watchlist screening, and decisioning.",
+      "Implemented asynchronous processing with Redis and Celery, JWT authentication, and nine PostgreSQL tables for immutable stage results and audit logs.",
+      "Delivered a React admin dashboard with stage evidence and score charts; packaged the service with Docker Compose and Nginx and configured GitHub Actions CI/CD.",
     ],
   },
   {
     number: "04",
-    title: "AI Health Super App",
-    type: "Applied ML · Dashboard",
-    description: "A Streamlit health diagnostics platform with secure login, prediction history, and three model pathways for diabetes, Parkinson’s disease, and pneumonia.",
-    impact: "3 model pathways · reported ~88–92% accuracy",
-    tags: ["XGBoost", "TensorFlow/Keras", "Librosa", "Streamlit"],
-    image: "/projects/health-ai.svg",
-    imageLabel: "ML / HEALTHCARE AI",
-    repository: "https://github.com/didar-ali-deed/health-ai-super-app",
-    demo: "https://health-ai-super-app-deed.streamlit.app",
-    metrics: ["Diabetes · ~88%", "Parkinson’s · ~91%", "Pneumonia · ~92%"],
+    title: "Face Recognition & Liveness Service",
+    type: "Computer Vision · Python API",
+    disciplines: ["AI/ML Engineering", "Python Development"],
+    description:
+      "A KYC-oriented vision service for face detection, face matching, liveness checks, and comparing a selfie with the portrait stored on an e-passport chip.",
+    impact: "Face matching · Anti-spoofing · NFC DG2",
+    tags: ["Python", "FastAPI", "MTCNN", "InceptionResNetV1", "OpenCV"],
+    image: "/projects/face-recognition-liveness.png",
+    imageLabel: "FACE MATCHING / LIVENESS",
+    metrics: ["Face detection", "Face matching", "37 tests documented"],
     bullets: [
-      "Built three prediction pathways: XGBoost for diabetes, a Keras DNN for Parkinson’s, and a TensorFlow CNN for pneumonia X-rays.",
-      "Added secure login and prediction-history tracking with SQLite-backed application flows.",
-      "Connected model outputs to a routed Streamlit experience with custom styling and supporting privacy/contact pages.",
+      "Built face detection and matching with MTCNN and InceptionResNetV1/VGGFace2.",
+      "Combined anti-spoofing checks for liveness detection and added NFC e-passport DG2 face-image decoding for document-to-selfie comparison.",
+      "Documented automated coverage for vision modules, validation, and API behavior.",
     ],
   },
   {
     number: "05",
-    title: "BERT Sentiment Analysis",
-    type: "NLP · Full-stack ML",
-    description: "A fine-tuned language model served through a FastAPI backend with a React frontend for exploring sentiment predictions.",
-    impact: "Model-to-interface NLP workflow",
-    tags: ["BERT", "FastAPI", "React", "NLP"],
-    image: "/projects/sentiment-ui.png",
-    imageLabel: "NLP / PRODUCT UI",
-    gallery: ["/projects/bert-class-distribution.png"],
+    title: "Speech Emotion Recognition",
+    type: "Published Research · Audio ML",
+    disciplines: ["AI/ML Engineering"],
+    description:
+      "A Wav2Vec2-based audio ML pipeline trained on RAVDESS and TESS to classify emotion from speech, with noise-robust evaluation and deployable inference.",
+    impact: "79.01% accuracy · Published in 2025",
+    tags: ["Python", "PyTorch", "Wav2Vec2", "Librosa", "Transformers"],
+    image: "/projects/speech-emotion-recognition.png",
+    imageLabel: "WAV2VEC2 / AUDIO ML",
+    repository: "https://github.com/didar-ali-deed/Vocal-Sentiment-SER",
+    metrics: ["79.01% accuracy", "RAVDESS + TESS", "Noise-robust evaluation"],
     bullets: [
-      "Fine-tuned BERT for sentiment analysis.",
-      "Exposed inference through a FastAPI backend.",
-      "Built a React frontend to make the prediction workflow accessible.",
+      "Built audio preprocessing, batched feature extraction, Wav2Vec2 fine-tuning, validation monitoring, and model evaluation.",
+      "Used noise augmentation and tested performance under environmental noise; the published study reports 79.01% accuracy.",
+      "Published as “Vocal Sentiments: Transformer-Based Speech Emotion Recognition” in VFAST Transactions on Software Engineering (2025).",
     ],
   },
   {
     number: "06",
-    title: "Sentiment Intelligence Lab",
-    type: "NLP · Applied ML Interface",
-    description: "A focused sentiment-analysis workspace for scoring individual text and exploring batch insights through a production-style DistilBERT inference workflow.",
-    impact: "Single inference · Batch insights · Model card",
-    tags: ["DistilBERT", "NLP", "Python", "API"],
-    image: "/projects/sentiment-lab.svg",
-    imageLabel: "DISTILBERT / NLP APP",
-    repository: "https://github.com/didar-ali-deed/sentiment-analysis-app",
-    metrics: ["Single inference", "Batch insights", "Confidence metadata"],
+    title: "AI Health Super App",
+    type: "Applied ML · Python Application",
+    disciplines: ["AI/ML Engineering", "Python Development"],
+    description:
+      "A multi-model health screening demo with separate prediction workflows for tabular data, voice features, and chest X-ray images, plus login and prediction history.",
+    impact: "3 model pathways · reported 88–92% accuracy",
+    tags: ["Python", "XGBoost", "TensorFlow", "Keras", "Streamlit", "SQLite"],
+    image: "/projects/health-ai-super-app.png",
+    imageLabel: "ML / HEALTHCARE AI",
+    repository: "https://github.com/didar-ali-deed/health-ai-super-app",
+    demo: "https://health-ai-super-app-deed.streamlit.app",
+    demoNote:
+      "The Streamlit demo may need a moment to wake up after inactivity.",
+    metrics: ["Diabetes · ~88%", "Parkinson’s · ~91%", "Pneumonia · ~92%"],
     bullets: [
-      "Designed a dark, focused interface for analyzing individual text inputs with a clear output state.",
-      "Added a batch-insights workspace for profiling a small text dataset alongside single-text analysis.",
-      "Presented confidence and token-level metadata around a DistilBERT API workflow.",
+      "Built three reported model pathways: XGBoost for diabetes, a deep neural network for Parkinson’s screening, and a CNN for pneumonia X-rays.",
+      "Added authentication, SQLite-backed user records, prediction history, and a Streamlit interface; extended the application with a FastAPI web experience.",
+      "The reported model accuracies are approximately 88% for diabetes, 91% for Parkinson’s, and 92% for pneumonia.",
     ],
   },
   {
     number: "07",
+    title: "Sentiment Analysis Lab",
+    type: "NLP · Full-stack ML",
+    disciplines: ["AI/ML Engineering", "Python Development"],
+    description:
+      "A combined sentiment-analysis project covering fine-tuned BERT inference through FastAPI and React, plus a lightweight DistilBERT web app with single-text and batch analysis.",
+    impact: "93.66% BERT test accuracy · Lightweight ONNX inference",
+    tags: ["BERT", "DistilBERT", "FastAPI", "Flask", "React", "ONNX Runtime"],
+    image: "/projects/sentiment-intelligence-lab.png",
+    imageLabel: "SENTIMENT ANALYSIS / NLP APP",
+    repository: "https://github.com/didar-ali-deed/sentiment-analysis-app",
+    metrics: [
+      "93.66% BERT test accuracy",
+      "Single-text inference",
+      "Batch sentiment insights",
+    ],
+    bullets: [
+      "Fine-tuned bert-base-uncased on IMDb, reporting 93.66% test accuracy and F1-score.",
+      "Built a FastAPI inference workflow with a React interface for sentiment predictions and confidence visualization.",
+      "Also served a DistilBERT SST-2 model through a Flask REST app using ONNX Runtime; the CV reports reducing its dependency footprint from about 700 MB to about 10 MB.",
+      "The Sentiment Lab interface supports individual text scoring, batch insights, confidence metadata, and a model card.",
+    ],
+  },
+  {
+    number: "08",
     title: "Multi-Source Job Data Scraper",
     type: "Data Engineering · Automation",
-    description: "A Python and Playwright collection pipeline that brings job listings together and keeps the final dataset clean and useful.",
-    impact: "Automated collection with dedup logic",
+    disciplines: ["Python Development"],
+    description:
+      "A Python and Playwright collection pipeline that brings job listings together and keeps the final dataset clean and useful.",
+    impact: "Automated collection · Deduplicated records",
     tags: ["Python", "Playwright", "Data Pipelines", "Deduplication"],
+    image: "/projects/job-data-scraper.png",
+    imageLabel: "WEB SCRAPING / DATA PIPELINE",
     bullets: [
       "Built a Python/Playwright pipeline for collecting job data from multiple sources.",
       "Added deduplication logic to reduce repeated listings.",
@@ -192,10 +237,73 @@ export const projects: Project[] = [
 ];
 
 export const skillGroups = [
-  { label: "Languages", icon: "code", items: ["Python", "SQL", "C++", "C", "Bash"] },
-  { label: "ML / AI", icon: "brain", items: ["PyTorch", "TensorFlow", "Scikit-learn", "Transformers", "NLP", "RAG", "Computer Vision", "OCR"] },
-  { label: "Data", icon: "chart", items: ["Pandas", "NumPy", "Power BI", "Matplotlib", "Seaborn"] },
-  { label: "Tools", icon: "tool", items: ["Docker", "FastAPI", "Git", "Linux", "Streamlit"] },
+  {
+    label: "Data Analysis",
+    icon: "chart",
+    items: [
+      "SQL",
+      "Pandas",
+      "NumPy",
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Excel",
+      "SQLite",
+      "PostgreSQL",
+      "Matplotlib",
+      "Seaborn",
+    ],
+  },
+  {
+    label: "AI / Machine Learning",
+    icon: "brain",
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "Keras",
+      "Scikit-learn",
+      "XGBoost",
+      "Transformers",
+      "BERT",
+      "Wav2Vec2",
+      "Librosa",
+      "OpenCV",
+      "OCR",
+      "MTCNN",
+      "DeepFace",
+    ],
+  },
+  {
+    label: "Python Engineering",
+    icon: "tool",
+    items: [
+      "FastAPI",
+      "Flask",
+      "REST APIs",
+      "SQLAlchemy",
+      "Alembic",
+      "Celery",
+      "Redis",
+      "ONNX Runtime",
+    ],
+  },
+  {
+    label: "Languages & Delivery",
+    icon: "code",
+    items: [
+      "Python",
+      "SQL",
+      "TypeScript",
+      "React",
+      "C",
+      "C++",
+      "Bash",
+      "Docker",
+      "GitHub Actions",
+      "Linux",
+      "Nginx",
+    ],
+  },
 ];
 
 export const education = {
@@ -206,21 +314,38 @@ export const education = {
 };
 
 export const certifications = [
-  "Google Data Analytics Professional Certificate",
-  "Google Cybersecurity Professional Certificate",
+  {
+    title: "Google Data Analytics Professional Certificate",
+    provider: "Google · Coursera",
+    date: "November 2024",
+    image: "/certifications/google-data-analytics.jpg",
+  },
+  {
+    title: "Google Cybersecurity Professional Certificate",
+    provider: "Google · Coursera",
+    date: "September 2024",
+    image: "/certifications/google-cybersecurity.jpg",
+  },
+  {
+    title: "AI Python for Beginners",
+    provider: "DeepLearning.AI",
+    date: "Course completion",
+  },
 ];
 
 export const publication = {
   title: "Vocal Sentiments: Transformer-Based Speech Emotion Recognition",
   publisher: "VFAST Transactions on Software Engineering",
   year: "2025",
-  description: "Published research on using transformer-based speech representations to identify emotional signals in voice.",
+  url: "https://www.vfast.org/journals/index.php/VTSE/article/view/2174",
+  description:
+    "Published research on using transformer-based speech representations to identify emotional signals in voice.",
 };
 
 export const navItems = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

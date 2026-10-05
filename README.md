@@ -1,42 +1,44 @@
-# Didar Ali — Developer Portfolio
+# Didar Ali — Portfolio
 
-A responsive portfolio for Didar Ali, a Junior Data Scientist / AI-ML Engineer. Built with Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion.
+A portfolio covering data analysis, AI/ML engineering, and Python development. Built with Next.js 15, React, TypeScript, and plain CSS.
 
-## Local setup
+## Run locally
 
-Requirements: Node.js 18.17+ and npm.
+Use Node.js 20.9 or newer and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Edit the content
-
-All profile content lives in [`data.ts`](./data.ts): contact details, experience, projects, skills, education, certifications, and publication information. The layout and interactions are in `app/page.tsx`.
-
-The supplied portrait and resume are served from `public/Deed.png` and `public/Didar_Ali_Data_Analyst.pdf`. Update their paths in `data.ts` if you replace either asset.
-
-The portfolio presents two connected tracks: data analysis (SQL, Python, Power BI, and decision-ready reporting) and AI/ML engineering (model workflows, computer vision, NLP, audio ML, APIs, and applied dashboards). The Health AI Super App card includes links to its [repository](https://github.com/didar-ali-deed/health-ai-super-app) and [live demo](https://health-ai-super-app-deed.streamlit.app).
-
-The contact form opens a pre-filled email in the visitor’s default mail app using `mailto:`. No third-party form service is required.
-
-## Deploy to Vercel
-
-1. Push this folder to a GitHub, GitLab, or Bitbucket repository.
-2. Import the repository at [vercel.com/new](https://vercel.com/new).
-3. Keep the detected framework as **Next.js** and click **Deploy**.
-
-Vercel detects the build settings automatically. There are no required environment variables.
-
-For production social image URLs, optionally add `NEXT_PUBLIC_SITE_URL` in Vercel project settings, for example `https://your-domain.com`. The app falls back to `http://localhost:3000` locally.
-
-## Available scripts
+Open the local URL printed in the terminal (normally `http://localhost:3000`). Next.js selects another port if that one is occupied.
 
 ```bash
-npm run dev      # Start the development server
-npm run build    # Create a production build
-npm run start    # Serve the production build
+npm run typecheck   # Check TypeScript
+npm run build       # Create the production build
+npm start           # Serve that build
+npm audit           # Check dependency advisories
 ```
+
+## Edit the portfolio
+
+- `data.ts`: biography, three downloadable CVs, experience, all eight projects, skills, education, certifications, and publication.
+- `app/page.tsx`: page sections, theme switch, project filters, native project dialogs, and contact form.
+- `app/globals.css`: theme tokens, typography, component styles, and responsive layouts.
+- `app/layout.tsx`, `app/opengraph-image.tsx`, `app/icon.svg`: metadata, social preview, and browser icon.
+- `public/profile/`, `public/resumes/`, `public/projects/`, `public/certifications/`: assets served by the site.
+- `docs/ASSETS.md`: asset inventory and optional content still needed.
+
+The default theme uses charcoal, slate, soft white, and blue. Visitors can switch to light mode; their choice is saved in browser storage. Projects use three columns from 1024px, two from 640px, and one on smaller screens. Project details support keyboard navigation, Escape to close, and focus restoration.
+
+The contact form creates a `mailto:` draft in the visitor's email application. The visitor sends it from there; the site has no email delivery service.
+
+## Content notes
+
+The portfolio retains projects from the Data Analyst, AI/ML Engineer, and Python Developer CVs, plus the existing job scraper project. BERT and DistilBERT work appears together in Sentiment Analysis Lab. NovaCart figures use synthetic case-study data. Model results are attributed to the corresponding project and are not interchangeable benchmarks.
+
+## Deployment
+
+Import the repository into Vercel using the Next.js framework preset, or run the production build on a supported Node.js host. Set `NEXT_PUBLIC_SITE_URL` to the final public URL before building so social previews use the correct domain. The local fallback is `http://localhost:3000`.
+
+Next.js is pinned to the reviewed 15.5.27 release. A scoped PostCSS 8.5.29 override fixes advisories in its transitive CSS processor; recheck the override and `npm audit` when upgrading the framework. Temporary audit tools, browser screenshots, build output, and TypeScript caches are not committed.
