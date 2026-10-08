@@ -111,6 +111,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    number: "09",
+    title: "UCI Retail Observatory",
+    type: "Data Analytics / Machine Learning / Power BI",
+    disciplines: ["Data Analysis", "AI/ML Engineering", 'Python Development'],
+    description:
+      "A 25-stage Python and SQL pipeline for historical UCI retail data, " +
+      "with data validation, business analysis, next-day sales forecasting, " +
+      "and a three-page Power BI report.",
+    impact: "1.04M accepted rows / 8.1% lower holdout MAE vs baseline",
+    tags: ["Python", "Pandas", "SQL", "scikit-learn", "Power BI"],
+    image: "/projects/uci-retail-observatory.png",
+    imageLabel: "POWER BI / EXECUTIVE OVERVIEW",
+    repository:
+      "https://github.com/didar-ali-deed/advanced-data-analytics-ml-pipeline",
+    metrics: [
+      "1,044,843 accepted source rows",
+      "GBP 20.53M recorded gross sales",
+      "142-day historical holdout",
+    ],
+    bullets: [
+      "Processed 1,067,371 source rows through 25 stages, retaining " +
+      "1,044,843 and quarantining 22,528.",
+      "Built relational tables, 22 business SQL queries, statistical " +
+      "analyses, and three completed Power BI report pages.",
+      "Compared next-day forecasting models with chronological splits " +
+      "and expanding-window cross-validation.",
+      "Selected Ridge regression: holdout MAE GBP 11,275.68, " +
+      "8.1% below the same-weekday baseline over 142 days. " +
+      "This historical evaluation does not establish future performance.",
+      "Used Daqing Chen's UCI Online Retail II dataset (CC BY 4.0). " +
+      "Source and attribution: https://doi.org/10.24432/C5CG6D.",
+    ],
+  },
+  {
     number: "03",
     title: "Identity Verification System",
     type: "Python Backend · AI Engineering",
@@ -234,6 +268,7 @@ export const projects: Project[] = [
       "Structured scraped records into a more consistent dataset for analysis.",
     ],
   },
+
 ];
 
 export const skillGroups = [
