@@ -26,7 +26,7 @@ export default function Image() {
           display: "flex",
           alignItems: "center",
           gap: 18,
-          color: "#60A5FA",
+          color: "#0069e9",
           fontSize: 28,
           letterSpacing: 4,
         }}

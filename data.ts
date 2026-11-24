@@ -21,8 +21,12 @@ export const profile = {
       href: "/resumes/Didar_Ali_Python_Software_Engineer_CV.pdf",
     },
   ],
-  summary:
-    "I am a Computer Systems Engineering graduate from UET Peshawar, working across data analysis, AI/ML engineering, and Python development. My experience includes OCR and identity-verification workflows at Xflow Research, published research in speech emotion recognition, and projects in business analytics, NLP, and backend development. I use Python, SQL, and machine learning to turn raw data into clear insights and working applications, with a focus on data quality, careful evaluation, and maintainable code.",
+  summary: [
+    "I am a Computer Systems Engineering graduate from the University of Engineering and Technology (UET), Peshawar, with a strong interest in building practical solutions through data, artificial intelligence, and software engineering.",
+    "My professional experience includes working as an AI Engineer at Xflow Research, where I contributed to OCR-based document processing, identity verification, face recognition, anti-spoofing, and e-passport verification workflows. Alongside my industry experience, I have published research in Speech Emotion Recognition using Wav2Vec2 and developed projects involving machine learning, business intelligence, data analytics, NLP, and backend development.",
+    "I primarily work with Python and SQL, along with tools and frameworks such as Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, Power BI, FastAPI, and Docker. My interests span the complete journey from data collection and preprocessing to analysis, model development, evaluation, and application deployment.",
+    "I enjoy solving technical problems, exploring new technologies, and translating complex requirements into reliable, practical solutions. I am continuously developing my expertise across data analytics, AI/ML, and Python-based application development, with a focus on writing clean code, maintaining data quality, and building solutions that deliver measurable value.",
+  ],
   availability: "Available for opportunities",
   heroStats: [
     { value: "1M", label: "validated taxi trips" },

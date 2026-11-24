@@ -455,8 +455,8 @@ export default function Home() {
     projectFilter === "All work"
       ? projects
       : projects.filter((project) =>
-          project.disciplines.includes(projectFilter as Discipline),
-        );
+        project.disciplines.includes(projectFilter as Discipline),
+      );
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -525,8 +525,8 @@ export default function Home() {
                   filter === "All work"
                     ? projects.length
                     : projects.filter((project) =>
-                        project.disciplines.includes(filter as Discipline),
-                      ).length;
+                      project.disciplines.includes(filter as Discipline),
+                    ).length;
                 return (
                   <button
                     key={filter}
