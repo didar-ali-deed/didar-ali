@@ -19,15 +19,47 @@ const mono = IBM_Plex_Mono({
 });
 
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://didar-ali.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://didar-ali.vercel.app"
 ).replace(/\/+$/, "");
 
 const siteName = "Didar Ali";
+
 const siteTitle =
-  "Didar Ali | Data Analyst, AI/ML Engineer & Python Developer";
+  "Didar Ali | AI Engineer, Data Analyst & Python Developer";
 
 const siteDescription =
-  "Didar Ali is a Computer Systems Engineering graduate working across data analytics, applied AI/ML, and Python development. Explore projects in machine learning, NLP, computer vision, data engineering, and backend development.";
+  "Official portfolio of Didar Ali, Computer Systems Engineering graduate from UET Peshawar. Explore AI/ML engineering, data analytics, Python development, machine learning projects and published research.";
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${siteUrl}/#person`,
+  name: "Didar Ali",
+  url: siteUrl,
+  image: `${siteUrl}/profile/portrait.png`,
+  jobTitle: "AI Engineer, Data Analyst & Python Developer",
+  description: siteDescription,
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Engineering and Technology, Peshawar",
+  },
+  knowsAbout: [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data Analytics",
+    "Python Programming",
+    "Deep Learning",
+    "Natural Language Processing",
+    "Computer Vision",
+    "Business Intelligence",
+    "Data Engineering",
+  ],
+  sameAs: [
+    "https://www.linkedin.com/in/didar-ali-deed/",
+    "https://github.com/didar-ali-deed",
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,29 +75,6 @@ export const metadata: Metadata = {
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
   publisher: siteName,
-
-  keywords: [
-    "Didar Ali",
-    "Didar Ali Portfolio",
-    "Data Analyst",
-    "Data Analytics",
-    "AI Engineer",
-    "AI/ML Engineer",
-    "Machine Learning Engineer",
-    "Python Developer",
-    "Data Engineer",
-    "Business Intelligence",
-    "Power BI",
-    "SQL",
-    "Python",
-    "FastAPI",
-    "Deep Learning",
-    "Natural Language Processing",
-    "Computer Vision",
-    "Pakistan",
-  ],
-
-  category: "technology",
 
   alternates: {
     canonical: "/",
@@ -95,7 +104,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Didar Ali — Data Analyst, AI/ML Engineer and Python Developer",
+        alt: "Didar Ali - AI Engineer, Data Analyst and Python Developer",
       },
     ],
   },
@@ -136,6 +145,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+          }}
+        />
+
         <script
           dangerouslySetInnerHTML={{
             __html: `
