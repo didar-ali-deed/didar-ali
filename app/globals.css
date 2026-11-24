@@ -1488,3 +1488,547 @@ html {
     animation: none;
   }
 }
+
+/* ============================================================
+   Professional refinement layer
+   Keeps the existing component class names and markup intact.
+   Spacing and type scale are fluid; px is retained only for
+   hairline borders, grid lines, and media-query breakpoints.
+   ============================================================ */
+
+:root {
+  /* Consistent spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* More restrained, premium dark palette */
+  --background: #090b10;
+  --surface: #10141c;
+  --surface-2: #171d28;
+  --heading: #f3f6fb;
+  --text: #c6ceda;
+  --secondary: #929eae;
+  --line: #202a38;
+  --line-strong: #2d3a4b;
+  --accent: #48dfc1;
+  --accent-2: #8b9cff;
+  --accent-soft: rgb(72 223 193 / 0.1);
+  --cta: #48dfc1;
+  --cta-hover: #70ecd2;
+  --tiny-accent: #48dfc1;
+  --glow: rgb(72 223 193 / 0.08);
+
+  /* Consistent component geometry */
+  --r-sm: 0.375rem;
+  --r-md: 0.625rem;
+  --r-lg: 0.875rem;
+  --r-xl: 1.125rem;
+
+  --content-width: 75rem;
+  --reading-width: 44rem;
+  --section-space: clamp(4rem, 7vw, 6.5rem);
+  --card-padding: clamp(1.125rem, 2vw, 1.5rem);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.18),
+    0 14px 36px -24px rgb(0 0 0 / 0.7);
+}
+
+html {
+  scroll-padding-top: 5rem;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-width: 20rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+}
+
+h3 {
+  font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+}
+
+p {
+  max-width: 72ch;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--content-width));
+  max-width: var(--content-width);
+  padding-inline: 0;
+}
+
+.section-wrap {
+  padding-block: var(--section-space);
+}
+
+.section-intro {
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section-copy {
+  max-width: var(--reading-width);
+  font-size: 0.975rem;
+  line-height: 1.8;
+}
+
+.eyebrow {
+  gap: 0.625rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+}
+
+.site-header {
+  background: rgb(9 11 16 / 0.82);
+  border-bottom-color: rgb(255 255 255 / 0.07);
+}
+
+.header-content {
+  min-height: 4.25rem;
+  height: auto;
+}
+
+.brand-mark {
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.nav-link {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--r-sm);
+  font-size: 0.8125rem;
+}
+
+.icon-button {
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: var(--r-md);
+}
+
+.header-cta {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--r-md);
+}
+
+.hero-section {
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero-layout {
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.hero-title {
+  max-width: 15ch;
+  font-size: clamp(2.65rem, 5.5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.hero-summary {
+  max-width: 39rem;
+  font-size: 1.025rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  gap: 0.75rem;
+  margin-top: 1.875rem;
+}
+
+.button {
+  min-height: 2.875rem;
+  padding: 0.7rem 1.125rem;
+  border-radius: var(--r-md);
+  font-size: 0.8125rem;
+}
+
+.button-primary {
+  box-shadow: 0 5px 18px -10px color-mix(in srgb, var(--cta) 65%, transparent);
+}
+
+.button-primary:hover {
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--cta) 75%, transparent);
+}
+
+.portrait-card,
+.experience-card,
+.project-card,
+.education-card,
+.skill-card,
+.contact-form,
+.publication-panel {
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+}
+
+.portrait-card {
+  max-width: 22rem;
+}
+
+.portrait-card figcaption {
+  padding: 1rem 1.125rem 1.125rem;
+}
+
+.hero-bottom {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.5rem;
+}
+
+.metric-item {
+  gap: 0.25rem;
+}
+
+.metric-item strong {
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+}
+
+.metric-item span {
+  line-height: 1.5;
+}
+
+.experience-card,
+.education-card,
+.skill-card {
+  padding: var(--card-padding);
+}
+
+.experience-card {
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.experience-points {
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+}
+
+.experience-points li {
+  gap: 0.75rem;
+  line-height: 1.75;
+}
+
+.project-browser {
+  gap: 0.625rem;
+}
+
+.project-filter {
+  min-height: 2.625rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--r-md);
+}
+
+.project-grid {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.project-card {
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+  box-shadow: 0 12px 32px -22px rgb(0 0 0 / 0.85);
+  transform: translateY(-3px);
+}
+
+.project-content {
+  padding: clamp(1.125rem, 2vw, 1.375rem);
+}
+
+.project-content h3 {
+  line-height: 1.35;
+}
+
+.project-description {
+  line-height: 1.75;
+}
+
+.tag-list {
+  gap: 0.45rem;
+}
+
+.tag {
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+}
+
+.project-bottom {
+  padding-top: 1.25rem;
+}
+
+.project-dialog {
+  border-radius: var(--r-xl);
+}
+
+.modal-panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.education-grid,
+.skills-grid {
+  gap: 1.25rem;
+}
+
+.skill-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--r-md);
+}
+
+.cert-card {
+  gap: 0.875rem;
+  padding: 0.75rem;
+  border-radius: var(--r-md);
+}
+
+.publication-panel {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.contact-grid {
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.contact-form {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.contact-form label {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.contact-form input,
+.contact-form textarea {
+  min-height: 2.875rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--r-md);
+}
+
+.contact-form textarea {
+  min-height: 9rem;
+}
+
+.site-footer {
+  padding-block: 1.75rem;
+  border-top-color: rgb(255 255 255 / 0.08);
+}
+
+/* Consistent hover/focus treatment */
+a:not(.button):hover {
+  text-underline-offset: 0.2em;
+}
+
+:is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Avoid horizontal overflow in long labels and project content */
+.project-card,
+.project-content,
+.experience-card,
+.contact-form,
+.contact-details,
+.cert-copy {
+  min-width: 0;
+}
+
+.contact-link,
+.contact-details p,
+.project-description,
+.experience-points li {
+  overflow-wrap: anywhere;
+}
+
+/* Tablet and desktop rhythm */
+@media (min-width: 640px) {
+  .container {
+    width: min(100% - 3.5rem, var(--content-width));
+    padding-inline: 0;
+  }
+
+  .header-content {
+    min-height: 4.5rem;
+  }
+
+  .project-grid,
+  .skills-grid,
+  .form-row {
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+    gap: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .section-intro {
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .experience-card {
+    grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr);
+    padding: 1.75rem;
+  }
+
+  .education-grid,
+  .contact-grid {
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-grid {
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile: preserve breathing room without wasting viewport space */
+@media (max-width: 639px) {
+  .container {
+    width: min(100% - 2rem, var(--content-width));
+  }
+
+  .section-wrap {
+    padding-block: 3.5rem;
+  }
+
+  .hero-section {
+    padding-block: 2.5rem 2rem;
+  }
+
+  .hero-layout {
+    gap: 2rem;
+  }
+
+  .hero-title {
+    max-width: 13ch;
+    font-size: clamp(2.35rem, 10vw, 3.25rem);
+  }
+
+  .hero-summary {
+    font-size: 0.975rem;
+  }
+
+  .hero-actions .button {
+    flex: 1 1 auto;
+  }
+
+  .portrait-card {
+    max-width: min(100%, 19rem);
+  }
+
+  .hero-bottom {
+    gap: 1.25rem;
+  }
+
+  .metric-item {
+    padding-inline: 0.75rem;
+  }
+
+  .metric-item:first-child {
+    padding-left: 0;
+  }
+
+  .metric-item strong {
+    font-size: 1.35rem;
+  }
+
+  .metric-item span {
+    font-size: 0.6875rem;
+  }
+
+  .project-filter {
+    flex: 0 1 auto;
+  }
+
+  .project-grid {
+    gap: 1rem;
+  }
+
+  .cert-card {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .site-footer .container {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 359px) {
+  .container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .metric-item {
+    padding-inline: 0.5rem;
+  }
+
+  .metric-item span {
+    font-size: 0.625rem;
+  }
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
