@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt =
   "Didar Ali — Data Analyst, AI/ML Engineer, and Python Developer";
 export const size = { width: 1200, height: 630 };

@@ -375,14 +375,12 @@ function Hero() {
               {profile.availability}
             </p>
             <p className="hero-identification">
-              {profile.name}
-              <span>{profile.roleLine}</span>
+              {profile.roleLine}
             </p>
-            <h1 className="hero-title">
-              I Build with <em>Data</em>,<br className="hero-break" /> Models,
-              and Python.
-            </h1>
-            <p className="hero-summary">{profile.summary}</p>
+            <h1 className="hero-title">{profile.name}</h1>
+            <p className="hero-summary">
+              I build with data, machine learning models, and Python. {profile.summary}
+            </p>
             <div className="hero-actions">
               <a href="#projects" className="button button-primary">
                 Explore Projects <ArrowDownRight size={17} />
