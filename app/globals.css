@@ -1,17 +1,14 @@
 /* ============================================================
    Didar Ali Portfolio - globals.css
-   Palette: #00204A navy, #005792 blue, #00BBF0 cyan, #FDB44B amber.
-   Dark theme is pure black (#000000) with high-contrast text.
+   Dark theme (default), Midnight Navy:
+   bg #0B1220  section #0F1929  card #142238  elevated #192B42
+   text #F1F5F9  secondary #A7B4C7  muted #8291A5  border #293A50
+   accent Electric Teal #2DD4BF  secondary accent Soft Blue #60A5FA
+   Light theme uses the same hues, darkened for contrast.
    Flat surfaces: no glow, gradients, blur or translucent overlays.
    Theme is driven by the "dark" class on <html> (layout.tsx
    inline script + ThemeToggle in page.tsx). Class names are
    unchanged, so this file is a drop-in replacement.
-
-   Roles
-   Navy   headings (light), card surfaces (dark), brand mark
-   Blue   links and icons on light backgrounds
-   Cyan   links and icons on dark backgrounds
-   Amber  primary buttons and highlight rules, navy text on top
    ============================================================ */
 
 /* ---------- Reset ---------- */
@@ -73,37 +70,40 @@ img {
   color-scheme: light;
 
   /* Surfaces */
-  --background: #f4f8fc;
+  --background: #f1f5f9;
+  --section-bg: #e8eef5;
   --surface: #ffffff;
-  --surface-2: #edf3f9;
-  --cover-bg: #edf3f9;
+  --surface-2: #f6f8fb;
+  --cover-bg: #e8eef5;
 
   /* Text */
-  --heading: #00204a;
-  --text: #1c2c42;
-  --secondary: #44566d;
+  --heading: #0b1220;
+  --text: #1e293b;
+  --secondary: #475569;
+  --muted: #64748b;
 
   /* Lines */
-  --line: #dbe5f0;
-  --line-strong: #c3d2e3;
+  --line: #dbe3ee;
+  --line-strong: #c3cfde;
 
   /* Brand */
-  --brand: #00204a;
+  --brand: #0b1220;
   --on-brand: #ffffff;
-  --accent: #000000;
-  --accent-hover: #003f6e;
-  --accent-soft: rgb(0 87 146 / 0.08);
-  --accent-ring: rgb(0 87 146 / 0.28);
-  --highlight: #fdb44b;
-  --cta: #fdb44b;
-  --cta-hover: #f0a232;
-  --on-cta: #00204a;
-  --success: #1e7a4c;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-2: #1d4ed8;
+  --accent-soft: rgb(15 118 110 / 0.08);
+  --accent-ring: rgb(15 118 110 / 0.3);
+  --highlight: #1d4ed8;
+  --cta: #0f766e;
+  --cta-hover: #115e59;
+  --on-cta: #ffffff;
+  --success: #15803d;
 
   /* Effects */
-  --header-bg: #f4f8fc;
-  --shadow: 0 1px 2px rgba(0, 4, 9, 0.06), 0 8px 24px -16px rgb(0 32 74 / 0.16);
-  --shadow-hover: 0 1px 2px rgb(0 32 74 / 0.08), 0 12px 28px -16px rgb(0 32 74 / 0.26);
+  --header-bg: #f1f5f9;
+  --shadow: 0 1px 2px rgb(11 18 32 / 0.05), 0 8px 24px -16px rgb(11 18 32 / 0.16);
+  --shadow-hover: 0 1px 2px rgb(11 18 32 / 0.08), 0 12px 28px -16px rgb(11 18 32 / 0.26);
 
   /* Geometry */
   --r-sm: 0.375rem;
@@ -124,33 +124,36 @@ img {
 :root.dark {
   color-scheme: dark;
 
-  --background: #000000;
-  --surface: #00122a;
-  --surface-2: #00204a;
-  --cover-bg: #000a18;
+  --background: #0b1220;
+  --section-bg: #0f1929;
+  --surface: #142238;
+  --surface-2: #192b42;
+  --cover-bg: #0f1929;
 
-  --heading: #ffffff;
-  --text: #e6edf5;
-  --secondary: #b4c3d6;
+  --heading: #f1f5f9;
+  --text: #f1f5f9;
+  --secondary: #a7b4c7;
+  --muted: #8291a5;
 
-  --line: #dce1e7;
-  --line-strong: #dde2e9;
+  --line: #293a50;
+  --line-strong: #3a506b;
 
-  --brand: #00bbf0;
-  --on-brand: #000000;
-  --accent: #0cd3f1;
-  --accent-hover: #6fdcfa;
-  --accent-soft: rgb(0 187 240 / 0.12);
-  --accent-ring: rgba(167, 173, 175, 0.45);
-  --highlight: #fdb44b;
-  --cta: #fdb44b;
-  --cta-hover: #ffc572;
-  --on-cta: #00204a;
-  --success: #4cc38a;
+  --brand: #2dd4bf;
+  --on-brand: #0b1220;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-2: #60a5fa;
+  --accent-soft: rgb(45 212 191 / 0.12);
+  --accent-ring: rgb(45 212 191 / 0.4);
+  --highlight: #60a5fa;
+  --cta: #2dd4bf;
+  --cta-hover: #5eead4;
+  --on-cta: #0b1220;
+  --success: #2dd4bf;
 
-  --header-bg: #000000;
-  --shadow: none;
-  --shadow-hover: 0 0 0 1px var(--accent-ring);
+  --header-bg: #0b1220;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -20px rgb(0 0 0 / 0.6);
+  --shadow-hover: 0 0 0 1px var(--accent-ring), 0 12px 28px -20px rgb(0 0 0 / 0.6);
 }
 
 /* ---------- Base ---------- */
@@ -252,7 +255,7 @@ textarea:disabled {
 }
 
 .section-tint {
-  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  background: var(--section-bg);
   border-block: 1px solid var(--line);
 }
 
@@ -713,7 +716,7 @@ textarea:disabled {
 }
 
 .experience-period span:first-child {
-  color: var(--accent);
+  color: var(--accent-2);
   font-weight: 600;
 }
 
@@ -861,7 +864,7 @@ textarea:disabled {
 }
 
 .project-type {
-  color: var(--accent);
+  color: var(--accent-2);
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 500;
@@ -1228,7 +1231,7 @@ textarea:disabled {
 
 .form-note {
   margin-block: 0.5rem 1.4rem;
-  color: var(--secondary);
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
@@ -1279,8 +1282,8 @@ textarea:disabled {
 }
 
 .contact-form ::placeholder {
-  color: var(--secondary);
-  opacity: 0.8;
+  color: var(--muted);
+  opacity: 1;
 }
 
 .form-status {
