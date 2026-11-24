@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
@@ -19,14 +18,12 @@ const mono = IBM_Plex_Mono({
 });
 
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://didar-ali.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://didar-ali.vercel.app"
 ).replace(/\/+$/, "");
 
 const siteName = "Didar Ali";
 
-const siteTitle =
-  "Didar Ali | AI Engineer, Data Analyst & Python Developer";
+const siteTitle = "Didar Ali | AI Engineer, Data Analyst & Python Developer";
 
 const siteDescription =
   "Official portfolio of Didar Ali, Computer Systems Engineering graduate from UET Peshawar. Explore AI/ML engineering, data analytics, Python development, machine learning projects and published research.";
@@ -92,6 +89,7 @@ export const metadata: Metadata = {
     },
   },
 
+  // Image comes from app/opengraph-image.tsx (file-based metadata).
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -99,32 +97,15 @@ export const metadata: Metadata = {
     siteName,
     title: siteTitle,
     description: siteDescription,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Didar Ali - AI Engineer, Data Analyst and Python Developer",
-      },
-    ],
   },
 
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/og-image.png"],
   },
 
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/icon.png", type: "image/png" },
-    ],
-    apple: "/apple-icon.png",
-  },
-
-  manifest: "/manifest.webmanifest",
+  // Icons come from app/icon.svg (file-based metadata).
 };
 
 export const viewport: Viewport = {
@@ -136,6 +117,20 @@ export const viewport: Viewport = {
   ],
   colorScheme: "dark light",
 };
+
+const themeScript = `
+(function () {
+  try {
+    var theme = localStorage.getItem("theme");
+    var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var isDark = theme ? theme === "dark" : systemDark;
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+  } catch (error) {
+    document.documentElement.classList.add("dark");
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -151,37 +146,9 @@ export default function RootLayout({
             __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
           }}
         />
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                try {
-                  var theme = localStorage.getItem("theme");
-                  var systemDark = window.matchMedia(
-                    "(prefers-color-scheme: dark)"
-                  ).matches;
-
-                  var isDark = theme
-                    ? theme === "dark"
-                    : systemDark;
-
-                  document.documentElement.classList.toggle("dark", isDark);
-                  document.documentElement.style.colorScheme = isDark
-                    ? "dark"
-                    : "light";
-                } catch (error) {
-                  document.documentElement.classList.add("dark");
-                }
-              })();
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-
-      <body className={`${sans.variable} ${mono.variable}`}>
-        {children}
-      </body>
+      <body className={`${sans.variable} ${mono.variable}`}>{children}</body>
     </html>
   );
 }
