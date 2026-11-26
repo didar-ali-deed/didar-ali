@@ -22,9 +22,9 @@ Open `http://localhost:8000`. The project browser supports `/projects?tag=ml`, `
 - HTMX project filtering and contact/demo form responses.
 - Contact validation and SMTP delivery. Configure `CONTACT_TO`, `SMTP_HOST`, and `SMTP_FROM`; SMTP authentication is optional.
 - `/api/projects`, `/sitemap.xml`, `/feed.xml`, and `/robots.txt`.
-- `/api/demo/sentiment` uses a real Transformers sentiment model, loaded lazily. Install the optional ML dependencies with `pip install -r requirements-ml.txt`; set `SENTIMENT_MODEL` if you want to use a local model or a different model. The default model downloads on first inference, so production deployments should pre-cache it or configure a local path.
+- `/api/demo/sentiment` uses a real Transformers sentiment model, loaded lazily. Install dependencies with `pip install -r requirements.txt`; the model runtime is included so the Vercel deployment can serve the demo. Set `SENTIMENT_MODEL` to use a local model or a different model. On Vercel, the default model downloads into `/tmp` on first inference, so the initial request can take longer while it warms the cache.
 
-The ML endpoint returns a clear unavailable response when the optional inference dependencies or model are not installed. It does not substitute a keyword heuristic for model inference.
+The ML endpoint returns a clear unavailable response if the model cannot be loaded. It does not substitute a keyword heuristic for model inference. PyTorch is installed from its CPU wheel index to avoid bundling CUDA libraries into the serverless function.
 
 ## Configuration
 
@@ -36,7 +36,7 @@ Copy `.env.example` to `.env` and set the public URL, contact email, and SMTP cr
 docker compose up --build
 ```
 
-`render.yaml` provides a Render Docker deployment. Set the environment variables in the provider dashboard. The optional ML extras are intentionally separate because PyTorch significantly increases image size; to enable the live model in a container, add `pip install -r requirements-ml.txt` to the image build and configure model caching.
+`render.yaml` provides a Render Docker deployment. Set the environment variables in the provider dashboard. The Vercel Python function can be larger than a typical API bundle because it contains PyTorch; if Vercel reports a function size limit, enable Large Functions for the project or host inference separately.
 
 ## Tests
 
