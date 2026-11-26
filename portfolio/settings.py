@@ -19,9 +19,21 @@ def _load_local_env() -> None:
 _load_local_env()
 
 
+def _default_site_url() -> str:
+    configured = os.getenv("SITE_URL")
+    if configured:
+        return configured.rstrip("/")
+    vercel_domain = os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
+    if vercel_domain:
+        if not vercel_domain.startswith(("http://", "https://")):
+            vercel_domain = f"https://{vercel_domain}"
+        return vercel_domain.rstrip("/")
+    return "http://localhost:8000"
+
+
 @dataclass(frozen=True)
 class Settings:
-    site_url: str = os.getenv("SITE_URL", "http://localhost:8000")
+    site_url: str = _default_site_url()
     contact_to: str = os.getenv("CONTACT_TO", "")
     smtp_host: str = os.getenv("SMTP_HOST", "")
     smtp_port: int = int(os.getenv("SMTP_PORT", "587"))
