@@ -22,3 +22,6 @@ Thumbs.db
 *.tsbuildinfo
 .pdfreader/
 docs/
+
+next-env.d.ts
+.pdfreader/
