@@ -400,7 +400,7 @@ export const skillGroups = [
 
 export const education = [
   {
-    degree: "B.Sc. Computer Systems Engineering",
+    degree: "Bachelor of Science in Computer Systems Engineering",
     school: "University of Engineering and Technology (UET) Peshawar",
     period: "2021 – 2025",
     result: "CGPA 3.01 / 4.00",

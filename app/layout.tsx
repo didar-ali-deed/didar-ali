@@ -108,26 +108,35 @@ export const metadata: Metadata = {
   // Icons come from app/icon.svg (file-based metadata).
 };
 
+// Browser UI colors match --background in globals.css.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
   ],
   colorScheme: "dark light",
 };
 
+/*
+  Theme script. Dark is the CSS default, so the "light" class is
+  the only one that is toggled. A saved choice wins over the
+  system preference. ThemeToggle in page.tsx must also toggle
+  "light" and store "light" or "dark" under the "theme" key.
+*/
 const themeScript = `
 (function () {
   try {
     var theme = localStorage.getItem("theme");
     var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     var isDark = theme ? theme === "dark" : systemDark;
-    document.documentElement.classList.toggle("dark", isDark);
-    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+    var root = document.documentElement;
+    root.classList.remove("dark");
+    root.classList.toggle("light", !isDark);
+    root.style.colorScheme = isDark ? "dark" : "light";
   } catch (error) {
-    document.documentElement.classList.add("dark");
+    document.documentElement.classList.remove("light");
   }
 })();
 `;
@@ -138,7 +147,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
