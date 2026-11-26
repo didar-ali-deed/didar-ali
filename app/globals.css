@@ -1538,3 +1538,8 @@ textarea:disabled {
     color: #000000;
   }
 }
+
+/* ---------- Certifications block (below education cards) ---------- */
+.credentials {
+  margin-top: 1.5rem;
+}

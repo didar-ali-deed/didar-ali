@@ -80,16 +80,19 @@ function SectionIntro({
 }
 
 function ThemeToggle() {
-  const [dark, setDark] = useState(true);
+  const [light, setLight] = useState(false);
   useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
+    setLight(document.documentElement.classList.contains("light"));
   }, []);
   const toggle = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
+    const next = !light;
+    const root = document.documentElement;
+    setLight(next);
+    root.classList.remove("dark");
+    root.classList.toggle("light", next);
+    root.style.colorScheme = next ? "light" : "dark";
     try {
-      localStorage.setItem("theme", next ? "dark" : "light");
+      localStorage.setItem("theme", next ? "light" : "dark");
     } catch {
       /* The toggle also works without browser storage. */
     }
@@ -98,10 +101,10 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
+      aria-label={`Switch to ${light ? "dark" : "light"} mode`}
       className="icon-button"
     >
-      {dark ? <Sun size={18} /> : <Moon size={18} />}
+      {light ? <Moon size={18} /> : <Sun size={18} />}
     </button>
   );
 }
@@ -145,7 +148,7 @@ function Header() {
         <a
           href="#about"
           className="brand"
-          aria-label="Didar Ali — introduction"
+          aria-label="Didar Ali - introduction"
         >
           <span className="brand-mark">DA</span>
           <span>Didar Ali</span>
@@ -253,7 +256,7 @@ function ProjectCover({
       {project.image ? (
         <Image
           src={project.image}
-          alt={`${project.title} — ${project.imageLabel || "project preview"}`}
+          alt={`${project.title} - ${project.imageLabel || "project preview"}`}
           fill
           sizes={
             large
@@ -376,12 +379,11 @@ function Hero() {
               <span className="status-dot" />
               {profile.availability}
             </p>
-            <p className="hero-identification">
-              {profile.roleLine}
-            </p>
+            <p className="hero-identification">{profile.roleLine}</p>
             <h1 className="hero-title">{profile.name}</h1>
             <p className="hero-summary">
-              I build with data, machine learning models, and Python. {profile.summary}
+              I build with data, machine learning models, and Python.{" "}
+              {profile.summary}
             </p>
             <div className="hero-actions">
               <a href="#projects" className="button button-primary">
@@ -620,40 +622,40 @@ export default function Home() {
                   )}
                 </article>
               ))}
-              <div>
-                <h3 className="credential-heading">Certifications</h3>
-                <div className="cert-grid">
-                  {certifications.map((cert) => (
-                    <article key={cert.title} className="cert-card">
-                      {cert.image ? (
-                        <a
-                          className="cert-thumb"
-                          href={cert.image}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`View ${cert.title} certificate (opens in a new tab)`}
-                        >
-                          <Image
-                            src={cert.image}
-                            alt=""
-                            fill
-                            sizes="100px"
-                            className="object-contain"
-                          />
-                        </a>
-                      ) : (
-                        <div className="cert-thumb cert-placeholder">
-                          <Code2 size={24} />
-                        </div>
-                      )}
-                      <div className="cert-copy">
-                        <span>{cert.provider}</span>
-                        <h4>{cert.title}</h4>
-                        <p>{cert.date}</p>
+            </div>
+            <div className="credentials">
+              <h3 className="credential-heading">Certifications</h3>
+              <div className="cert-grid">
+                {certifications.map((cert) => (
+                  <article key={cert.title} className="cert-card">
+                    {cert.image ? (
+                      <a
+                        className="cert-thumb"
+                        href={cert.image}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View ${cert.title} certificate (opens in a new tab)`}
+                      >
+                        <Image
+                          src={cert.image}
+                          alt=""
+                          fill
+                          sizes="100px"
+                          className="object-contain"
+                        />
+                      </a>
+                    ) : (
+                      <div className="cert-thumb cert-placeholder">
+                        <Code2 size={24} />
                       </div>
-                    </article>
-                  ))}
-                </div>
+                    )}
+                    <div className="cert-copy">
+                      <span>{cert.provider}</span>
+                      <h4>{cert.title}</h4>
+                      <p>{cert.date}</p>
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
@@ -667,7 +669,8 @@ export default function Home() {
             />
             <div className="skills-grid">
               {skillGroups.map((group) => {
-                const Icon = skillIcons[group.icon as keyof typeof skillIcons] ?? Code2;
+                const Icon =
+                  skillIcons[group.icon as keyof typeof skillIcons] ?? Code2;
                 return (
                   <article key={group.label} className="skill-card">
                     <span className="skill-icon">
