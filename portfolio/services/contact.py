@@ -1,10 +1,14 @@
 import html
 import json
+import logging
 import smtplib
 from email.message import EmailMessage
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from portfolio.settings import settings
+
+logger = logging.getLogger(__name__)
 
 
 def send_contact_message(name: str, email: str, message: str) -> None:
@@ -55,6 +59,17 @@ def _send_with_resend(name: str, email: str, message: str) -> None:
         },
         method="POST",
     )
-    with urlopen(request, timeout=15) as response:
-        if response.status not in (200, 201, 202):
-            raise OSError("Email provider rejected the contact message.")
+    try:
+        with urlopen(request, timeout=15) as response:
+            if response.status not in (200, 201, 202):
+                logger.error("Resend returned unexpected HTTP status %s", response.status)
+                raise OSError("Email provider rejected the contact message.")
+    except HTTPError as exc:
+        logger.error("Resend rejected contact delivery with HTTP %s", exc.code)
+        raise OSError("Email provider rejected the contact message.") from exc
+    except URLError as exc:
+        logger.error("Could not connect to Resend (%s)", type(exc.reason).__name__)
+        raise OSError("Could not connect to the email provider.") from exc
+    except TimeoutError as exc:
+        logger.error("Resend contact delivery timed out")
+        raise OSError("Email provider request timed out.") from exc

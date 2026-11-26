@@ -1,6 +1,9 @@
 import json
 from io import BytesIO
 from types import SimpleNamespace
+from urllib.error import HTTPError
+
+import pytest
 
 from portfolio.services import contact
 
@@ -39,3 +42,26 @@ def test_resend_delivery_uses_configured_sender_and_reply_to(monkeypatch):
     assert captured["payload"]["to"] == ["owner@example.com"]
     assert captured["payload"]["from"] == "Portfolio <contact@example.com>"
     assert captured["payload"]["reply_to"] == "visitor@example.com"
+
+
+def test_resend_rejection_is_logged_without_logging_secrets(monkeypatch, caplog):
+    monkeypatch.setattr(
+        contact,
+        "settings",
+        SimpleNamespace(
+            contact_to="owner@example.com",
+            resend_api_key="secret-key",
+            contact_from="Portfolio <contact@example.com>",
+            smtp_from="portfolio@localhost",
+            smtp_host="",
+        ),
+    )
+
+    def reject_request(request, timeout):
+        raise HTTPError(request.full_url, 403, "Forbidden", {}, BytesIO(b"secret response"))
+
+    monkeypatch.setattr(contact, "urlopen", reject_request)
+    with pytest.raises(OSError):
+        contact.send_contact_message("Visitor", "visitor@example.com", "Hello")
+    assert "HTTP 403" in caplog.text
+    assert "secret-key" not in caplog.text

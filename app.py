@@ -109,7 +109,7 @@ def contact(
             except RuntimeError:
                 message_text, ok = "Contact email is not configured on this deployment. Please use the email link.", False
             except (OSError, smtplib.SMTPException):
-                message_text, ok = "Email service is temporarily unavailable. Please use the email link.", False
+                message_text, ok = "Email delivery failed. Please use the email link above.", False
     if request.headers.get("HX-Request") == "true":
         return templates.TemplateResponse(request, "partials/contact_status.html", {"status_message": message_text, "status_ok": ok})
     return RedirectResponse("/?sent=" + ("1" if ok else "0") + "#contact", status_code=303)
