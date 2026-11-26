@@ -1,0 +1,1 @@
+"""FastAPI portfolio application package."""

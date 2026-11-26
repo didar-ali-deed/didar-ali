@@ -1,0 +1,35 @@
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+
+def _load_local_env() -> None:
+    env_path = Path(__file__).resolve().parents[1] / ".env"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        value = value.strip().strip("\"'")
+        os.environ.setdefault(key.strip(), value)
+
+
+_load_local_env()
+
+
+@dataclass(frozen=True)
+class Settings:
+    site_url: str = os.getenv("SITE_URL", "http://localhost:8000")
+    contact_to: str = os.getenv("CONTACT_TO", "")
+    smtp_host: str = os.getenv("SMTP_HOST", "")
+    smtp_port: int = int(os.getenv("SMTP_PORT", "587"))
+    smtp_username: str = os.getenv("SMTP_USERNAME", "")
+    smtp_password: str = os.getenv("SMTP_PASSWORD", "")
+    smtp_from: str = os.getenv("SMTP_FROM", "portfolio@localhost")
+    sentiment_model: str = os.getenv("SENTIMENT_MODEL", "distilbert-base-uncased-finetuned-sst-2-english")
+    secure_cookies: bool = os.getenv("SECURE_COOKIES", "false").lower() in {"1", "true", "yes", "on"}
+
+
+settings = Settings()

@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SITE_URL: ${SITE_URL:-http://localhost:8000}
+      CONTACT_TO: ${CONTACT_TO:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-portfolio@localhost}
+      SENTIMENT_MODEL: ${SENTIMENT_MODEL:-distilbert-base-uncased-finetuned-sst-2-english}
+      SECURE_COOKIES: ${SECURE_COOKIES:-false}

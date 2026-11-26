@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: didar-ali-portfolio
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: SITE_URL
+        sync: false
+      - key: CONTACT_TO
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SECURE_COOKIES
+        value: "true"

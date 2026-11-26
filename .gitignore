@@ -1,28 +1,16 @@
-# dependencies
-node_modules/
-
-# Next.js
-.next/
-out/
-
-# local Vercel files
-.vercel/
-
-# local environment files
-.env*
-.env.local
-!.env.example
-
-# logs and local tooling
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-.DS_Store
-Thumbs.db
-*.tsbuildinfo
-.pdfreader/
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
 docs/
 
-next-env.d.ts
-.pdfreader/
+# Local secrets and configuration
+.env*
+!.env.example
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db

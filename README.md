@@ -1,44 +1,46 @@
-# Didar Ali — Portfolio
+# Didar Ali Portfolio
 
-A portfolio covering data analysis, AI/ML engineering, and Python development. Built with Next.js 15, React, TypeScript, and plain CSS.
+Server-rendered portfolio built with FastAPI, Jinja2, and HTMX. Portfolio content lives in `portfolio/content.json` and is validated when the app starts. Existing CSS, images, certification scans, and CVs are served from `portfolio/static/assets`.
 
 ## Run locally
 
-Use Node.js 20.9 or newer and npm.
-
 ```bash
-npm ci
-npm run dev
+python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app:app --reload
 ```
 
-Open the local URL printed in the terminal (normally `http://localhost:3000`). Next.js selects another port if that one is occupied.
+Open `http://localhost:8000`. The project browser supports `/projects?tag=ml`, `/projects?tag=data`, and `/projects?tag=python`; HTMX updates the results in place. The same filter is available in the JSON endpoint at `/api/projects?tag=ml`.
+
+## Features
+
+- Jinja2 server rendering for the portfolio, project index, and project details.
+- Content validated from `portfolio/content.json` using Pydantic models.
+- Theme stored in an HttpOnly cookie and rendered server-side.
+- HTMX project filtering and contact/demo form responses.
+- Contact validation and SMTP delivery. Configure `CONTACT_TO`, `SMTP_HOST`, and `SMTP_FROM`; SMTP authentication is optional.
+- `/api/projects`, `/sitemap.xml`, `/feed.xml`, and `/robots.txt`.
+- `/api/demo/sentiment` uses a real Transformers sentiment model, loaded lazily. Install the optional ML dependencies with `pip install -r requirements-ml.txt`; set `SENTIMENT_MODEL` if you want to use a local model or a different model. The default model downloads on first inference, so production deployments should pre-cache it or configure a local path.
+
+The ML endpoint returns a clear unavailable response when the optional inference dependencies or model are not installed. It does not substitute a keyword heuristic for model inference.
+
+## Configuration
+
+Copy `.env.example` to `.env` and set the public URL, contact email, and SMTP credentials. Set `SECURE_COOKIES=true` behind HTTPS. Keep secrets out of source control.
+
+## Docker and deployment
 
 ```bash
-npm run typecheck   # Check TypeScript
-npm run build       # Create the production build
-npm start           # Serve that build
-npm audit           # Check dependency advisories
+docker compose up --build
 ```
 
-## Edit the portfolio
+`render.yaml` provides a Render Docker deployment. Set the environment variables in the provider dashboard. The optional ML extras are intentionally separate because PyTorch significantly increases image size; to enable the live model in a container, add `pip install -r requirements-ml.txt` to the image build and configure model caching.
 
-- `data.ts`: biography, three downloadable CVs, experience, all eight projects, skills, education, certifications, and publication.
-- `app/page.tsx`: page sections, theme switch, project filters, native project dialogs, and contact form.
-- `app/globals.css`: theme tokens, typography, component styles, and responsive layouts.
-- `app/layout.tsx`, `app/opengraph-image.tsx`, `app/icon.svg`: metadata, social preview, and browser icon.
-- `public/profile/`, `public/resumes/`, `public/projects/`, `public/certifications/`: assets served by the site.
-- `docs/ASSETS.md`: asset inventory and optional content still needed.
+## Tests
 
-The default theme uses charcoal, slate, soft white, and blue. Visitors can switch to light mode; their choice is saved in browser storage. Projects use three columns from 1024px, two from 640px, and one on smaller screens. Project details support keyboard navigation, Escape to close, and focus restoration.
-
-The contact form creates a `mailto:` draft in the visitor's email application. The visitor sends it from there; the site has no email delivery service.
-
-## Content notes
-
-The portfolio retains projects from the Data Analyst, AI/ML Engineer, and Python Developer CVs, plus the existing job scraper project. BERT and DistilBERT work appears together in Sentiment Analysis Lab. NovaCart figures use synthetic case-study data. Model results are attributed to the corresponding project and are not interchangeable benchmarks.
-
-## Deployment
-
-Import the repository into Vercel using the Next.js framework preset, or run the production build on a supported Node.js host. Set `NEXT_PUBLIC_SITE_URL` to the final public URL before building so social previews use the correct domain. The local fallback is `http://localhost:3000`.
-
-Next.js is pinned to the reviewed 15.5.27 release. A scoped PostCSS 8.5.29 override fixes advisories in its transitive CSS processor; recheck the override and `npm audit` when upgrading the framework. Temporary audit tools, browser screenshots, build output, and TypeScript caches are not committed.
+```bash
+pip install -e '.[test]'
+pytest
+```
