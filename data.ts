@@ -22,16 +22,22 @@ export const profile = {
     },
   ],
   summary: [
-    "I am a Computer Systems Engineering graduate from the University of Engineering and Technology (UET), Peshawar, with a strong interest in building practical solutions through data, artificial intelligence, and software engineering.",
-    "My professional experience includes working as an AI Engineer at Xflow Research, where I contributed to OCR-based document processing, identity verification, face recognition, anti-spoofing, and e-passport verification workflows. Alongside my industry experience, I have published research in Speech Emotion Recognition using Wav2Vec2 and developed projects involving machine learning, business intelligence, data analytics, NLP, and backend development.",
-    "I primarily work with Python and SQL, along with tools and frameworks such as Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, Power BI, FastAPI, and Docker. My interests span the complete journey from data collection and preprocessing to analysis, model development, evaluation, and application deployment.",
-    "I enjoy solving technical problems, exploring new technologies, and translating complex requirements into reliable, practical solutions. I am continuously developing my expertise across data analytics, AI/ML, and Python-based application development, with a focus on writing clean code, maintaining data quality, and building solutions that deliver measurable value.",
+    "I am a Computer Systems Engineering graduate from UET Peshawar, working across AI/ML engineering, data analytics, and Python-based development. My focus is on building practical, data-driven applications that combine analytical problem-solving with software engineering.",
+
+    "At Xflow Research, I worked as an AI Engineer on identity verification systems, contributing to document OCR, face recognition, anti-spoofing, and NFC-based e-passport verification. I have also published research on Speech Emotion Recognition using Wav2Vec2, alongside developing independent projects in machine learning, data engineering, business intelligence, and predictive analytics.",
+
+    "My technical toolkit includes Python, SQL, Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, Power BI, FastAPI, and Docker. I work across data preparation, ETL pipelines, exploratory analysis, model training and evaluation, API development, and deployment.",
+
+    "I approach engineering problems with an emphasis on sound implementation, reliable data, and measurable outcomes. I am particularly interested in opportunities where I can apply my skills in data engineering, analytics, and AI/ML to develop systems that solve real-world problems."
   ],
   availability: "Available for opportunities",
   heroStats: [
-    { value: "1M", label: "validated taxi trips" },
-    { value: "93.66%", label: "BERT test accuracy" },
-    { value: "10 stages", label: "identity workflow" },
+    { value: "1M+", label: "data points analyzed" },
+    { value: "79%", label: "Wav2Vec2 model accuracy" },
+    { value: "2025", label: "AI research publication" },
+    { value: "Xflow", label: "AI engineering experience" },
+    { value: "25+", label: "ETL processing stages" },
+    { value: "End-to-End", label: "ML model deployment" },
   ],
 };
 
@@ -272,13 +278,33 @@ export const projects: Project[] = [
       "Structured scraped records into a more consistent dataset for analysis.",
     ],
   },
+  {
+    number: "09",
+    title: "Maternal Disease Risk Prediction",
+    type: "Machine Learning · Healthcare AI",
+    disciplines: ["AI/ML Engineering", "Python Development"],
+    description: "An end-to-end machine learning application that predicts maternal health risk levels using clinical input features, with a deployed web interface for real-time predictions.",
+    impact: "Machine Learning · Risk Classification · Live Deployment",
+    tags: ["Python", "Scikit-learn", "Pandas", "FastAPI", "Machine Learning", "Render"],
+    image: "/projects/maternal-disease-risk.png",
+    imageLabel: "HEALTHCARE AI / ML DEPLOYMENT",
+    repository: "https://github.com/didar-ali-deed/maternal_disease_risk",
+    bullets: [
+      "Developed a machine learning pipeline for maternal health risk classification.",
+      "Implemented model training, preprocessing, and model serialization for inference.",
+      "Built a backend API and HTML frontend for submitting patient data and generating predictions.",
+      "Deployed the application on Render for public access.",
+    ],
+
+  },
 
 ];
+
 
 export const skillGroups = [
   {
     label: "Data Analysis",
-    icon: "chart",
+    icon: "database",
     items: [
       "SQL",
       "Pandas",
@@ -291,6 +317,8 @@ export const skillGroups = [
       "PostgreSQL",
       "Matplotlib",
       "Seaborn",
+      "Exploratory Data Analysis",
+      "Data Visualization",
     ],
   },
   {
@@ -310,6 +338,27 @@ export const skillGroups = [
       "OCR",
       "MTCNN",
       "DeepFace",
+      "ONNX Runtime",
+      "Hugging Face",
+    ],
+  },
+  {
+    label: "Data Engineering",
+    icon: "database",
+    items: [
+      "ETL Pipelines",
+      "Data Pipelines",
+      "Data Cleaning",
+      "Data Validation",
+      "Data Transformation",
+      "Data Modeling",
+      "PostgreSQL",
+      "MySQL",
+      "SQLite",
+      "SQLAlchemy",
+      "Pandas",
+      "NumPy",
+      "Docker",
     ],
   },
   {
@@ -323,6 +372,7 @@ export const skillGroups = [
       "Alembic",
       "Celery",
       "Redis",
+      "Pydantic",
       "ONNX Runtime",
     ],
   },
@@ -333,11 +383,13 @@ export const skillGroups = [
       "Python",
       "SQL",
       "TypeScript",
+      "JavaScript",
       "React",
       "C",
       "C++",
       "Bash",
       "Docker",
+      "Git",
       "GitHub Actions",
       "Linux",
       "Nginx",
@@ -345,14 +397,38 @@ export const skillGroups = [
   },
 ];
 
-export const education = {
-  degree: "B.Sc. Computer Systems Engineering",
-  school: "UET Peshawar",
-  period: "2021 – 2025",
-  result: "CGPA 3.01 / 4.00",
-};
+
+export const education = [
+  {
+    degree: "B.Sc. Computer Systems Engineering",
+    school: "University of Engineering and Technology (UET) Peshawar",
+    period: "2021 – 2025",
+    result: "CGPA 3.01 / 4.00",
+  },
+  {
+    degree: "Higher Secondary School Certificate (HSSC) – Pre-Engineering",
+    school: "Government College Chitral",
+    period: "2019 – 2021",
+    result: "984 / 1100 (89.45%)",
+    board: "BISE Peshawar",
+  },
+  {
+    degree: "Secondary School Certificate (SSC) – Science",
+    school: "Al Karim Public School Susum, Chitral",
+    period: "2017 – 2019",
+    result: "918 / 1100 (83.45%)",
+    board: "BISE Peshawar",
+  },
+];
+
 
 export const certifications = [
+  {
+    title: "Artificial Intelligence (AI) Certificate",
+    provider: "NAVTTC · Prime Minister's Youth Skill Development Program (PMYSDP), Batch II · UET Peshawar",
+    date: "2025",
+    image: "/certifications/navttc-ai.jpg",
+  },
   {
     title: "Google Data Analytics Professional Certificate",
     provider: "Google · Coursera",
@@ -365,11 +441,6 @@ export const certifications = [
     date: "September 2024",
     image: "/certifications/google-cybersecurity.jpg",
   },
-  {
-    title: "AI Python for Beginners",
-    provider: "DeepLearning.AI",
-    date: "Course completion",
-  },
 ];
 
 export const publication = {
@@ -378,7 +449,7 @@ export const publication = {
   year: "2025",
   url: "https://www.vfast.org/journals/index.php/VTSE/article/view/2174",
   description:
-    "Published research on using transformer-based speech representations to identify emotional signals in voice.",
+    "Published research exploring transformer-based speech representation learning for speech emotion recognition. The study leverages Wav2Vec2 to extract contextual audio features and classify emotional patterns in human speech, achieving 79% accuracy.",
 };
 
 export const navItems = [

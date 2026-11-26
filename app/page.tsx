@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Code2,
+  Database,
   Download,
   Github,
   GraduationCap,
@@ -43,6 +44,7 @@ const skillIcons = {
   brain: BrainCircuit,
   chart: BarChart3,
   tool: Wrench,
+  database: Database,
 };
 const projectFilters = [
   "All work",
