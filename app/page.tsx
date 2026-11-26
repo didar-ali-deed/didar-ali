@@ -600,15 +600,26 @@ export default function Home() {
               copy="My Computer Systems Engineering degree grounds my work in software and intelligent systems. I continue building applied skills in analytics, cybersecurity, and Python."
             />
             <div className="education-grid">
-              <article className="education-card">
-                <span className="skill-icon">
-                  <GraduationCap size={24} />
-                </span>
-                <h3>{education.degree}</h3>
-                <p>{education.school}</p>
-                <p className="secondary-text">{education.period}</p>
-                <span className="tag">{education.result}</span>
-              </article>
+              {education.map((item) => (
+                <article className="education-card" key={item.degree}>
+                  <GraduationCap
+                    className="education-watermark"
+                    size={156}
+                    strokeWidth={1}
+                    aria-hidden="true"
+                  />
+                  <span className="skill-icon">
+                    <GraduationCap size={24} />
+                  </span>
+                  <h3>{item.degree}</h3>
+                  <p>{item.school}</p>
+                  <p className="secondary-text">{item.period}</p>
+                  <span className="tag">{item.result}</span>
+                  {item.board && (
+                    <p className="secondary-text">{item.board}</p>
+                  )}
+                </article>
+              ))}
               <div>
                 <h3 className="credential-heading">Certifications</h3>
                 <div className="cert-grid">
@@ -656,7 +667,7 @@ export default function Home() {
             />
             <div className="skills-grid">
               {skillGroups.map((group) => {
-                const Icon = skillIcons[group.icon as keyof typeof skillIcons];
+                const Icon = skillIcons[group.icon as keyof typeof skillIcons] ?? Code2;
                 return (
                   <article key={group.label} className="skill-card">
                     <span className="skill-icon">
