@@ -35,6 +35,8 @@ def _default_site_url() -> str:
 class Settings:
     site_url: str = _default_site_url()
     contact_to: str = os.getenv("CONTACT_TO", "")
+    resend_api_key: str = os.getenv("RESEND_API_KEY", "")
+    contact_from: str = os.getenv("CONTACT_FROM", "")
     smtp_host: str = os.getenv("SMTP_HOST", "")
     smtp_port: int = int(os.getenv("SMTP_PORT", "587"))
     smtp_username: str = os.getenv("SMTP_USERNAME", "")

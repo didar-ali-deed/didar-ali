@@ -6,6 +6,8 @@ services:
     environment:
       SITE_URL: ${SITE_URL:-http://localhost:8000}
       CONTACT_TO: ${CONTACT_TO:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      CONTACT_FROM: ${CONTACT_FROM:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USERNAME: ${SMTP_USERNAME:-}
