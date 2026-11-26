@@ -1,12 +1,12 @@
 {% extends "base.html" %}{% block body %}
 <main id="main-content">
 <section id="about" class="hero-section"><div class="container"><div class="hero-layout"><div>
-<p class="hero-kicker"><span class="status-dot"></span>{{ profile.availability }}</p><p class="hero-identification">{{ profile.roleLine }}</p><h1 class="hero-title">{{ profile.name }}</h1>
+<h1 class="hero-title">{{ profile.name }}</h1>
 <p class="hero-summary">I build with data, machine learning models, and Python. {{ profile.summary|join(' ') }}</p>
 <div class="hero-actions"><a href="#projects" class="button button-primary">Explore Projects ↓</a><a href="#contact" class="button button-secondary">Contact Me ↗</a></div>
 <div class="resume-links" aria-label="Download a CV">{% for resume in profile.resumes %}<a class="text-link" href="{{ resume.href|asset }}" download>{{ resume.label }} ↓</a>{% endfor %}</div>
 <div class="hero-meta"><span>⌖ {{ profile.location }}</span><span>Open to relocation</span></div>
-</div><figure class="portrait-card"><div class="portrait-image"><img src="{{ profile.photo|asset }}" alt="Portrait of Didar Ali" class="portrait-photo"></div><figcaption><strong>{{ profile.name }}</strong><span>Data Analyst · AI/ML Engineer · Python Developer</span></figcaption></figure></div>
+</div><figure class="portrait-card"><div class="portrait-image"><img src="{{ profile.photo|asset }}" alt="Portrait of Didar Ali" class="portrait-photo"></div><figcaption><p class="portrait-availability"><span class="status-dot"></span>{{ profile.availability }}</p><p class="portrait-specialties">Data Analysis<br>AI/ML Engineering<br>Python Development</p></figcaption></figure></div>
 <div class="hero-bottom"><div class="metric-strip">{% for stat in profile.heroStats %}<div class="metric-item"><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div>{% endfor %}</div><a href="#experience" class="text-link">My Experience ↓</a></div></div></section>
 
 <section id="experience" class="section-wrap section-tint"><div class="container"><div class="section-intro"><div><p class="eyebrow"><span>02</span> Experience</p><h2>AI Engineering in Practice</h2></div><p class="section-copy">At Xflow Research, I worked on document intelligence and identity verification, connecting OCR, biometrics, and Python backend workflows.</p></div>
