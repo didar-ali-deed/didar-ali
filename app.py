@@ -94,10 +94,10 @@ def set_theme(theme: str = Form(...)):
 def contact(
     request: Request,
     name: str = Form(""), email: str = Form(""), message: str = Form(""),
-    website: str = Form(""),
+    contact_reference_6b0c: str = Form(""),
 ):
-    if website.strip():
-        message_text, ok = "Thanks. Your message has been received.", True
+    if contact_reference_6b0c.strip():
+        message_text, ok = "Your message was not sent. Please retry or use the email link above.", False
     else:
         name, email, message = name.strip()[:100], email.strip()[:254], message.strip()[:5000]
         if not name or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email) or not message:
