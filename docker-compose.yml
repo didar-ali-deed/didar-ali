@@ -14,4 +14,6 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-portfolio@localhost}
       SENTIMENT_MODEL: ${SENTIMENT_MODEL:-distilbert-base-uncased-finetuned-sst-2-english}
+      SENTIMENT_API_URL: ${SENTIMENT_API_URL:-}
+      SENTIMENT_API_KEY: ${SENTIMENT_API_KEY:-}
       SECURE_COOKIES: ${SECURE_COOKIES:-false}
