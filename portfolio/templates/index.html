@@ -140,7 +140,8 @@
           <h2>Sentiment Analysis</h2>
         </div>
         <p class="section-copy">Explore how a pretrained language model reads the tone of a short review. Submit text
-          and get a sentiment label with its confidence score. The model runs on your device; the initial download is about 70 MB.</p>
+          and get a sentiment label with its confidence score. The model runs on your device; the initial download is
+          about 70 MB.</p>
       </div>
       <div class="demo-panel">
         <div class="demo-main">
@@ -153,8 +154,9 @@
           <form class="demo-form" id="sentiment-form"><label for="demo-text">Your text <span>Up to 2,000
                 characters</span></label><textarea id="demo-text" name="text" maxlength="2000" required rows="5"
               placeholder="For example: The service was quick, thoughtful, and easy to use."></textarea>
-            <div class="demo-form-footer"><button class="button button-primary" id="sentiment-submit" type="submit">Analyze sentiment <span
-                  aria-hidden="true">↗</span></button><span id="demo-loading" class="demo-loading">Analyzing…</span>
+            <div class="demo-form-footer"><button class="button button-primary" id="sentiment-submit"
+                type="submit">Analyze sentiment <span aria-hidden="true">↗</span></button><span id="demo-loading"
+                class="demo-loading">Analyzing…</span>
             </div>
           </form>
         </div>
@@ -163,7 +165,8 @@
           <div id="demo-output" class="demo-output" role="status" aria-live="polite"><span class="result-orbit"
               aria-hidden="true">✳</span>
             <h3>Ready when you are</h3>
-            <p id="demo-result-message">Your text is analyzed in your browser. The model downloads the first time you use it.</p>
+            <p id="demo-result-message">Your text is analyzed in your browser. The model downloads the first time you
+              use it.</p>
           </div>
           <div class="demo-meta"><span>MODEL</span><strong>DistilBERT ·
               SST-2</strong><span>OUTPUT</span><strong>Positive or
@@ -182,7 +185,7 @@
           If my
           work fits your team or a project you have in mind, I'd be glad to hear from you.</p>
         <div class="contact-details"><a href="mailto:{{ profile.email }}" class="contact-link">✉ {{ profile.email
-            }}</a><a href="tel:{{ profile.phone|replace(' ','') }}" class="contact-link">☎ {{ profile.phone }}</a>
+            }}</a>
           <p class="secondary-text">⌖ {{ profile.location }} · Open to relocation</p>
         </div>
         <div class="social-links"><a href="{{ profile.github }}" target="_blank" rel="noreferrer"
@@ -208,4 +211,5 @@
     </div>
   </section>
 </main>{% endblock %}
-{% block scripts %}<script type="module" src="{{ url_for('static', path='js/sentiment-demo.js') }}"></script>{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/sentiment-demo.js') }}"></script>{% endblock %}
