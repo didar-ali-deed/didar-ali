@@ -85,7 +85,8 @@
         "SQLite",
         "Power BI"
       ],
-      "image": "/projects/nyc-taxi-analytics.png",
+      "image": "/projects/nyc-taxi-analytics.webp",
+      "fullImage": "/projects/nyc-taxi-analytics.png",
       "imageLabel": "POWER BI / ANALYTICS",
       "metrics": [
         "18:00 peak · 71,329 trips",
@@ -116,7 +117,8 @@
         "Power BI",
         "DAX"
       ],
-      "image": "/projects/novacart-ecommerce-analytics.png",
+      "image": "/projects/novacart-ecommerce-analytics.webp",
+      "fullImage": "/projects/novacart-ecommerce-analytics.png",
       "imageLabel": "POWER BI / E-COMMERCE",
       "repository": "https://github.com/didar-ali-deed/novacart-ecommerce-analytics",
       "metrics": [
@@ -148,7 +150,8 @@
         "scikit-learn",
         "Power BI"
       ],
-      "image": "/projects/uci-retail-observatory.png",
+      "image": "/projects/uci-retail-observatory.webp",
+      "fullImage": "/projects/uci-retail-observatory.png",
       "imageLabel": "POWER BI / EXECUTIVE OVERVIEW",
       "repository": "https://github.com/didar-ali-deed/advanced-data-analytics-ml-pipeline",
       "metrics": [
@@ -182,7 +185,8 @@
         "Celery",
         "OCR"
       ],
-      "image": "/projects/identity-verification.png",
+      "image": "/projects/identity-verification.webp",
+      "fullImage": "/projects/identity-verification.png",
       "imageLabel": "KYC / DOCUMENT INTELLIGENCE",
       "repository": "https://github.com/didar-ali-deed/Identity-Verification-System",
       "metrics": [
@@ -213,7 +217,8 @@
         "InceptionResNetV1",
         "OpenCV"
       ],
-      "image": "/projects/face-recognition-liveness.png",
+      "image": "/projects/face-recognition-liveness.webp",
+      "fullImage": "/projects/face-recognition-liveness.png",
       "imageLabel": "FACE MATCHING / LIVENESS",
       "metrics": [
         "Face detection",
@@ -242,7 +247,8 @@
         "Librosa",
         "Transformers"
       ],
-      "image": "/projects/speech-emotion-recognition.png",
+      "image": "/projects/speech-emotion-recognition.webp",
+      "fullImage": "/projects/speech-emotion-recognition.png",
       "imageLabel": "WAV2VEC2 / AUDIO ML",
       "repository": "https://github.com/didar-ali-deed/Vocal-Sentiment-SER",
       "metrics": [
@@ -274,7 +280,8 @@
         "Streamlit",
         "SQLite"
       ],
-      "image": "/projects/health-ai-super-app.png",
+      "image": "/projects/health-ai-super-app.webp",
+      "fullImage": "/projects/health-ai-super-app.png",
       "imageLabel": "ML / HEALTHCARE AI",
       "repository": "https://github.com/didar-ali-deed/health-ai-super-app",
       "demo": "https://health-ai-super-app-deed.streamlit.app",
@@ -308,7 +315,8 @@
         "React",
         "ONNX Runtime"
       ],
-      "image": "/projects/sentiment-intelligence-lab.png",
+      "image": "/projects/sentiment-intelligence-lab.webp",
+      "fullImage": "/projects/sentiment-intelligence-lab.png",
       "imageLabel": "SENTIMENT ANALYSIS / NLP APP",
       "repository": "https://github.com/didar-ali-deed/sentiment-analysis-app",
       "metrics": [
@@ -338,7 +346,8 @@
         "Data Pipelines",
         "Deduplication"
       ],
-      "image": "/projects/job-data-scraper.png",
+      "image": "/projects/job-data-scraper.webp",
+      "fullImage": "/projects/job-data-scraper.png",
       "imageLabel": "WEB SCRAPING / DATA PIPELINE",
       "bullets": [
         "Built a Python/Playwright pipeline for collecting job data from multiple sources.",
@@ -347,7 +356,7 @@
       ]
     },
     {
-      "number": "09",
+      "number": "10",
       "title": "Maternal Disease Risk Prediction",
       "type": "Machine Learning · Healthcare AI",
       "disciplines": [
@@ -364,7 +373,8 @@
         "Machine Learning",
         "Render"
       ],
-      "image": "/projects/maternal-disease-risk.png",
+      "image": "/projects/maternal-disease-risk.webp",
+      "fullImage": "/projects/maternal-disease-risk.png",
       "imageLabel": "HEALTHCARE AI / ML DEPLOYMENT",
       "repository": "https://github.com/didar-ali-deed/maternal_disease_risk",
       "bullets": [

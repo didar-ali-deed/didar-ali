@@ -2,7 +2,7 @@
 <main id="main-content">
 <section id="about" class="hero-section"><div class="container"><div class="hero-layout"><div>
 <h1 class="hero-title">{{ profile.name }}</h1>
-<p class="hero-summary">I build with data, machine learning models, and Python. {{ profile.summary|join(' ') }}</p>
+<p class="hero-summary">I build with data, machine learning models, and Python. {{ profile.summary[0] }}</p><p class="hero-summary">{{ profile.summary[1] }}</p><p class="hero-summary">{{ profile.summary[2] }} {{ profile.summary[3] }}</p>
 <div class="hero-actions"><a href="#projects" class="button button-primary">Explore Projects ↓</a><a href="#contact" class="button button-secondary">Contact Me ↗</a></div>
 <div class="resume-links" aria-label="Download a CV">{% for resume in profile.resumes %}<a class="text-link" href="{{ resume.href|asset }}" download>{{ resume.label }} ↓</a>{% endfor %}</div>
 <div class="hero-meta"><span>⌖ {{ profile.location }}</span><span>Open to relocation</span></div>

@@ -14,6 +14,8 @@ class Project(ContentModel):
     title: str
     type: str
     description: str
+    image: str | None = None
+    fullImage: str | None = None
     impact: str
     tags: list[str]
     bullets: list[str]
