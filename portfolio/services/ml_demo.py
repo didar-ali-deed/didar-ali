@@ -11,8 +11,8 @@ from portfolio.settings import settings
 
 def is_demo_available() -> bool:
     """Check whether hosted inference or the optional local runtime is configured."""
-    if settings.sentiment_api_url and settings.sentiment_api_key:
-        return True
+    if settings.sentiment_api_url:
+        return bool(settings.sentiment_api_key)
     try:
         return all(find_spec(pkg) is not None for pkg in ("torch", "transformers"))
     except (ImportError, ValueError):
@@ -35,11 +35,11 @@ def _predict_remote(text: str) -> dict[str, str | float]:
     try:
         with urlopen(request, timeout=120) as response:
             result = json.loads(response.read())
-    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+        label = str(result.get("label", "")).upper()
+        score = float(result.get("score", -1))
+    except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, TypeError, ValueError) as exc:
         raise RuntimeError("The hosted sentiment service is temporarily unavailable. Please try again.") from exc
 
-    label = str(result.get("label", "")).upper()
-    score = float(result.get("score", -1))
     if label not in {"POSITIVE", "NEGATIVE"} or not 0 <= score <= 1:
         raise RuntimeError("The hosted sentiment service returned an invalid prediction.")
     return {"label": label, "score": score}
