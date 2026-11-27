@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="en" class="{{ theme }}" data-theme="{{ theme }}">
+
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{% block meta_description %}Portfolio of Didar Ali, AI/ML Engineer and Data Analyst, featuring machine learning, data analytics, and Python development projects.{% endblock %}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="{% block meta_description %}Portfolio of Didar Ali, AI/ML Engineer and Data Analyst, featuring machine learning, data analytics, and Python development projects.{% endblock %}">
   <title>{% block title %}Didar Ali | AI/ML Engineer, Data Analyst & Python Developer{% endblock %}</title>
   <link rel="canonical" href="{{ site_url }}{{ request.url.path }}">
   <meta property="og:type" content="website">
@@ -20,15 +23,29 @@
   <link rel="icon" href="{{ url_for('static', path='assets/icon.svg') }}" type="image/svg+xml">
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
 </head>
+
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><div class="container header-content">
-  <a href="/#about" class="brand"><span class="brand-mark">DA</span><span>Didar Ali</span></a>
-  <nav class="desktop-nav" aria-label="Main navigation">{% for item in nav_items %}<a class="nav-link" href="/{{ item.href }}">{{ item.label }}</a>{% endfor %}</nav>
-  <div class="header-actions"><a href="/#contact" class="header-cta">Let's talk ↗</a>
-    <form action="/theme" method="post"><input type="hidden" name="theme" value="{{ 'dark' if theme == 'light' else 'light' }}"><button class="icon-button" aria-label="Switch to {{ 'dark' if theme == 'light' else 'light' }} mode">{{ '☾' if theme == 'light' else '☼' }}</button></form>
-  </div>
-</div></header>
-{% block body %}{% endblock %}
-<footer class="site-footer"><div class="container"><p>© {{ now_year }} {{ profile.name }}<span>Data Analysis · AI/ML Engineering · Python Development</span></p><a href="#about" class="text-link">Back to Top ↑</a></div></footer>
-</body></html>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="/#about" class="brand"><span class="brand-mark">DA</span><span>Didar Ali</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">{% for item in nav_items %}<a class="nav-link"
+          href="/{{ item.href }}">{{ item.label }}</a>{% endfor %}</nav>
+      <div class="header-actions"><a href="/#contact" class="header-cta">Let's talk ↗</a>
+        <form action="/theme" method="post"><input type="hidden" name="theme"
+            value="{{ 'dark' if theme == 'light' else 'light' }}"><button class="icon-button"
+            aria-label="Switch to {{ 'dark' if theme == 'light' else 'light' }} mode">{{ '☾' if theme == 'light' else
+            '☼' }}</button></form>
+      </div>
+    </div>
+  </header>
+  {% block body %}{% endblock %}
+  <footer class="site-footer">
+    <div class="container">
+      <p>© {{ now_year }} {{ profile.name }}<span>Data Analysis · AI/ML Engineering · Python Development</span></p><a
+        href="#about" class="text-link">Back to Top ↑</a>
+    </div>
+  </footer>
+</body>
+
+</html>

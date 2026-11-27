@@ -1,10 +1,37 @@
 <div class="project-browser" role="group" aria-label="Filter projects">
-{% for filter in project_filters %}{% set key = {'All work':'all','Data Analysis':'data','AI/ML Engineering':'ml','Python Development':'python'}[filter] %}<a class="project-filter" aria-pressed="{{ 'true' if selected_tag == filter else 'false' }}" href="/projects?tag={{ key }}" hx-get="/projects?tag={{ key }}" hx-target="#projects-area" hx-push-url="true">{{ filter }} <span>{{ project_counts[filter] }}</span></a>{% endfor %}
+ {% for filter in project_filters %}{% set key = {'All work':'all','Data Analysis':'data','AI/ML
+ Engineering':'ml','Python Development':'python'}[filter] %}<a class="project-filter"
+  aria-pressed="{{ 'true' if selected_tag == filter else 'false' }}" href="/projects?tag={{ key }}"
+  hx-get="/projects?tag={{ key }}" hx-target="#projects-area" hx-push-url="true">{{ filter }} <span>{{
+   project_counts[filter] }}</span></a>{% endfor %}
 </div>
 <p class="project-count" role="status">Showing {{ filtered_projects|length }} of {{ projects|length }} projects</p>
 <div class="project-grid">
-{% for project in filtered_projects %}
-<article class="project-card"><div class="project-preview"><div class="project-cover">{% if project.image %}<img src="{{ project.image|asset }}" alt="{{ project.title }} project thumbnail" width="960" height="540" loading="lazy" decoding="async">{% else %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}</div><span class="preview-hint" aria-hidden="true">View project ↗</span></div>
-<div class="project-content"><p class="project-type">{{ project.type }}</p><h3><a class="project-title-link" href="/projects/{{ project.number }}">{{ project.title }}</a></h3><p class="project-description">{{ project.description }}</p><div class="tag-list" role="list" aria-label="Technology stack: {{ project.tags|join(', ') }}">{% for tag in project.tags[:4] %}<span class="tag" role="listitem">{{ tag }}</span>{% endfor %}{% if project.tags|length > 4 %}<span class="tag tag-overflow" role="listitem" aria-label="{{ project.tags|length - 4 }} additional technologies">+{{ project.tags|length - 4 }}</span>{% endif %}</div><div class="project-bottom"><p class="project-impact">{{ project.impact }}</p><div class="project-actions">{% if project.repository %}<a class="project-link" href="{{ project.repository }}" target="_blank" rel="noreferrer">Code ↗</a>{% endif %}{% if project.demo %}<a class="project-link" href="{{ project.demo }}" target="_blank" rel="noreferrer">Live demo ↗</a>{% endif %}<a class="text-link" href="/projects/{{ project.number }}">Details ›</a></div></div></div></article>
-{% else %}<p>No projects match that filter.</p>{% endfor %}
+ {% for project in filtered_projects %}
+ <article class="project-card">
+  <div class="project-preview">
+   <div class="project-cover">{% if project.image %}<img src="{{ project.image|asset }}"
+     alt="{{ project.title }} project thumbnail" width="960" height="540" loading="lazy" decoding="async">{% else
+    %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}</div><span class="preview-hint"
+    aria-hidden="true">View project ↗</span>
+  </div>
+  <div class="project-content">
+   <p class="project-type">{{ project.type }}</p>
+   <h3><a class="project-title-link" href="/projects/{{ project.number }}">{{ project.title }}</a></h3>
+   <p class="project-description">{{ project.description }}</p>
+   <div class="tag-list" role="list" aria-label="Technology stack: {{ project.tags|join(', ') }}">{% for tag in
+    project.tags[:4] %}<span class="tag" role="listitem">{{ tag }}</span>{% endfor %}{% if project.tags|length > 4
+    %}<span class="tag tag-overflow" role="listitem"
+     aria-label="{{ project.tags|length - 4 }} additional technologies">+{{ project.tags|length - 4 }}</span>{% endif %}
+   </div>
+   <div class="project-bottom">
+    <p class="project-impact">{{ project.impact }}</p>
+    <div class="project-actions">{% if project.repository %}<a class="project-link" href="{{ project.repository }}"
+      target="_blank" rel="noreferrer">Code ↗</a>{% endif %}{% if project.demo %}<a class="project-link"
+      href="{{ project.demo }}" target="_blank" rel="noreferrer">Live demo ↗</a>{% endif %}<a class="text-link"
+      href="/projects/{{ project.number }}">Details ›</a></div>
+   </div>
+  </div>
+ </article>
+ {% else %}<p>No projects match that filter.</p>{% endfor %}
 </div>

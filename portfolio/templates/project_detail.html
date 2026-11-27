@@ -1,1 +1,14 @@
-{% extends "base.html" %}{% block title %}{{ project.title }} | Didar Ali{% endblock %}{% block meta_description %}{{ project.description }}{% endblock %}{% block body %}<main id="main-content"><section class="section-wrap"><div class="container"><a class="text-link" href="/projects">← All projects</a><p class="eyebrow">{{ project.type }}</p><h1>{{ project.title }}</h1><p class="section-copy">{{ project.description }}</p>{% if project.image %}<img src="{{ (project.fullImage or project.image)|asset }}" alt="{{ project.imageLabel or project.title }}" style="max-width:100%;margin-block:2rem">{% endif %}<h2>{{ project.impact }}</h2><ul>{% for bullet in project.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul><div class="tag-list">{% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div></div></section></main>{% endblock %}
+{% extends "base.html" %}{% block title %}{{ project.title }} | Didar Ali{% endblock %}{% block meta_description %}{{
+project.description }}{% endblock %}{% block body %}<main id="main-content">
+ <section class="section-wrap">
+  <div class="container"><a class="text-link" href="/projects">← All projects</a>
+   <p class="eyebrow">{{ project.type }}</p>
+   <h1>{{ project.title }}</h1>
+   <p class="section-copy">{{ project.description }}</p>{% if project.image %}<img
+    src="{{ (project.fullImage or project.image)|asset }}" alt="{{ project.imageLabel or project.title }}"
+    style="max-width:100%;margin-block:2rem">{% endif %}<h2>{{ project.impact }}</h2>
+   <ul>{% for bullet in project.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
+   <div class="tag-list">{% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+  </div>
+ </section>
+</main>{% endblock %}
