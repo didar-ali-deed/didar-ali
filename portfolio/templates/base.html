@@ -1,28 +1,55 @@
 <!doctype html>
 <html lang="en" class="{{ theme }}" data-theme="{{ theme }}">
 
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO -->
   <meta name="description"
-    content="{% block meta_description %}Portfolio of Didar Ali, Computer Systems Engineer specializing in Artificial Intelligence, Machine Learning, Data Engineering, and Python Development. Explore projects in intelligent automation, predictive modeling, data-driven insights, and software engineering.{% endblock %}">
-  <title>{% block title %}Didar Ali {% endblock %}</title>
+    content="{% block meta_description %}Official portfolio of Didar Ali, Computer Systems Engineer specializing in Artificial Intelligence, Machine Learning, Data Analytics, Data Engineering, and Python Development. Explore AI projects, software engineering, and technical skills.{% endblock %}">
+
+  <title>{% block title %}Didar Ali | AI Engineer, Data Analyst & Python Developer{% endblock %}</title>
+
   <link rel="canonical" href="{{ site_url }}{{ request.url.path }}">
+
+  <!-- Website identity -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Didar Ali Portfolio">
+  <meta property="og:site_name" content="Didar Ali">
   <meta property="og:title" content="{{ self.title()|striptags }}">
   <meta property="og:description" content="{{ self.meta_description()|striptags }}">
   <meta property="og:url" content="{{ site_url }}{{ request.url.path }}">
   <meta property="og:image" content="{{ site_url }}{{ url_for('static', path='assets/profile/portrait.png') }}">
   <meta property="og:image:alt" content="Portrait of Didar Ali">
+
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ self.title()|striptags }}">
   <meta name="twitter:description" content="{{ self.meta_description()|striptags }}">
   <meta name="twitter:image" content="{{ site_url }}{{ url_for('static', path='assets/profile/portrait.png') }}">
-  <link rel="stylesheet" href="{{ url_for('static', path='css/global.css') }}">
+
+  <!-- Favicon -->
   <link rel="icon" href="{{ url_for('static', path='assets/icon.svg') }}" type="image/svg+xml">
+
+  <!-- Website name for Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Didar Ali",
+    "alternateName": "Didar Ali Portfolio",
+    "url": "{{ site_url }}"
+  }
+  </script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', path='css/global.css') }}">
+
+  <!-- HTMX -->
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
 </head>
+
 
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
