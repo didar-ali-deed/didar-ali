@@ -160,10 +160,10 @@
             </div>
           </form>
           {% else %}<div class="demo-setup"><span class="demo-status-dot"></span>
-            <div><strong>Model runtime isn’t installed</strong>
-              <p>Install the optional ML packages in your active virtual environment, then restart the app.</p>
+            <div><strong>Model service isn’t configured</strong>
+              <p>Configure the hosted inference service with SENTIMENT_API_URL and SENTIMENT_API_KEY, or install the optional ML packages for local inference.</p>
               <code>python -m pip install -r requirements-ml.txt</code>
-              <p class="demo-footnote">The first analysis downloads the pretrained model and may take a little while.
+              <p class="demo-footnote">The first analysis may take longer while the pretrained model is downloaded and loaded.
               </p>
             </div>
           </div>{% endif %}
