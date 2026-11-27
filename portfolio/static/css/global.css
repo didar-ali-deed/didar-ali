@@ -2922,6 +2922,10 @@ h3 {
    display: inline-flex;
 }
 
+.demo-loading.is-visible {
+   display: inline-flex;
+}
+
 .demo-result-card {
    display: flex;
    flex-direction: column;

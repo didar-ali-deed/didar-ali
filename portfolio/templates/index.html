@@ -140,8 +140,7 @@
           <h2>Sentiment Analysis</h2>
         </div>
         <p class="section-copy">Explore how a pretrained language model reads the tone of a short review. Submit text
-          and
-          get a sentiment label with its confidence score.</p>
+          and get a sentiment label with its confidence score. The model runs on your device; the initial download is about 70 MB.</p>
       </div>
       <div class="demo-panel">
         <div class="demo-main">
@@ -151,31 +150,20 @@
               <h3>Try the model</h3>
             </div>
           </div>
-          {% if sentiment_demo_ready %}<form class="demo-form" hx-post="/api/demo/sentiment" hx-target="#demo-output"
-            hx-swap="innerHTML" hx-indicator="#demo-loading"><label for="demo-text">Your text <span>Up to 2,000
+          <form class="demo-form" id="sentiment-form"><label for="demo-text">Your text <span>Up to 2,000
                 characters</span></label><textarea id="demo-text" name="text" maxlength="2000" required rows="5"
               placeholder="For example: The service was quick, thoughtful, and easy to use."></textarea>
-            <div class="demo-form-footer"><button class="button button-primary" type="submit">Analyze sentiment <span
+            <div class="demo-form-footer"><button class="button button-primary" id="sentiment-submit" type="submit">Analyze sentiment <span
                   aria-hidden="true">↗</span></button><span id="demo-loading" class="demo-loading">Analyzing…</span>
             </div>
           </form>
-          {% else %}<div class="demo-setup"><span class="demo-status-dot"></span>
-            <div><strong>Model runtime isn’t installed</strong>
-              <p>Install the optional ML packages in your active virtual environment, then restart the app.</p>
-              <code>python -m pip install -r requirements-ml.txt</code>
-              <p class="demo-footnote">The first analysis downloads the pretrained model and may take a little while.
-              </p>
-            </div>
-          </div>{% endif %}
         </div>
         <aside class="demo-result-card">
           <p class="eyebrow">MODEL OUTPUT</p>
           <div id="demo-output" class="demo-output" role="status" aria-live="polite"><span class="result-orbit"
               aria-hidden="true">✳</span>
             <h3>Ready when you are</h3>
-            <p>{% if sentiment_demo_ready %}Your prediction and confidence score will appear here.{% else %}The demo
-              will be
-              ready after the model runtime is installed.{% endif %}</p>
+            <p id="demo-result-message">Your text is analyzed in your browser. The model downloads the first time you use it.</p>
           </div>
           <div class="demo-meta"><span>MODEL</span><strong>DistilBERT ·
               SST-2</strong><span>OUTPUT</span><strong>Positive or
@@ -220,3 +208,4 @@
     </div>
   </section>
 </main>{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', path='js/sentiment-demo.js') }}"></script>{% endblock %}

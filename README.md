@@ -19,12 +19,12 @@ Open `http://localhost:8000`. The project browser supports `/projects?tag=ml`, `
 - Jinja2 server rendering for the portfolio, project index, and project details.
 - Content validated from `portfolio/content.json` using Pydantic models.
 - Theme stored in an HttpOnly cookie and rendered server-side.
-- HTMX project filtering and contact/demo form responses.
+- HTMX project filtering and contact form responses; browser-side sentiment analysis with a quantized ONNX model.
 - Contact validation and email delivery through Resend (`RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`) or SMTP fallback settings.
 - `/api/projects`, `/sitemap.xml`, `/feed.xml`, and `/robots.txt`.
-- `/api/demo/sentiment` uses a real Transformers sentiment model, loaded lazily. Install dependencies with `pip install -r requirements.txt`; the model runtime is included so the Vercel deployment can serve the demo. Set `SENTIMENT_MODEL` to use a local model or a different model. On Vercel, the default model downloads into `/tmp` on first inference, so the initial request can take longer while it warms the cache.
+- The homepage sentiment demo runs DistilBERT in the visitor's browser through Transformers.js. It downloads the quantized ONNX model from Hugging Face on first use (about 70 MB); text is not sent to the portfolio server. The `/api/demo/sentiment` endpoint remains available for local server-side inference when the optional ML dependencies are installed with `pip install -r requirements-ml.txt`.
 
-The ML endpoint returns a clear unavailable response if the model cannot be loaded. It does not substitute a keyword heuristic for model inference. PyTorch is installed from its CPU wheel index to avoid bundling CUDA libraries into the serverless function.
+The optional ML endpoint returns a clear unavailable response if the model cannot be loaded. It does not substitute a keyword heuristic for model inference.
 
 ## Configuration
 
@@ -36,7 +36,7 @@ Copy `.env.example` to `.env` and set the public URL, contact email, and Resend 
 docker compose up --build
 ```
 
-`render.yaml` provides a Render Docker deployment. Set the environment variables in the provider dashboard. The Vercel Python function can be larger than a typical API bundle because it contains PyTorch; if Vercel reports a function size limit, enable Large Functions for the project or host inference separately.
+`render.yaml` provides a Render Docker deployment. Set the environment variables in the provider dashboard. The live homepage demo does not require a separate inference service or server-side ML packages.
 
 ## Tests
 

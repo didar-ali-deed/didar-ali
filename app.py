@@ -14,7 +14,7 @@ from portfolio.data import (
 )
 from portfolio.services.contact import send_contact_message
 from portfolio.services.feeds import rss_xml, sitemap_xml
-from portfolio.services.ml_demo import is_demo_available, predict_sentiment
+from portfolio.services.ml_demo import predict_sentiment
 from portfolio.settings import settings
 
 ROOT = Path(__file__).parent
@@ -40,7 +40,6 @@ def page_context(request: Request, **extra):
         "filtered_projects": projects,
         "selected_tag": "All work",
         "now_year": datetime.now().year,
-        "sentiment_demo_ready": is_demo_available(),
         **extra,
     }
 
