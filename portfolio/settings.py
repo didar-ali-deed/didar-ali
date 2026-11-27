@@ -12,7 +12,7 @@ def _load_local_env() -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, value = line.split("=", 1)
-        value = value.strip().strip("\"'")
+        value = value.strip().strip("\\"'")
         os.environ.setdefault(key.strip(), value)
 
 
@@ -43,6 +43,8 @@ class Settings:
     smtp_password: str = os.getenv("SMTP_PASSWORD", "")
     smtp_from: str = os.getenv("SMTP_FROM", "portfolio@localhost")
     sentiment_model: str = os.getenv("SENTIMENT_MODEL", "distilbert-base-uncased-finetuned-sst-2-english")
+    sentiment_api_url: str = os.getenv("SENTIMENT_API_URL", "").rstrip("/")
+    sentiment_api_key: str = os.getenv("SENTIMENT_API_KEY", "")
     secure_cookies: bool = os.getenv("SECURE_COOKIES", "false").lower() in {"1", "true", "yes", "on"}
 
 
