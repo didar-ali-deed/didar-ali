@@ -623,10 +623,10 @@ textarea:disabled {
 
 .portrait-card figcaption {
   display: grid;
-  gap: 0.65rem;
-  padding: 1rem 1.15rem 1.15rem;
+  gap: 0.6rem;
+  padding: 0.85rem;
   border-top: 0;
-  background: var(--accent);
+  background: var(--surface);
   color: #fff;
 }
 
@@ -634,6 +634,11 @@ textarea:disabled {
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--r-md);
+  background: var(--accent);
   color: #fff;
   font-size: 0.9rem;
   font-weight: 600;
@@ -645,10 +650,19 @@ textarea:disabled {
 }
 
 .portrait-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.portrait-specialties li {
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--r-md);
+  background: var(--accent);
   color: #fff;
-  font-size: 0.84rem;
-  font-weight: 500;
-  line-height: 1.65;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .portrait-card strong {
@@ -889,6 +903,17 @@ textarea:disabled {
   height: 100%;
 }
 
+.project-preview img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.25s ease;
+}
+
+.project-card:hover .project-preview img,
+.project-card:focus-within .project-preview img {
+  transform: scale(1.025);
+}
+
 .project-preview {
   display: block;
   position: relative;
@@ -985,12 +1010,14 @@ textarea:disabled {
 }
 
 .project-impact {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+  padding: 0.8rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--surface-2);
   color: var(--heading);
-  font-size: 0.875rem;
+  font-size: 0.925rem;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .project-actions,
@@ -1002,8 +1029,25 @@ textarea:disabled {
 }
 
 .project-actions {
-  justify-content: space-between;
-  margin-top: 0.5rem;
+  justify-content: flex-start;
+  gap: 0.35rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.project-actions .text-link {
+  justify-content: center;
+  min-height: 2.4rem;
+  margin-left: auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+}
+
+.project-actions .text-link:hover {
+  background: var(--accent);
+  color: var(--on-cta);
+  text-decoration: none;
 }
 
 .project-link {
