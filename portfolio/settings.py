@@ -12,7 +12,7 @@ def _load_local_env() -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, value = line.split("=", 1)
-        value = value.strip().strip("\\"'")
+        value = value.strip().strip(chr(34) + chr(39))
         os.environ.setdefault(key.strip(), value)
 
 
