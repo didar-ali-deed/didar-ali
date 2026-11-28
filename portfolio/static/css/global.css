@@ -3392,9 +3392,14 @@ h3 {
 
 .hero-section {
    display: flex;
-   min-height: 90svh;
    align-items: center;
    padding-block: var(--section-space);
+}
+
+@media (min-width: 1024px) {
+   .hero-section {
+      min-height: 90svh;
+   }
 }
 
 .hero-section>.container {
@@ -4012,12 +4017,6 @@ h3 {
    }
 }
 
-@media (max-width: 899px) {
-   .hero-section {
-      min-height: 90svh;
-   }
-}
-
 @media (max-width: 639px) {
    .section-intro {
       grid-template-columns: minmax(0, 1fr);
@@ -4025,7 +4024,6 @@ h3 {
    }
 
    .hero-section {
-      min-height: 90svh;
       padding-block: var(--section-space);
    }
 
@@ -4596,5 +4594,84 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
    .typing-active::after {
       animation: none;
+   }
+}
+
+@media (max-width: 768px) {
+   .hero-section {
+      min-height: auto;
+      align-items: flex-start;
+      padding-block: clamp(2rem, 6vw, 3.5rem);
+      padding-bottom: 0.25rem;
+   }
+
+   .section-wrap {
+      padding-block: clamp(2.5rem, 8vw, 4rem);
+   }
+
+   #experience {
+      padding-top: 0.25rem;
+   }
+
+   .section-intro {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 0.5rem;
+   }
+
+   #about .hero-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+   }
+
+   .hero-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+   }
+
+   .metric-strip {
+      display: contents;
+   }
+
+   .metric-item {
+      min-width: 0;
+      gap: 0.15rem;
+      padding: 0;
+      border: 0;
+   }
+
+   .hero-bottom > .text-link {
+      display: inline-flex;
+      align-self: end;
+   }
+
+   .desktop-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+   }
+
+   .desktop-nav::-webkit-scrollbar {
+      display: none;
+   }
+
+   .nav-link {
+      flex: 0 0 auto;
+      padding: 0.35rem 0.3rem;
+      font-size: 0.72rem;
+      white-space: nowrap;
+   }
+
+   .desktop-nav .nav-link:last-child {
+      grid-column: auto;
+      justify-self: auto;
    }
 }
