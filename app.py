@@ -137,9 +137,9 @@ def sentiment_demo(request: Request, text: str = Form(...)):
     return result
 
 
-@app.get("/sitemap.xml")
+@app.get("/sitemap.xml", include_in_schema=False)
 def sitemap():
-    return Response(sitemap_xml(), media_type="application/xml")
+    return Response(sitemap_xml(), media_type="application/xml", headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/feed.xml")
@@ -147,9 +147,9 @@ def feed():
     return Response(rss_xml(), media_type="application/rss+xml")
 
 
-@app.get("/robots.txt", response_class=Response)
+@app.get("/robots.txt", response_class=Response, include_in_schema=False)
 def robots():
-    return Response("User-agent: *\nAllow: /\nSitemap: " + settings.site_url.rstrip("/") + "/sitemap.xml\n", media_type="text/plain")
+    return Response("User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: " + settings.site_url.rstrip("/") + "/sitemap.xml\n", media_type="text/plain")
 
 
 @app.get("/googlef2d797e53aa5a1b2.html")
