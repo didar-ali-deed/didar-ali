@@ -1559,6 +1559,53 @@ textarea:disabled {
    }
 }
 
+@keyframes role-float {
+   0%,
+   100% {
+      transform: translateY(0);
+   }
+
+   50% {
+      transform: translateY(-3px);
+   }
+}
+
+.hero-identification {
+   width: fit-content;
+   max-width: 100%;
+   animation: role-float 4s ease-in-out infinite;
+}
+
+@keyframes section-reveal {
+   from {
+      opacity: 0;
+      transform: translateY(14px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+@supports (animation-timeline: view()) {
+   .section-wrap {
+      animation: section-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .hero-identification {
+      animation: none;
+   }
+
+   .section-wrap {
+      animation: none;
+   }
+}
+
 @media (max-width: 359px) {
    .container {
       width: calc(100% - 1.5rem);
