@@ -1,3 +1,24 @@
+const roleTyping = document.querySelector("#role-typing");
+
+if (roleTyping && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const roleText = roleTyping.textContent.trim();
+  roleTyping.textContent = "";
+  roleTyping.classList.add("typing-active");
+  let position = 0;
+
+  function typeNextCharacter() {
+    position += 1;
+    roleTyping.textContent = roleText.slice(0, position);
+    if (position < roleText.length) {
+      window.setTimeout(typeNextCharacter, 38);
+    } else {
+      roleTyping.classList.remove("typing-active");
+    }
+  }
+
+  window.setTimeout(typeNextCharacter, 350);
+}
+
 const form = document.querySelector("#sentiment-form");
 
 if (form) {
