@@ -4413,3 +4413,82 @@ h3 {
       grid-template-columns: minmax(0, 1fr);
    }
 }
+
+/* Professional typography: a restrained system sans-serif scale. */
+body {
+   font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif;
+   font-size: 1rem;
+   line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+   font-family: inherit;
+   font-weight: 600;
+   letter-spacing: -0.02em;
+   line-height: 1.2;
+}
+
+h1 {
+   font-size: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+h2,
+.section-intro h2,
+#contact h2 {
+   font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+}
+
+h3 {
+   font-size: 1.2rem;
+}
+
+.hero-title {
+   font-size: clamp(2.75rem, 5.5vw, 4rem);
+}
+
+.hero-identification,
+.hero-kicker,
+.eyebrow,
+.project-type,
+.experience-period,
+.tag,
+.project-filter span,
+.metric-item span {
+   font-family: inherit;
+   letter-spacing: 0.01em;
+}
+
+.hero-identification,
+.eyebrow {
+   text-transform: none;
+}
+
+.metric-item strong {
+   font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+}
+
+#projects .project-content h3 {
+   font-size: 1rem;
+   font-weight: 600;
+   letter-spacing: 0;
+}
+
+#projects .project-description {
+   font-size: 0.9rem;
+   line-height: 1.55;
+}
+
+@media (max-width: 639px) {
+   .hero-title {
+      font-size: clamp(2.35rem, 9vw, 3rem);
+   }
+
+   h2,
+   .section-intro h2,
+   #contact h2 {
+      font-size: 1.8rem;
+   }
+}
