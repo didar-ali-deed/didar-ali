@@ -1,22 +1,39 @@
 const roleTyping = document.querySelector("#role-typing");
 
 if (roleTyping && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const roleText = roleTyping.textContent.trim();
+  const roles = roleTyping.textContent.split(/\s*·\s*/).filter(Boolean);
   roleTyping.textContent = "";
   roleTyping.classList.add("typing-active");
+  let roleIndex = 0;
   let position = 0;
+  let deleting = false;
 
-  function typeNextCharacter() {
-    position += 1;
-    roleTyping.textContent = roleText.slice(0, position);
-    if (position < roleText.length) {
-      window.setTimeout(typeNextCharacter, 38);
-    } else {
-      roleTyping.classList.remove("typing-active");
+  function animateRole() {
+    const role = roles[roleIndex];
+    if (!deleting) {
+      position += 1;
+      roleTyping.textContent = role.slice(0, position);
+      if (position === role.length) {
+        deleting = true;
+        window.setTimeout(animateRole, 1300);
+        return;
+      }
+      window.setTimeout(animateRole, 55);
+      return;
     }
+
+    position -= 1;
+    roleTyping.textContent = role.slice(0, position);
+    if (position === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      window.setTimeout(animateRole, 280);
+      return;
+    }
+    window.setTimeout(animateRole, 28);
   }
 
-  window.setTimeout(typeNextCharacter, 350);
+  window.setTimeout(animateRole, 350);
 }
 
 const form = document.querySelector("#sentiment-form");
