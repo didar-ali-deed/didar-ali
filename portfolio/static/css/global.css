@@ -4449,6 +4449,19 @@ h3 {
    font-size: clamp(2.75rem, 5.5vw, 4rem);
 }
 
+.hero-identification {
+   font-size: 1.1rem;
+   font-weight: 600;
+   line-height: 1.5;
+}
+
+.hero-summary {
+   max-width: 62ch;
+   margin-top: 1rem;
+   font-size: clamp(1.1rem, 1.25vw, 1.2rem);
+   line-height: 1.7;
+}
+
 .hero-identification,
 .hero-kicker,
 .eyebrow,
@@ -4490,5 +4503,13 @@ h3 {
    .section-intro h2,
    #contact h2 {
       font-size: 1.8rem;
+   }
+
+   .hero-identification {
+      font-size: 1rem;
+   }
+
+   .hero-summary {
+      font-size: 1.05rem;
    }
 }
