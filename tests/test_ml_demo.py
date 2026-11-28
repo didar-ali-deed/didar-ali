@@ -20,6 +20,7 @@ def test_home_explains_browser_model_setup(client):
     response = client.get("/")
     assert response.status_code == 200
     page = " ".join(response.text.split())
-    assert "initial download is about 70 MB" in page
+    assert "Try the interactive model" in page
+    assert "about 70 MB on first use" in page
     assert "The model downloads the first time you" in page
     assert "/static/js/sentiment-demo.js" in response.text

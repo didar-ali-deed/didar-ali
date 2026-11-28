@@ -66,7 +66,10 @@
         <p class="section-copy">A focused selection across data engineering, AI engineering, machine learning, and Python development. Each project links to its implementation and technical details.</p>
       </div>
       <div id="projects-area">{% include "partials/project_grid.html" %}</div>
-      <p><a class="text-link" href="/projects">Browse all projects →</a></p>
+      <div class="hero-actions project-section-actions">
+        <a class="text-link" href="/projects">Browse all projects →</a>
+        <a class="button button-secondary" href="#contact">Discuss an opportunity</a>
+      </div>
     </div>
   </section>
 
@@ -88,8 +91,8 @@
           <p class="secondary-text">{{ item.period }}</p><span class="tag">{{ item.result }}</span>{% if item.board %}<p
             class="secondary-text">{{ item.board }}</p>{% endif %}
         </article>{% endfor %}</div>
-      <div class="credentials">
-        <h3 class="credential-heading">Certifications</h3>
+      <details class="credentials compact-disclosure">
+        <summary class="credential-heading">Certifications ({{ certifications|length }})</summary>
         <div class="cert-grid">{% for cert in certifications %}<article class="cert-card"><a class="cert-thumb"
               href="{{ cert.image|asset }}" target="_blank" rel="noreferrer"><img src="{{ cert.image|asset }}"
                 alt=""></a>
@@ -98,7 +101,7 @@
               <p>{{ cert.date }}</p>
             </div>
           </article>{% endfor %}</div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -136,10 +139,10 @@
           <p class="eyebrow"><span>06</span> Interactive Demo</p>
           <h2>Sentiment Analysis</h2>
         </div>
-        <p class="section-copy">Explore how a pretrained language model reads the tone of a short review. Submit text
-          and get a sentiment label with its confidence score. The model runs on your device; the initial download is
-          about 70 MB.</p>
+        <p class="section-copy">Try a browser-based sentiment classifier. The model runs on your device and downloads on first use.</p>
       </div>
+      <details class="compact-disclosure demo-disclosure">
+        <summary>Try the interactive model <span>DistilBERT · about 70 MB on first use</span></summary>
       <div class="demo-panel">
         <div class="demo-main">
           <div class="demo-heading"><span class="demo-mark">AI</span>
@@ -170,6 +173,7 @@
               negative sentiment</strong></div>
         </aside>
       </div>
+      </details>
     </div>
   </section>
 

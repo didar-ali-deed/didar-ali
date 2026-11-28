@@ -123,6 +123,11 @@
     {
       "number": "09",
       "title": "UCI Retail Observatory",
+      "caseStudy": {
+        "problem": "Historical retail data needs careful validation and time-aware forecasting before business trends can be trusted.",
+        "contribution": "Built a 25-stage Python and SQL workflow, relational tables, 22 business queries, and three Power BI report pages. Evaluated forecasting with chronological splits and expanding-window cross-validation.",
+        "result": "Accepted 1,044,843 rows. Ridge achieved holdout MAE GBP 11,275.68, 8.1% below the same-weekday baseline across a 142-day test. This historical result does not guarantee future performance."
+      },
       "type": "Data Analytics / Machine Learning / Power BI",
       "disciplines": [
         "Data Analysis",
@@ -159,6 +164,11 @@
     {
       "number": "03",
       "title": "Identity Verification System",
+      "caseStudy": {
+        "problem": "KYC decisions need to combine document and biometric checks while preserving evidence for review.",
+        "contribution": "Built a FastAPI verification workflow for MRZ/VIZ extraction, cross-validation, liveness, duplicate detection, watchlist screening, and decisioning; integrated Redis/Celery processing and PostgreSQL audit tables.",
+        "result": "Delivered 10 verification stages, a five-channel weighted score, 11 hard-rule overrides, and nine PostgreSQL tables for stage results and audit logs."
+      },
       "type": "Python Backend · AI Engineering",
       "disciplines": [
         "AI/ML Engineering",
@@ -223,6 +233,11 @@
     {
       "number": "05",
       "title": "Speech Emotion Recognition",
+      "caseStudy": {
+        "problem": "Recognize emotion in speech while evaluating how environmental noise affects model performance.",
+        "contribution": "Built audio preprocessing, batched Wav2Vec2 feature extraction, fine-tuning, and evaluation on RAVDESS and TESS, including noise augmentation.",
+        "result": "Published research reports 79.01% accuracy. The evaluation also tested performance under environmental noise."
+      },
       "type": "Published Research · Audio ML",
       "disciplines": [
         "AI/ML Engineering"
@@ -289,6 +304,11 @@
     {
       "number": "07",
       "title": "Sentiment Analysis Lab",
+      "caseStudy": {
+        "problem": "Provide sentiment predictions through a full web app and a lightweight model-serving path.",
+        "contribution": "Fine-tuned BERT on IMDb, built a FastAPI inference workflow with a React interface, and served DistilBERT through Flask with ONNX Runtime.",
+        "result": "The BERT model reports 93.66% test accuracy; the ONNX path supports single-text and batch analysis."
+      },
       "type": "NLP · Full-stack ML",
       "disciplines": [
         "AI/ML Engineering",
