@@ -16,12 +16,10 @@ def test_sentiment_endpoint_validates_input(client):
     assert response.status_code == 422
 
 
-def test_home_explains_optional_model_setup(client, monkeypatch):
-    import app
-
-    monkeypatch.setattr(app, "is_demo_available", lambda: False)
+def test_home_explains_browser_model_setup(client):
     response = client.get("/")
     assert response.status_code == 200
-    assert "Model runtime isn’t installed" in response.text
-    assert "python -m pip install -r requirements-ml.txt" in response.text
-    assert "Install requirements-ml.txt to enable the live model demo." not in response.text
+    page = " ".join(response.text.split())
+    assert "initial download is about 70 MB" in page
+    assert "The model downloads the first time you" in page
+    assert "/static/js/sentiment-demo.js" in response.text

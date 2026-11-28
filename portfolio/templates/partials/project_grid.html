@@ -1,11 +1,11 @@
-<div class="project-browser" role="group" aria-label="Filter projects">
-  {% for filter in project_filters %}{% set key = {'All work':'all','Data Analysis':'data','AI/ML
-  Engineering':'ml','Python Development':'python'}[filter] %}<a class="project-filter"
+{% if not featured_mode %}<div class="project-browser" role="group" aria-label="Filter projects">
+  {% for filter in project_filters %}{% set key = {'All work':'all','Data Analysis':'data','Data Engineering':'data-eng','AI/ML Engineering':'ml','Python Development':'python'}[filter] %}<a class="project-filter"
     aria-pressed="{{ 'true' if selected_tag == filter else 'false' }}" href="/projects?tag={{ key }}"
     hx-get="/projects?tag={{ key }}" hx-target="#projects-area" hx-push-url="true">{{ filter }} <span>{{
       project_counts[filter] }}</span></a>{% endfor %}
 </div>
-<p class="project-count" role="status">Showing {{ filtered_projects|length }} of {{ projects|length }} projects</p>
+{% endif %}
+<p class="project-count" role="status">{% if featured_mode %}{{ filtered_projects|length }} featured projects{% else %}Showing {{ filtered_projects|length }} of {{ projects|length }} projects{% endif %}</p>
 <div class="project-grid">
   {% for project in filtered_projects %}
   <article class="project-card">

@@ -43,7 +43,7 @@ education = content.education
 certifications = content.certifications
 publication = content.publication
 nav_items = content.navItems
-PROJECT_FILTERS = ["All work", "Data Analysis", "AI/ML Engineering", "Python Development"]
+PROJECT_FILTERS = ["All work", "Data Analysis", "Data Engineering", "AI/ML Engineering", "Python Development"]
 
 
 def filtered_projects(tag: str | None = None) -> list[Project]:

@@ -37,6 +37,7 @@ def page_context(request: Request, **extra):
         "certifications": certifications, "publication": publication,
         "project_filters": PROJECT_FILTERS, "site_url": settings.site_url.rstrip("/"),
         "project_counts": {label: len(filtered_projects(None if label == "All work" else label)) for label in PROJECT_FILTERS},
+        "featured_mode": False,
         "filtered_projects": projects,
         "selected_tag": "All work",
         "now_year": datetime.now().year,
@@ -51,12 +52,17 @@ def home(request: Request, sent: bool | None = None):
         contact_notice = "Message sent. I will reply to your email soon."
     elif sent is False:
         contact_notice = "Message could not be sent. Please use the email link or contact form again."
-    return templates.TemplateResponse(request, "index.html", page_context(request, contact_notice=contact_notice))
+    featured_numbers = ("09", "03", "05", "07")
+    featured_projects = [project for number in featured_numbers for project in projects if project.number == number]
+    return templates.TemplateResponse(
+        request, "index.html",
+        page_context(request, contact_notice=contact_notice, filtered_projects=featured_projects, featured_mode=True),
+    )
 
 
 @app.get("/projects", response_class=HTMLResponse, name="projects_page")
 def projects_page(request: Request, tag: str | None = None):
-    aliases = {"all": None, "ml": "AI/ML Engineering", "ai": "AI/ML Engineering", "data": "Data Analysis", "python": "Python Development"}
+    aliases = {"all": None, "ml": "AI/ML Engineering", "ai": "AI/ML Engineering", "data": "Data Analysis", "data-eng": "Data Engineering", "python": "Python Development"}
     selected = aliases.get((tag or "").lower(), tag)
     matches = filtered_projects(selected)
     context = page_context(request, filtered_projects=matches, selected_tag=selected or "All work")
@@ -75,7 +81,7 @@ def project_detail(request: Request, number: str):
 
 @app.get("/api/projects")
 def projects_api(tag: str | None = None):
-    aliases = {"ml": "AI/ML Engineering", "ai": "AI/ML Engineering", "data": "Data Analysis", "python": "Python Development", "all": None}
+    aliases = {"ml": "AI/ML Engineering", "ai": "AI/ML Engineering", "data": "Data Analysis", "data-eng": "Data Engineering", "python": "Python Development", "all": None}
     selected = aliases.get((tag or "").lower(), tag)
     results = filtered_projects(selected)
     return {"count": len(results), "projects": [item.model_dump() for item in results]}

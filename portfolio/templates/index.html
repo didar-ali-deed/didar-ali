@@ -5,9 +5,8 @@
       <div class="hero-layout">
         <div>
           <h1 class="hero-title">{{ profile.name }}</h1>
-          <p class="hero-summary">I build with data, machine learning models, and Python. {{ profile.summary[0] }}</p>
-          <p class="hero-summary">{{ profile.summary[1] }}</p>
-          <p class="hero-summary">{{ profile.summary[2] }} {{ profile.summary[3] }}</p>
+          <p class="hero-identification">{{ profile.roleLine }}</p>
+          <p class="hero-summary">I build data pipelines, machine learning applications, and Python services. My experience includes identity verification at Xflow Research and published speech recognition research.</p>
           <div class="hero-actions"><a href="#projects" class="button button-primary">Explore Projects ↓</a><a
               href="#contact" class="button button-secondary">Contact Me ↗</a></div>
           <div class="resume-links" aria-label="Download a CV">{% for resume in profile.resumes %}<a class="text-link"
@@ -20,9 +19,9 @@
           <figcaption>
             <p class="portrait-availability"><span class="status-dot"></span>{{ profile.availability }}</p>
             <ul class="portrait-specialties">
-              <li>Data Engineer</li>
-              <li>Machine Learning Engineer</li>
-              <li>Python Developer</li>
+              <li>Data Engineering</li>
+              <li>Machine Learning & AI</li>
+              <li>Python Development</li>
             </ul>
           </figcaption>
         </figure>
@@ -64,9 +63,7 @@
           <p class="eyebrow"><span>03</span> Projects</p>
           <h2>Selected Work</h2>
         </div>
-        <p class="section-copy">These projects span business analytics, applied machine learning, and Python
-          applications.
-          Explore the results, technical decisions, and supporting work.</p>
+        <p class="section-copy">A focused selection across data engineering, AI engineering, machine learning, and Python development. Each project links to its implementation and technical details.</p>
       </div>
       <div id="projects-area">{% include "partials/project_grid.html" %}</div>
       <p><a class="text-link" href="/projects">Browse all projects →</a></p>
@@ -181,7 +178,7 @@
       <div>
         <p class="eyebrow"><span>05</span> Contact</p>
         <h2>Let's Work Together</h2>
-        <p class="section-copy">I'm open to opportunities in data analysis, AI/ML engineering, and Python development.
+        <p class="section-copy">I'm open to opportunities in data engineering, machine learning, AI engineering, and Python development.
           If my
           work fits your team or a project you have in mind, I'd be glad to hear from you.</p>
         <div class="contact-details"><a href="mailto:{{ profile.email }}" class="contact-link">✉ {{ profile.email

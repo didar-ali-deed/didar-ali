@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Didar Ali",
-    "roleLine": "Machine Learning Engineer · Data Engineer · Python Developer",
+    "roleLine": "Data Engineer · Machine Learning Engineer · AI Engineer · Python Developer",
     "location": "Rawalpindi, Pakistan",
     "email": "didarali1129@gmail.com",
     "phone": "+92 345 0698861",
@@ -31,28 +31,16 @@
     "availability": "Available for opportunities",
     "heroStats": [
       {
-        "value": "1M+",
-        "label": "data points analyzed"
+        "value": "1.04M",
+        "label": "retail rows validated"
       },
       {
-        "value": "79%",
-        "label": "Wav2Vec2 model accuracy"
+        "value": "8.1%",
+        "label": "lower holdout MAE vs baseline"
       },
       {
-        "value": "2025",
-        "label": "AI research publication"
-      },
-      {
-        "value": "Xflow",
-        "label": "AI engineering experience"
-      },
-      {
-        "value": "25+",
-        "label": "ETL processing stages"
-      },
-      {
-        "value": "End-to-End",
-        "label": "ML model deployment"
+        "value": "10",
+        "label": "identity workflow stages"
       }
     ]
   },
@@ -138,6 +126,7 @@
       "type": "Data Analytics / Machine Learning / Power BI",
       "disciplines": [
         "Data Analysis",
+        "Data Engineering",
         "AI/ML Engineering",
         "Python Development"
       ],
@@ -336,6 +325,7 @@
       "title": "Multi-Source Job Data Scraper",
       "type": "Data Engineering · Automation",
       "disciplines": [
+        "Data Engineering",
         "Python Development"
       ],
       "description": "A Python and Playwright collection pipeline that brings job listings together and keeps the final dataset clean and useful.",
