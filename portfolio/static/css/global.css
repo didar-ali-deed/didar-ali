@@ -3226,17 +3226,17 @@ h3 {
 
 
 /* Compact, brand-colored social buttons */
-#contact .social-links { align-items: center; gap: 0.5rem; margin-top: 1.15rem; }
-#contact .social-button { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.35rem; padding: 0.55rem 0.8rem; color: #fff; font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; line-height: 1; text-decoration: none; text-transform: uppercase; white-space: nowrap; transition: filter 160ms ease, transform 160ms ease; }
+#contact .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.15rem; }
+#contact .social-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.35rem; min-width: 7.75rem; padding: 0.55rem 0.8rem; color: #fff; font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; line-height: 1; text-decoration: none; text-transform: uppercase; white-space: nowrap; transition: filter 160ms ease, transform 160ms ease; }
 #contact .social-button:hover { color: #fff; filter: brightness(1.12); transform: translateY(-1px); }
 #contact .social-linkedin { background: #0a66c2; }
 #contact .social-github { background: #111827; }
 #contact .social-whatsapp { background: #128c4a; }
-#contact .social-email { background: #d94336; }
-#contact .social-email { width: 2.35rem; justify-content: center; padding-inline: 0; }
-#contact .social-icon { width: 1.25rem; height: 1.25rem; fill: #fff; flex: 0 0 auto; }
-#contact .social-arrow { font-size: 0.85em; opacity: 0.8; }
-@media (max-width: 380px) { #contact .social-links { gap: 0.4rem; } #contact .social-button { padding-inline: 0.6rem; } }
+#contact .social-email { background: #ea4335; }
+#contact .social-icon { width: 1.15rem; height: 1.15rem; fill: currentColor; flex: 0 0 1.15rem; }
+#contact .social-arrow { font-size: 0.85em; opacity: 0.8; margin-left: 0.1rem; }
+@media (max-width: 500px) { #contact .social-button { min-width: calc(50% - 0.3rem); } }
+@media (max-width: 380px) { #contact .social-links { gap: 0.4rem; } #contact .social-button { min-width: 100%; padding-inline: 0.6rem; } }
 
 /* Give the section name visual priority over its supporting line. */
 .section-intro > div > .eyebrow {
