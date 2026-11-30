@@ -15,6 +15,7 @@ def is_demo_available() -> bool:
         return False
 
 
+# Keep one loaded pipeline per worker; rebuilding it for every prediction is expensive.
 @lru_cache(maxsize=1)
 def _classifier():
     """Load the sentiment model on first prediction."""

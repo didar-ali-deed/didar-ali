@@ -29,6 +29,7 @@ templates.env.globals["url_for"] = app.url_path_for
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
     issue_csrf_cookie = False
+    # These pages include POST forms; create their shared token before rendering.
     if request.method == "GET" and (request.url.path == "/" or request.url.path.startswith("/projects")):
         csrf_token = request.cookies.get("csrf_token", "")
         if not csrf_token or len(csrf_token) < 32:
@@ -58,6 +59,7 @@ async def security_headers(request: Request, call_next):
     if settings.secure_cookies:
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
     if request.url.path.startswith("/static/"):
+        # Static URLs are not fingerprinted, so cache briefly and revalidate in the background.
         response.headers.setdefault("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800")
     return response
 

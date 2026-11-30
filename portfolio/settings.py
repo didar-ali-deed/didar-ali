@@ -9,6 +9,7 @@ def _load_local_env() -> None:
     env_path = Path(__file__).resolve().parents[1] / ".env"
     if not env_path.exists():
         return
+    # Local .env values provide defaults but never override deployment environment variables.
     for line in env_path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -22,6 +23,7 @@ _load_local_env()
 
 
 def _is_production() -> bool:
+    # These flags are provided by the supported hosts or can be set for another production runtime.
     return (
         os.getenv("VERCEL_ENV", "").lower() == "production"
         or os.getenv("RENDER", "").lower() in {"1", "true", "yes"}
@@ -42,6 +44,7 @@ def _validate_site_url(value: str, *, require_https: bool) -> str:
     hostname = (parsed.hostname or "").lower().rstrip(".")
     production_host_is_public = True
     if require_https:
+        # Reject loopback, private IPs, and local-only hostnames as public canonical origins.
         try:
             address = ip_address(hostname)
         except ValueError:

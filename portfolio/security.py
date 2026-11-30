@@ -21,6 +21,7 @@ def new_csrf_token() -> str:
 
 
 async def require_csrf(request: Request, csrf_token: str = Form(...)) -> None:
+    # Pair the form token with origin checks to reject cross-site submissions.
     cookie_token = request.cookies.get("csrf_token", "")
     if not cookie_token or not csrf_token or not compare_digest(cookie_token, csrf_token):
         raise HTTPException(status_code=403, detail="Invalid CSRF token.")
@@ -43,6 +44,7 @@ async def require_csrf(request: Request, csrf_token: str = Form(...)) -> None:
 
 
 def _client_ip(request: Request) -> str:
+    # Trust forwarded IP headers only when Vercel identifies the request as proxied.
     forwarded_ip = request.headers.get("x-vercel-forwarded-for") or request.headers.get("x-forwarded-for")
     if forwarded_ip and request.headers.get("x-vercel-id"):
         candidate = forwarded_ip.split(",", 1)[0].strip()
@@ -58,6 +60,7 @@ def enforce_rate_limit(request: Request, *, bucket: str, limit: int, window_seco
     key = (bucket, _client_ip(request))
     cutoff = now - window_seconds
     with _rate_lock:
+        # A deque keeps each client's timestamps ordered, so expired requests leave from the front.
         requests = _rate_windows[key]
         while requests and requests[0] <= cutoff:
             requests.popleft()
@@ -70,6 +73,7 @@ def enforce_rate_limit(request: Request, *, bucket: str, limit: int, window_seco
             )
         requests.append(now)
         if len(_rate_windows) > 10_000:
+            # Drop inactive client buckets to keep this process-local limiter bounded over time.
             expired_before = now - max(window_seconds, 3600)
             for old_key in tuple(_rate_windows):
                 entries = _rate_windows[old_key]
