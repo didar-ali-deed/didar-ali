@@ -20,7 +20,7 @@ def test_sitemap_is_valid_canonical_and_deterministic(client):
     assert len(locations) == len(set(locations))
     assert all(location.startswith(prefix) for location in locations)
     assert locations[2:] == [prefix + f"/projects/{project.number}" for project in sorted(projects, key=lambda item: int(item.number))]
-    assert len(locations[2:]) == 10
+    assert len(locations[2:]) == len(projects)
     assert not any(path in location for location in locations for path in ("/api/", "/static/", "/contact", "/docs", "/redoc", "/openapi.json"))
     assert all(entry.find("sm:lastmod", namespace) is None for entry in entries)
 

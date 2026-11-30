@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% block title %}Didar Ali | AI & Machine Learning Engineer{% endblock %}
+{% block meta_description %}AI and Machine Learning Engineer Didar Ali works on data engineering and Python development, with published deep learning research.{% endblock %}
 {% block structured_data %}
 <script type="application/ld+json">
 {
@@ -30,8 +32,8 @@
         <div>
           <h1 class="hero-title">{{ profile.name }}</h1>
           <p class="hero-identification"><span id="role-typing" aria-hidden="true">{{ profile.roleLine }}</span><span class="visually-hidden">{{ profile.roleLine }}</span></p>
-          <p class="hero-summary">I’m a Computer Systems Engineering graduate from UET Peshawar, working across data engineering, machine learning, and Python development. I enjoy turning complex data and model ideas into reliable tools that people can use.</p>
-          <p class="hero-summary">At Xflow Research, I contributed to identity verification systems involving document OCR, face recognition, anti-spoofing, and NFC e-passport checks. My published research applies Wav2Vec2 to speech emotion recognition.</p>
+          <p class="hero-summary">I’m a Computer Systems Engineering graduate from UET Peshawar, working across data engineering, machine learning, deep learning research, and Python development. I enjoy turning complex data and model ideas into reliable tools that people can use.</p>
+          <p class="hero-summary">At Xflow Research, I contributed to identity verification systems involving document OCR, face recognition, anti-spoofing, and NFC e-passport checks. My published deep learning research applies Wav2Vec2 to speech emotion recognition.</p>
           <p class="hero-summary">Across my projects, I build Python and SQL data pipelines, validate datasets, train and evaluate models, and deliver them through APIs and applications. My toolkit includes Pandas, scikit-learn, PyTorch, FastAPI, and Docker.</p>
           <div class="hero-actions"><a href="#projects" class="button button-primary">Explore Projects ↓</a><a
               href="#contact" class="button button-secondary">Contact Me ↗</a></div>
@@ -112,7 +114,7 @@
       <details class="credentials compact-disclosure">
         <summary class="credential-heading">Certifications ({{ certifications|length }})</summary>
         <div class="cert-grid">{% for cert in certifications %}<article class="cert-card"><a class="cert-thumb"
-              href="{{ cert.image|asset }}" target="_blank" rel="noreferrer"><img src="{{ cert.image|asset }}"
+              href="{{ cert.image|asset }}" target="_blank" rel="noreferrer" aria-label="View certificate: {{ cert.title }}"><img src="{{ cert.image|asset }}"
                 alt="" width="{{ cert.width }}" height="{{ cert.height }}" loading="lazy" decoding="async"></a>
             <div class="cert-copy"><span>{{ cert.provider }}</span>
               <h4>{{ cert.title }}</h4>

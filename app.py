@@ -50,11 +50,12 @@ async def security_headers(request: Request, call_next):
         "script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; "
         "connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; "
         "worker-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data:; "
-        "style-src 'self'; style-src-attr 'unsafe-inline'; "
+        "style-src 'self'; "
         "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
     )
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
     response.headers.setdefault("X-Frame-Options", "DENY")
     if settings.secure_cookies:
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")

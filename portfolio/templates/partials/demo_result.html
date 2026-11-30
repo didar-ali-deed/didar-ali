@@ -8,5 +8,8 @@
   </div>
   <div class="confidence-value">{{ "%.1f"|format(prediction.score * 100) }}<small>%</small></div>
 </div>
-<div class="confidence-track" aria-label="{{ " %.1f"|format(prediction.score * 100) }} percent confidence"><span
-    style="width: {{ " %.1f"|format(prediction.score * 100) }}%"></span></div>{% endif %}
+<svg class="confidence-track" role="img" aria-label="{{ " %.1f"|format(prediction.score * 100) }} percent confidence"
+  viewBox="0 0 100 4" preserveAspectRatio="none">
+  <rect class="confidence-track-background" width="100" height="4" rx="2"></rect>
+  <rect class="confidence-track-fill" width="{{ " %.1f"|format(prediction.score * 100) }}" height="4" rx="2"></rect>
+</svg>{% endif %}
