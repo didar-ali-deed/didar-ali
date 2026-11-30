@@ -1,8 +1,11 @@
 services:
   - type: web
     name: didar-ali-portfolio
-    runtime: docker
-    plan: starter
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /
     envVars:
       - key: SITE_URL
@@ -12,14 +15,6 @@ services:
       - key: RESEND_API_KEY
         sync: false
       - key: CONTACT_FROM
-        sync: false
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_USERNAME
-        sync: false
-      - key: SMTP_PASSWORD
-        sync: false
-      - key: SMTP_FROM
         sync: false
       - key: SECURE_COOKIES
         value: "true"

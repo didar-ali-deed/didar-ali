@@ -17,7 +17,6 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 - **Security defaults:** Production requires an HTTPS `SITE_URL`; POST forms validate a CSRF token; responses include CSP and standard security headers.
 - **Optional server-side inference endpoint:** `POST /api/demo/sentiment`, enabled when the optional ML dependencies are installed.
 - **Search and discovery:** XML sitemap, RSS feed, robots.txt, canonical URLs, Open Graph metadata, and JSON-LD structured data.
-- **Container deployment:** Dockerfile and Docker Compose configuration, plus a Render blueprint.
 
 ## Tech stack
 
@@ -30,7 +29,7 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 | Machine learning demo | Transformers.js, ONNX Runtime Web, TinyBERT SST-2 |
 | Optional server-side ML | Transformers, PyTorch, configurable DistilBERT |
 | Email | Resend API or SMTP |
-| Deployment | Docker, Docker Compose, Render, Vercel |
+| Deployment | Render (native Python runtime), Vercel |
 
 ## Project structure
 
@@ -52,8 +51,7 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 │       └── js/
 ├── tests/
 ├── .env.example
-├── Dockerfile
-├── docker-compose.yml
+├── .python-version
 ├── pyproject.toml
 ├── render.yaml
 └── requirements.txt
@@ -109,27 +107,17 @@ Configure the values required by your deployment:
 
 | Variable | Purpose |
 |---|---|
-| `SITE_URL` | Canonical origin. Use `http://localhost:8000` locally and set the public HTTPS origin (for example, `https://didar-ali.vercel.app`) in production. Production startup fails if it is missing or invalid. |
+| `SITE_URL` | Canonical origin. Use `http://localhost:8000` locally and set the public HTTPS origin in production. Production startup fails if it is missing or invalid. |
 | `CONTACT_TO` | Destination email address for contact submissions. |
 | `RESEND_API_KEY` | Optional Resend API key. When configured, Resend takes precedence over SMTP. |
 | `CONTACT_FROM` | Sender identity accepted by Resend. |
-| `SMTP_HOST`, `SMTP_PORT` | SMTP server and port when using SMTP delivery. |
+| `SMTP_HOST`, `SMTP_PORT` | SMTP server and port when using SMTP delivery on a host that permits outbound SMTP. |
 | `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP credentials. Use an app password where the provider requires one. |
 | `SMTP_FROM` | Sender address for SMTP (and fallback sender identity). |
 | `SECURE_COOKIES` | Forced on in production; configurable for local HTTPS development. |
 | `SENTIMENT_MODEL` | Optional Hugging Face model identifier for server-side sentiment inference. |
 
 Do not commit `.env`, API keys, SMTP credentials, or other secrets. The browser-based homepage demo does not require server-side PyTorch or Transformers packages.
-
-## Docker
-
-Build and run the application with Docker Compose:
-
-```bash
-docker compose up --build
-```
-
-Then visit http://localhost:8000. The container exposes port `8000`.
 
 ## API and routes
 
@@ -163,9 +151,22 @@ pytest
 
 ## Deployment
 
-- **Render:** `render.yaml` defines a Docker-based web service. Configure the required environment variables in the Render dashboard, especially `SITE_URL`, `CONTACT_TO`, and the selected email-provider credentials.
-- **Vercel:** `vercel.json` configures the project for Vercel's FastAPI runtime. Set `SITE_URL` and the contact/email environment variables in the project settings.
-- **Docker-compatible hosts:** Build from the included Dockerfile and provide the environment variables at runtime.
+### Render (native Python)
+
+The included `render.yaml` configures a native Python web service on Render's Free plan.
+
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `uvicorn app:app --host 0.0.0.0 --port $PORT`
+- **Health check:** `/`
+- **Python version:** Read from `.python-version`.
+
+Set the required environment variables in the Render dashboard, especially `SITE_URL` (your Render HTTPS URL) and `CONTACT_TO`. Configure `RESEND_API_KEY` and `CONTACT_FROM` if you want the contact form to send email through Resend. Render Free web services spin down after 15 minutes without inbound traffic and can take about a minute to wake up. Free instances are suitable for demos and hobby projects, not always-on production hosting.
+
+Render Free web services block outbound SMTP ports commonly used by SMTP providers (465 and 587). Use the Resend API over HTTPS for contact-form email on Render Free.
+
+### Vercel
+
+`vercel.json` configures the project for Vercel's FastAPI runtime. Set `SITE_URL` and the contact/email environment variables in the project settings.
 
 GitHub Pages is not a direct deployment target for this application because it serves static files and does not run the FastAPI backend.
 
