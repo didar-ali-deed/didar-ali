@@ -153,7 +153,7 @@ pytest
 
 ### Render (native Python)
 
-The included `render.yaml` configures a native Python web service on Render's Free plan. It does not require a Dockerfile.
+The included `render.yaml` configures a native Python web service on Render's Free plan.
 
 - **Build command:** `pip install -r requirements.txt`
 - **Start command:** `uvicorn app:app --host 0.0.0.0 --port $PORT`
