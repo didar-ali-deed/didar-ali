@@ -332,27 +332,39 @@
     },
     {
       "number": "08",
-      "title": "Multi-Source Job Data Scraper",
-      "type": "Data Engineering · Automation",
+      "title": "CFPB Complaint Intelligence",
+      "type": "Data Engineering · Analytics · ML",
       "disciplines": [
         "Data Engineering",
-        "Python Development"
+        "Data Analysis",
+        "Python Development",
+        "AI/ML Engineering"
       ],
-      "description": "A Python and Playwright collection pipeline that brings job listings together and keeps the final dataset clean and useful.",
-      "impact": "Automated collection · Deduplicated records",
+      "description": "A reproducible Python and SQLite ETL and analytics pipeline for real CFPB consumer complaints, featuring data quality reports, relational modeling, Power BI-ready views, and timeliness classification.",
+      "impact": "100K validated records · Zero synthetic data",
       "tags": [
         "Python",
-        "Playwright",
-        "Data Pipelines",
-        "Deduplication"
+        "SQLite",
+        "Pandas",
+        "ETL Pipelines",
+        "Scikit-learn",
+        "Power BI",
+        "Seaborn"
       ],
       "image": "/projects/job-data-scraper.webp",
       "fullImage": "/projects/job-data-scraper-full.webp",
-      "imageLabel": "WEB SCRAPING / DATA PIPELINE",
+      "imageLabel": "CFPB ANALYTICS / ETL PIPELINE",
+      "repository": "https://github.com/didar-ali-deed/cfpb-consumer-complaint-analysis",
+      "metrics": [
+        "100,000 real CFPB records",
+        "15 source columns audited",
+        "Reproducible SQLite star schema"
+      ],
       "bullets": [
-        "Built a Python/Playwright pipeline for collecting job data from multiple sources.",
-        "Added deduplication logic to reduce repeated listings.",
-        "Structured scraped records into a more consistent dataset for analysis."
+        "Architected an end-to-end streaming ETL pipeline processing real CFPB complaint extracts with chunked profiling and disk-backed duplicate auditing.",
+        "Built normalized SQLite relational schemas, analytical views, and dimensional indexes for high-performance complaint trend exploration.",
+        "Engineered data validation and quality metrics reports alongside automated Seaborn dashboards and Power BI-ready export summaries.",
+        "Trained time-aware classification models to evaluate dispute timeliness and response characteristics across financial products and institutions."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 788

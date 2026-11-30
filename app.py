@@ -11,7 +11,7 @@ from fastapi.templating import Jinja2Templates
 
 from portfolio.data import (
     PROJECT_FILTERS, certifications, education, experience, filtered_projects,
-    nav_items, profile, publication, projects, skill_groups,
+    get_project_by_identifier, nav_items, profile, publication, projects, skill_groups,
 )
 from portfolio.services.contact import send_contact_message
 from portfolio.services.feeds import rss_xml, sitemap_xml
@@ -99,8 +99,12 @@ def home(request: Request, sent: bool | None = None):
         contact_notice = "Message sent. I will reply to your email soon."
     elif sent is False:
         contact_notice = "Message could not be sent. Please use the email link or contact form again."
-    featured_numbers = profile.get("featuredProjects", ["09", "03", "05", "07"])
-    featured_projects = [project for number in featured_numbers for project in projects if project.number == number]
+    featured_selectors = profile.get("featuredProjects", ["09", "03", "05", "07"])
+    featured_projects = []
+    for selector in featured_selectors:
+        p = get_project_by_identifier(str(selector))
+        if p and p not in featured_projects:
+            featured_projects.append(p)
     return templates.TemplateResponse(
         request, "index.html",
         page_context(request, contact_notice=contact_notice, filtered_projects=featured_projects, featured_mode=True),
@@ -120,7 +124,7 @@ def projects_page(request: Request, tag: str | None = None):
 
 @app.get("/projects/{number}", response_class=HTMLResponse)
 def project_detail(request: Request, number: str):
-    project = next((item for item in projects if item.number == number), None)
+    project = get_project_by_identifier(number)
     if project is None:
         return HTMLResponse("Project not found", status_code=404)
     return templates.TemplateResponse(request, "project_detail.html", page_context(request, project=project))
