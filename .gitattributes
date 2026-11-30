@@ -1,0 +1,6 @@
+# Tell GitHub Linguist how to categorize repository languages.
+# Vendor static stylesheets and third-party vendor scripts so they don't dominate the language bar.
+portfolio/static/css/* linguist-vendored=true
+portfolio/static/js/htmx* linguist-vendored=true
+portfolio/templates/* linguist-detectable=true
+*.py linguist-detectable=true
