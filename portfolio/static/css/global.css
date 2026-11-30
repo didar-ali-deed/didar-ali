@@ -289,6 +289,7 @@ textarea:disabled {
 }
 
 .section-intro h2,
+.section-intro .projects-page-title,
 #contact h2 {
    margin-top: 0.5rem;
 }
@@ -1990,6 +1991,7 @@ h3 {
 }
 
 .section-intro h2,
+.section-intro .projects-page-title,
 #contact h2 {
    margin-top: 0.65rem;
    font-size: clamp(2.6rem, 5vw, 3.8rem);
@@ -3333,6 +3335,7 @@ h3 {
 }
 
 .section-intro h2,
+.section-intro .projects-page-title,
 #contact h2 {
    margin-top: 0.5rem;
    font-size: clamp(2rem, 4vw, 3rem);
@@ -4482,6 +4485,7 @@ h1 {
 
 h2,
 .section-intro h2,
+.section-intro .projects-page-title,
 #contact h2 {
    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
 }
@@ -4577,6 +4581,7 @@ h3 {
 
    h2,
    .section-intro h2,
+   .section-intro .projects-page-title,
    #contact h2 {
       font-size: 1.8rem;
    }

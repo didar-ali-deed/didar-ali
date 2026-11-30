@@ -1,13 +1,48 @@
-{% extends "base.html" %}{% block title %}Projects | Didar Ali{% endblock %}{% block meta_description %}Selected
-projects by Didar Ali across data engineering, data analytics, machine learning, AI engineering, and Python development.{% endblock %}{%
-block body %}
+{% extends "base.html" %}{% block title %}Projects | Didar Ali Engineer{% endblock %}{% block meta_description %}Selected
+projects by Engineer Didar Ali across data engineering, data analytics, machine learning, AI engineering, and Python development.{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "url": {{ (site_url ~ "/projects")|tojson }},
+      "name": "Projects | Didar Ali Engineer",
+      "about": { "@id": {{ (site_url ~ "/#person")|tojson }} },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {% for project in filtered_projects %}
+          {
+            "@type": "ListItem",
+            "position": {{ loop.index }},
+            "name": {{ project.title|tojson }},
+            "url": {{ (site_url ~ "/projects/" ~ project.number)|tojson }}
+          }{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ (site_url ~ "/")|tojson }} },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": {{ (site_url ~ "/projects")|tojson }} }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+{% block body %}
 <main id="main-content">
  <section id="projects" class="section-wrap">
   <div class="container">
    <div class="section-intro">
     <div>
      <p class="eyebrow"><span>03</span> Projects</p>
-     <h2>Selected Work</h2>
+     <h1 class="projects-page-title">Selected Work</h1>
     </div>
     <p class="section-copy">Explore data engineering, analytics, machine learning, AI engineering, and Python projects. Filter by specialty to find relevant work.</p>
    </div>

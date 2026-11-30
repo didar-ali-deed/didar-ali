@@ -1,4 +1,28 @@
-{% extends "base.html" %}{% block body %}
+{% extends "base.html" %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ (site_url ~ "/")|tojson }},
+  "name": "Didar Ali Engineer | Data Engineer, Machine Learning Engineer, AI Engineer & Python Developer",
+  "mainEntity": { "@id": {{ (site_url ~ "/#person")|tojson }} },
+  "hasPart": {
+    "@type": "ScholarlyArticle",
+    "headline": {{ publication.title|tojson }},
+    "description": {{ publication.description|tojson }},
+    "datePublished": {{ publication.year|tojson }},
+    "url": {{ publication.url|tojson }},
+    "author": { "@id": {{ (site_url ~ "/#person")|tojson }} },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ publication.publisher|tojson }}
+    }
+  }
+}
+</script>
+{% endblock %}
+{% block body %}
 <main id="main-content">
   <section id="about" class="hero-section">
     <div class="container">
@@ -17,7 +41,7 @@
         </div>
         <figure class="portrait-card">
           <div class="portrait-image"><img src="{{ profile.photo|asset }}" alt="Portrait of Didar Ali"
-              class="portrait-photo"></div>
+              class="portrait-photo" loading="eager" fetchpriority="high" decoding="async"></div>
         </figure>
       </div>
       <div class="hero-bottom">

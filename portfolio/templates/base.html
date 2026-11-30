@@ -7,12 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- SEO -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Didar Ali">
   <meta name="description"
-    content="{% block meta_description %}Didar Ali is a Data Engineer, Machine Learning Engineer, AI Engineer, and Python Developer from Pakistan. Explore data pipelines, applied AI, machine learning, and Python projects.{% endblock %}">
+    content="{% block meta_description %}Portfolio of Engineer Didar Ali — Data Engineer, Machine Learning Engineer, AI Engineer, and Python Developer from Pakistan. Explore data pipelines, applied AI, machine learning, and Python projects.{% endblock %}">
 
-  <title>{% block title %}Didar Ali | Data Engineer, AI/ML Engineer & Python Developer{% endblock %}</title>
+  <title>{% block title %}Didar Ali Engineer | Data Engineer, Machine Learning Engineer, AI Engineer & Python Developer{% endblock %}</title>
 
   <link rel="canonical" href="{{ site_url }}{{ request.url.path }}">
+  <link rel="alternate" type="application/rss+xml" title="Didar Ali — Projects" href="{{ site_url }}/feed.xml">
 
   <!-- Website identity -->
   <meta property="og:type" content="website">
@@ -20,14 +23,14 @@
   <meta property="og:title" content="{{ self.title()|striptags }}">
   <meta property="og:description" content="{{ self.meta_description()|striptags }}">
   <meta property="og:url" content="{{ site_url }}{{ request.url.path }}">
-  <meta property="og:image" content="{{ site_url }}{{ url_for('static', path='assets/profile/portrait.png') }}">
-  <meta property="og:image:alt" content="Portrait of Didar Ali">
+  <meta property="og:image" content="{% block og_image %}{{ site_url }}{{ url_for('static', path='assets/profile/portrait.png') }}{% endblock %}">
+  <meta property="og:image:alt" content="{% block og_image_alt %}Portrait of Didar Ali{% endblock %}">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ self.title()|striptags }}">
   <meta name="twitter:description" content="{{ self.meta_description()|striptags }}">
-  <meta name="twitter:image" content="{{ site_url }}{{ url_for('static', path='assets/profile/portrait.png') }}">
+  <meta name="twitter:image" content="{{ self.og_image()|striptags }}">
 
   <!-- Favicon -->
   <link rel="icon" href="{{ url_for('static', path='assets/icon.svg') }}" type="image/svg+xml">
@@ -35,32 +38,61 @@
   <link rel="icon" href="{{ url_for('static', path='assets/favicon.png') }}" type="image/png" sizes="48x48">
   -->
 
-  <!-- Website name for Google -->
+  <!-- Structured data for Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Didar Ali",
-    "alternateName": ["Didar Ali Portfolio", "Didar Ali Engineer"],
-    "url": "{{ site_url }}"
-  }
-  </script>
-
-  <!-- Person identity for Google -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Didar Ali",
-    "jobTitle": "Data Engineer, Machine Learning Engineer, AI Engineer, and Python Developer",
-    "url": "{{ site_url }}",
-    "alumniOf": "University of Engineering and Technology Peshawar",
-    "sameAs": [
-      "https://github.com/didar-ali-deed",
-      "https://linkedin.com/in/didar-ali-deed"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": {{ (site_url ~ "/#website")|tojson }},
+        "name": "Didar Ali",
+        "alternateName": ["Didar Ali Engineer", "Engineer Didar Ali", "Didar Ali Portfolio"],
+        "url": {{ (site_url ~ "/")|tojson }},
+        "inLanguage": "en",
+        "publisher": { "@id": {{ (site_url ~ "/#person")|tojson }} }
+      },
+      {
+        "@type": "Person",
+        "@id": {{ (site_url ~ "/#person")|tojson }},
+        "name": "Didar Ali",
+        "alternateName": ["Didar Ali Engineer", "Engineer Didar Ali"],
+        "jobTitle": "Data Engineer, Machine Learning Engineer, AI Engineer, and Python Developer",
+        "description": "Computer Systems Engineering graduate from UET Peshawar specializing in data engineering, machine learning, artificial intelligence, and Python development.",
+        "url": {{ (site_url ~ "/")|tojson }},
+        "image": {{ (site_url ~ url_for('static', path='assets/profile/portrait.png'))|tojson }},
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Engineering and Technology Peshawar"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Xflow Research Inc."
+        },
+        "knowsAbout": [
+          "Data Engineering",
+          "Machine Learning",
+          "Artificial Intelligence",
+          "Python",
+          "SQL",
+          "Computer Systems Engineering",
+          "FastAPI",
+          "PyTorch",
+          "TensorFlow",
+          "Computer Vision",
+          "Natural Language Processing",
+          "Power BI",
+          "Docker"
+        ],
+        "sameAs": [
+          "https://github.com/didar-ali-deed",
+          "https://linkedin.com/in/didar-ali-deed"
+        ]
+      }
     ]
   }
   </script>
+  {% block structured_data %}{% endblock %}
 
   <!-- Styles -->
   <link rel="stylesheet" href="{{ url_for('static', path='css/global.css') }}">

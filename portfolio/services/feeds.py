@@ -34,7 +34,7 @@ def rss_xml() -> bytes:
     for project in projects:
         item = SubElement(channel, "item")
         SubElement(item, "title").text = project.title
-        SubElement(item, "link").text = settings.site_url.rstrip("/") + "/projects"
+        SubElement(item, "link").text = settings.site_url.rstrip("/") + f"/projects/{project.number}"
         SubElement(item, "description").text = project.description
         SubElement(item, "guid", isPermaLink="false").text = f"project-{project.number}"
     return tostring(root, encoding="utf-8", xml_declaration=True)
