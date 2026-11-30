@@ -93,7 +93,7 @@
   {% block structured_data %}{% endblock %}
 
   <!-- Styles -->
-  <link rel="stylesheet" href="{{ url_for('static', path='css/global.css') }}?v=gmail-mark-size-14">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/global.css') }}?v=header-profile-photo-15">
 
   <!-- HTMX -->
   <script src="{{ url_for('static', path='js/htmx-2.0.4.min.js') }}" defer></script>
@@ -104,7 +104,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container header-content">
-      <a href="/#about" class="brand"><span class="brand-mark">DA</span><span>Didar Ali</span></a>
+      <a href="/#about" class="brand"><img class="brand-photo" src="{{ profile.photo|asset }}" alt=""><span>Didar Ali</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">{% for item in nav_items %}<a class="nav-link"
           href="/{{ item.href }}">{{ item.label }}</a>{% endfor %}</nav>
       <div class="header-actions"><a href="/#contact" class="header-cta">Let's talk ↗</a>

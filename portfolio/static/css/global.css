@@ -395,6 +395,16 @@ textarea:disabled {
    letter-spacing: 0.02em;
 }
 
+.brand-photo {
+   width: 2.25rem;
+   height: 2.25rem;
+   flex: 0 0 auto;
+   border: 2px solid var(--accent);
+   border-radius: 50%;
+   object-fit: cover;
+   object-position: center 22%;
+}
+
 .desktop-nav {
    display: none;
    align-items: center;
