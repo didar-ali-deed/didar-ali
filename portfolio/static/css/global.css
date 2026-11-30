@@ -3225,7 +3225,62 @@ h3 {
 }
 
 
-/* Compact, brand-colored social buttons */
+/* Horizontal auto-scrolling marquee for projects */
+.project-marquee-wrapper {
+   position: relative;
+   width: 100vw;
+   left: 50%;
+   right: 50%;
+   margin-left: -50vw;
+   margin-right: -50vw;
+   overflow: hidden;
+   padding: 1.5rem 0 2rem;
+   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+   -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.project-marquee-track {
+   display: flex;
+   width: max-content;
+}
+
+.project-marquee-group {
+   display: flex;
+   gap: 1.5rem;
+   padding-right: 1.5rem;
+   animation: project-scroll-left 42s linear infinite;
+   will-change: transform;
+}
+
+.project-marquee-wrapper:hover .project-marquee-group {
+   animation-play-state: paused;
+}
+
+.marquee-card {
+   width: clamp(280px, 26vw, 360px);
+   flex: 0 0 clamp(280px, 26vw, 360px);
+   height: 100%;
+}
+
+@keyframes project-scroll-left {
+   from {
+      transform: translateX(0);
+   }
+   to {
+      transform: translateX(-100%);
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .project-marquee-group {
+      animation: none;
+   }
+   .project-marquee-wrapper {
+      overflow-x: auto;
+      mask-image: none;
+      -webkit-mask-image: none;
+   }
+}
 #contact .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.15rem; }
 #contact .social-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.35rem; min-width: 7.75rem; padding: 0.55rem 0.8rem; color: #fff; font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; line-height: 1; text-decoration: none; text-transform: uppercase; white-space: nowrap; transition: filter 160ms ease, transform 160ms ease; }
 #contact .social-button:hover { color: #fff; filter: brightness(1.12); transform: translateY(-1px); }

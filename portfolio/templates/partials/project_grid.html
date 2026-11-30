@@ -5,14 +5,15 @@
       project_counts[filter] }}</span></a>{% endfor %}
 </div>
 {% endif %}
-<p class="project-count" role="status">{% if featured_mode %}{{ filtered_projects|length }} featured projects{% else %}Showing {{ filtered_projects|length }} of {{ projects|length }} projects{% endif %}</p>
+{% if not featured_mode %}
+<p class="project-count" role="status">Showing {{ filtered_projects|length }} of {{ projects|length }} projects</p>
 <div class="project-grid">
   {% for project in filtered_projects %}
   <article class="project-card">
     <div class="project-preview">
       <div class="project-cover">{% if project.image %}<img src="{{ project.image|asset }}"
           alt="{{ project.title }} project thumbnail" width="960" height="540" loading="lazy" decoding="async">{% else
-        %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}</div><span class="preview-hint"
+        %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}{% if project.demo %}<span class="demo-badge" style="position: absolute; top: 0.65rem; right: 0.65rem; background: #10b981; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">Live Demo</span>{% endif %}</div><span class="preview-hint"
         aria-hidden="true">View project ↗</span>
     </div>
     <div class="project-content">
@@ -36,3 +37,41 @@
   </article>
   {% else %}<p>No projects match that filter.</p>{% endfor %}
 </div>
+{% else %}
+<div class="project-marquee-wrapper" aria-label="Auto-scrolling projects showcase">
+  <div class="project-marquee-track">
+    {% for loop_set in [1, 2] %}
+    <div class="project-marquee-group" aria-hidden="{{ 'true' if loop_set == 2 else 'false' }}">
+      {% for project in filtered_projects %}
+      <article class="project-card marquee-card">
+        <div class="project-preview">
+          <div class="project-cover">{% if project.image %}<img src="{{ project.image|asset }}"
+              alt="{{ project.title }} project thumbnail" width="960" height="540" loading="lazy" decoding="async">{% else
+            %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}{% if project.demo %}<span class="demo-badge" style="position: absolute; top: 0.65rem; right: 0.65rem; background: #10b981; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">Live Demo</span>{% endif %}</div><span class="preview-hint"
+            aria-hidden="true">View project ↗</span>
+        </div>
+        <div class="project-content">
+          <p class="project-type">{{ project.type }}</p>
+          <h3><a class="project-title-link" href="/projects/{{ project.number }}">{{ project.title }}</a></h3>
+          <p class="project-description">{{ project.description }}</p>
+          <div class="tag-list" role="list" aria-label="Technology stack: {{ project.tags|join(', ') }}">{% for tag in
+            project.tags[:4] %}<span class="tag" role="listitem">{{ tag }}</span>{% endfor %}{% if project.tags|length > 4
+            %}<span class="tag tag-overflow" role="listitem"
+              aria-label="{{ project.tags|length - 4 }} additional technologies">+{{ project.tags|length - 4 }}</span>{%
+            endif %}
+          </div>
+          <div class="project-bottom">
+            <p class="project-impact">{{ project.impact }}</p>
+            <div class="project-actions">{% if project.repository %}<a class="project-link" href="{{ project.repository }}"
+                target="_blank" rel="noreferrer">Code ↗</a>{% endif %}{% if project.demo %}<a class="project-link"
+                href="{{ project.demo }}" target="_blank" rel="noreferrer">Live demo ↗</a>{% endif %}<a class="text-link"
+                href="/projects/{{ project.number }}">Details ›</a></div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

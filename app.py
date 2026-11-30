@@ -105,9 +105,10 @@ def home(request: Request, sent: bool | None = None):
         p = get_project_by_identifier(str(selector))
         if p and p not in featured_projects:
             featured_projects.append(p)
+    # Pass all projects to home page to power the full auto-scrolling carousel
     return templates.TemplateResponse(
         request, "index.html",
-        page_context(request, contact_notice=contact_notice, filtered_projects=featured_projects, featured_mode=True),
+        page_context(request, contact_notice=contact_notice, filtered_projects=projects, featured_mode=True),
     )
 
 
@@ -122,12 +123,25 @@ def projects_page(request: Request, tag: str | None = None):
     return templates.TemplateResponse(request, "projects.html", context)
 
 
+@app.exception_handler(404)
+async def not_found_handler(request: Request, exc: Exception):
+    return templates.TemplateResponse(request, "404.html", page_context(request), status_code=404)
+
+
 @app.get("/projects/{number}", response_class=HTMLResponse)
 def project_detail(request: Request, number: str):
     project = get_project_by_identifier(number)
     if project is None:
-        return HTMLResponse("Project not found", status_code=404)
-    return templates.TemplateResponse(request, "project_detail.html", page_context(request, project=project))
+        return templates.TemplateResponse(request, "404.html", page_context(request), status_code=404)
+    # Find previous and next projects based on dynamic order
+    current_idx = projects.index(project)
+    prev_project = projects[current_idx - 1] if current_idx > 0 else None
+    next_project = projects[current_idx + 1] if current_idx < len(projects) - 1 else None
+    return templates.TemplateResponse(
+        request,
+        "project_detail.html",
+        page_context(request, project=project, prev_project=prev_project, next_project=next_project),
+    )
 
 
 @app.get("/api/projects")

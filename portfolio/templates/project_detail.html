@@ -69,6 +69,24 @@
         {% if project.demoNote %}<p class="secondary-text">{{ project.demoNote }}</p>{% endif %}
         <a class="text-link" href="/#contact">Discuss an opportunity</a>
       </div>
+
+      <nav class="project-pagination" aria-label="Project pagination" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color, rgba(255,255,255,0.1)); margin-top: 3.5rem; padding-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        {% if prev_project %}
+        <a class="text-link" href="/projects/{{ prev_project.number }}" style="display: inline-flex; flex-direction: column; text-decoration: none;">
+          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.65;">← Previous Project</span>
+          <strong style="color: var(--text-color, #fff); font-size: 1rem; margin-top: 0.25rem;">{{ prev_project.title }}</strong>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        {% if next_project %}
+        <a class="text-link" href="/projects/{{ next_project.number }}" style="display: inline-flex; flex-direction: column; text-align: right; text-decoration: none;">
+          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.65;">Next Project →</span>
+          <strong style="color: var(--text-color, #fff); font-size: 1rem; margin-top: 0.25rem;">{{ next_project.title }}</strong>
+        </a>
+        {% endif %}
+      </nav>
     </div>
   </section>
 </main>
