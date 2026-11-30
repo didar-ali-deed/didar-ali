@@ -180,7 +180,7 @@
         "AI/ML Engineering",
         "Python Development"
       ],
-      "description": "A KYC workflow that combines document and biometric checks, weighted identity scoring, decision rules, and an auditable review process.",
+      "description": "A KYC workflow that combines document extraction, face matching, liveness checks, weighted identity scoring, decision rules, and an auditable review process.",
       "impact": "10 pipeline stages · 9 PostgreSQL tables",
       "tags": [
         "Python",
@@ -188,7 +188,11 @@
         "PostgreSQL",
         "Redis",
         "Celery",
-        "OCR"
+        "OCR",
+        "MTCNN",
+        "InceptionResNetV1",
+        "OpenCV",
+        "NFC"
       ],
       "image": "/projects/identity-verification.webp",
       "fullImage": "/projects/identity-verification-full.webp",
@@ -200,42 +204,10 @@
         "11 hard-rule overrides"
       ],
       "bullets": [
-        "Built a FastAPI pipeline for MRZ/VIZ extraction and normalization, cross-validation, liveness checks, duplicate detection, watchlist screening, and decisioning.",
+        "Built a FastAPI pipeline for MRZ/VIZ extraction and normalization, cross-validation, face detection and matching with MTCNN and InceptionResNetV1/VGGFace2, and selfie comparison with e-passport NFC DG2 images.",
+        "Added anti-spoofing liveness checks, duplicate detection, watchlist screening, and decisioning across 10 verification stages with a five-channel weighted score and 11 hard-rule overrides.",
         "Implemented asynchronous processing with Redis and Celery, JWT authentication, and nine PostgreSQL tables for immutable stage results and audit logs.",
         "Delivered a React admin dashboard with stage evidence and score charts; packaged the service with Docker Compose and Nginx and configured GitHub Actions CI/CD."
-      ],
-      "fullImageWidth": 1400,
-      "fullImageHeight": 788
-    },
-    {
-      "number": "04",
-      "title": "Face Recognition & Liveness Service",
-      "type": "Computer Vision · Python API",
-      "disciplines": [
-        "AI/ML Engineering",
-        "Python Development"
-      ],
-      "description": "A KYC-oriented vision service for face detection, face matching, liveness checks, and comparing a selfie with the portrait stored on an e-passport chip.",
-      "impact": "Face matching · Anti-spoofing · NFC DG2",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "MTCNN",
-        "InceptionResNetV1",
-        "OpenCV"
-      ],
-      "image": "/projects/face-recognition-liveness.webp",
-      "fullImage": "/projects/face-recognition-liveness-full.webp",
-      "imageLabel": "FACE MATCHING / LIVENESS",
-      "metrics": [
-        "Face detection",
-        "Face matching",
-        "37 tests documented"
-      ],
-      "bullets": [
-        "Built face detection and matching with MTCNN and InceptionResNetV1/VGGFace2.",
-        "Combined anti-spoofing checks for liveness detection and added NFC e-passport DG2 face-image decoding for document-to-selfie comparison.",
-        "Documented automated coverage for vision modules, validation, and API behavior."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 788
