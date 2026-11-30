@@ -1,6 +1,8 @@
 import os
 from dataclasses import dataclass
+from ipaddress import ip_address
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 def _load_local_env() -> None:
@@ -19,15 +21,63 @@ def _load_local_env() -> None:
 _load_local_env()
 
 
+def _is_production() -> bool:
+    return (
+        os.getenv("VERCEL_ENV", "").lower() == "production"
+        or os.getenv("RENDER", "").lower() in {"1", "true", "yes"}
+        or os.getenv("APP_ENV", "").lower() == "production"
+        or os.getenv("ENVIRONMENT", "").lower() == "production"
+    )
+
+
+def _validate_site_url(value: str, *, require_https: bool) -> str:
+    value = value.strip().rstrip("/")
+    parsed = urlsplit(value)
+    try:
+        parsed.port
+    except ValueError:
+        parsed_port_is_valid = False
+    else:
+        parsed_port_is_valid = True
+    hostname = (parsed.hostname or "").lower().rstrip(".")
+    production_host_is_public = True
+    if require_https:
+        try:
+            address = ip_address(hostname)
+        except ValueError:
+            production_host_is_public = "." in hostname and not hostname.endswith((".localhost", ".local"))
+        else:
+            production_host_is_public = address.is_global
+    if (
+        not parsed.hostname
+        or not parsed_port_is_valid
+        or not parsed.netloc
+        or parsed.username
+        or parsed.password
+        or parsed.path
+        or parsed.query
+        or parsed.fragment
+        or (require_https and parsed.scheme != "https")
+        or parsed.scheme not in {"http", "https"}
+        or (require_https and not production_host_is_public)
+    ):
+        requirement = "an HTTPS origin" if require_https else "an HTTP(S) origin"
+        raise RuntimeError(f"SITE_URL must be {requirement} without a path, query, or fragment.")
+    return value
+
+
 def _default_site_url() -> str:
+    production = _is_production()
     configured = os.getenv("SITE_URL")
     if configured:
-        return configured.rstrip("/")
+        return _validate_site_url(configured, require_https=production)
+    if production:
+        raise RuntimeError("SITE_URL must be configured as the public HTTPS origin in production.")
     vercel_domain = os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
     if vercel_domain:
         if not vercel_domain.startswith(("http://", "https://")):
             vercel_domain = f"https://{vercel_domain}"
-        return vercel_domain.rstrip("/")
+        return _validate_site_url(vercel_domain, require_https=False)
     return "http://localhost:8000"
 
 
@@ -43,7 +93,7 @@ class Settings:
     smtp_password: str = os.getenv("SMTP_PASSWORD", "")
     smtp_from: str = os.getenv("SMTP_FROM", "portfolio@localhost")
     sentiment_model: str = os.getenv("SENTIMENT_MODEL", "distilbert-base-uncased-finetuned-sst-2-english")
-    secure_cookies: bool = os.getenv("SECURE_COOKIES", "false").lower() in {"1", "true", "yes", "on"}
+    secure_cookies: bool = _is_production() or os.getenv("SECURE_COOKIES", "false").lower() in {"1", "true", "yes", "on"}
 
 
 settings = Settings()

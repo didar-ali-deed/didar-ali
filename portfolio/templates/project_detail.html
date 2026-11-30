@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ project.title }} | Didar Ali Engineer{% endblock %}
 {% block meta_description %}{{ project.description }}{% endblock %}
-{% block og_image %}{% if project.fullImage or project.image %}{{ site_url }}{{ (project.fullImage or project.image)|asset }}{% else %}{{ site_url }}{{ url_for('static', path='assets/profile/portrait.png') }}{% endif %}{% endblock %}
+{% block og_image %}{% if project.fullImage or project.image %}{{ site_url }}{{ (project.fullImage or project.image)|asset }}{% else %}{{ site_url }}{{ url_for('static', path='assets/og-image.jpg') }}{% endif %}{% endblock %}
+{% block og_image_width %}{{ project.fullImageWidth or 960 }}{% endblock %}
+{% block og_image_height %}{{ project.fullImageHeight or 540 }}{% endblock %}
 {% block og_image_alt %}{{ project.imageLabel or project.title }}{% endblock %}
 {% block structured_data %}
 <script type="application/ld+json">
@@ -55,7 +57,8 @@
       <ul>{% for bullet in project.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>
       {% endif %}
       {% if project.image %}<img class="project-detail-image"
-        src="{{ (project.fullImage or project.image)|asset }}" alt="{{ project.imageLabel or project.title }}">{% endif %}
+        src="{{ (project.fullImage or project.image)|asset }}" alt="{{ project.imageLabel or project.title }}"
+        width="{{ project.fullImageWidth or 960 }}" height="{{ project.fullImageHeight or 540 }}" loading="lazy" decoding="async">{% endif %}
       <div class="tag-list project-detail-tags">{% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
       <div class="hero-actions">
         {% if project.repository %}<a class="button button-primary" href="{{ project.repository }}" target="_blank" rel="noreferrer">View source code ↗</a>{% endif %}

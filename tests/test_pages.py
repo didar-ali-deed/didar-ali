@@ -6,11 +6,11 @@ def test_home_renders_portfolio_and_assets(client):
     assert response.status_code == 200
     assert "Didar Ali" in response.text
     assert "Selected Work" in response.text
-    assert "/static/assets/profile/portrait.png" in response.text
+    assert "/static/assets/profile/portrait.webp" in response.text
 
 
 def test_theme_is_stored_in_cookie_and_rendered(client):
-    response = client.post("/theme", data={"theme": "light"}, follow_redirects=False)
+    response = client.post("/theme", data={"csrf_token": client.cookies["csrf_token"], "theme": "light"}, follow_redirects=False)
     assert response.status_code == 303
     assert "theme=light" in response.headers["set-cookie"]
     client.cookies.set("theme", "light")

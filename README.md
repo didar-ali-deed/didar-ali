@@ -10,10 +10,11 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 
 - **Server-rendered pages:** FastAPI routes and Jinja2 templates for the homepage, project index, and individual project pages.
 - **Structured portfolio content:** Projects, experience, education, skills, certifications, and profile details are maintained in `portfolio/content.json` and validated with Pydantic at application startup.
-- **Progressive project filtering:** HTMX updates project results without a full-page reload; normal links remain available as a fallback.
-- **Theme preference:** A server-managed theme preference stored in an HttpOnly, SameSite cookie.
-- **Contact form:** Input validation and email delivery through Resend or SMTP, with a honeypot field.
-- **Browser-based sentiment demo:** DistilBERT runs client-side through Transformers.js and a quantized ONNX model. The model is downloaded by the visitor on first use (approximately 70 MB); submitted text is processed in the browser by this demo.
+- **Progressive project filtering:** Self-hosted HTMX 2.0.4 updates project results without a full-page reload; normal links remain available as a fallback.
+- **Theme preference:** A server-managed theme preference stored in an HttpOnly, SameSite cookie, marked Secure in production.
+- **Contact form:** Input validation, CSRF protection, an IP-based submission limit, and email delivery through Resend or SMTP.
+- **Browser-based sentiment demo:** A compact TinyBERT SST-2 model runs client-side through Transformers.js. Its ONNX weights are about 18 MB, downloaded only when the visitor first runs the demo; text stays in the browser.
+- **Security defaults:** Production requires an HTTPS `SITE_URL`; POST forms validate a CSRF token; responses include CSP and standard security headers.
 - **Optional server-side inference endpoint:** `POST /api/demo/sentiment`, enabled when the optional ML dependencies are installed.
 - **Search and discovery:** XML sitemap, RSS feed, robots.txt, canonical URLs, Open Graph metadata, and JSON-LD structured data.
 - **Container deployment:** Dockerfile and Docker Compose configuration, plus a Render blueprint.
@@ -26,8 +27,8 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 | Templates and interactions | Jinja2, HTMX |
 | Data validation | Pydantic |
 | Frontend | HTML, CSS, JavaScript |
-| Machine learning demo | Transformers.js, ONNX Runtime Web, DistilBERT |
-| Optional server-side ML | Transformers, PyTorch |
+| Machine learning demo | Transformers.js, ONNX Runtime Web, TinyBERT SST-2 |
+| Optional server-side ML | Transformers, PyTorch, configurable DistilBERT |
 | Email | Resend API or SMTP |
 | Deployment | Docker, Docker Compose, Render, Vercel |
 
@@ -108,14 +109,14 @@ Configure the values required by your deployment:
 
 | Variable | Purpose |
 |---|---|
-| `SITE_URL` | Canonical public origin, for example `https://your-domain.com`. Set this in production so sitemap and canonical URLs use the correct host. |
+| `SITE_URL` | Canonical origin. Use `http://localhost:8000` locally and set the public HTTPS origin (for example, `https://didar-ali.vercel.app`) in production. Production startup fails if it is missing or invalid. |
 | `CONTACT_TO` | Destination email address for contact submissions. |
 | `RESEND_API_KEY` | Optional Resend API key. When configured, Resend takes precedence over SMTP. |
 | `CONTACT_FROM` | Sender identity accepted by Resend. |
 | `SMTP_HOST`, `SMTP_PORT` | SMTP server and port when using SMTP delivery. |
 | `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP credentials. Use an app password where the provider requires one. |
 | `SMTP_FROM` | Sender address for SMTP (and fallback sender identity). |
-| `SECURE_COOKIES` | Set to `true` when serving the application over HTTPS. |
+| `SECURE_COOKIES` | Forced on in production; configurable for local HTTPS development. |
 | `SENTIMENT_MODEL` | Optional Hugging Face model identifier for server-side sentiment inference. |
 
 Do not commit `.env`, API keys, SMTP credentials, or other secrets. The browser-based homepage demo does not require server-side PyTorch or Transformers packages.
@@ -168,15 +169,17 @@ pytest
 
 GitHub Pages is not a direct deployment target for this application because it serves static files and does not run the FastAPI backend.
 
+The contact endpoint is limited to 5 submissions per hour per client IP; the optional sentiment API is limited to 10 requests per minute. The limiter is process-local, so deployments that run multiple instances should also apply a shared store or edge firewall rule.
+
 ## Notes on the sentiment demo
 
-The interactive homepage demo uses a quantized DistilBERT model in the visitor's browser. Its model download is relatively large (approximately 70 MB), so first-use latency and bandwidth depend on the visitor's connection and device. The optional server-side endpoint is separate and requires the `ml` extra:
+The homepage demo downloads the [TinyBERT SST-2 model](https://huggingface.co/JustMon1kAa/bert-tiny-sst2-homework) in the visitor's browser. Its ONNX weights are about 17.6 MB, plus tokenizer and model metadata, reducing the initial model download from roughly 70 MB. The pinned model revision is configured in `portfolio/static/js/sentiment-demo.js`. The optional server-side endpoint is separate, uses `SENTIMENT_MODEL`, and requires the `ml` extra:
 
 ```bash
 python -m pip install -e ".[ml]"
 ```
 
-The sentiment result is a model prediction, not a professional assessment of a person's emotional state.
+The model card reports 76.4% accuracy on SST-2 validation data and describes TinyBERT as an educational experiment for short English movie reviews. The sentiment result is a model prediction, not a professional assessment of a person's emotional state.
 
 ## License
 

@@ -1,5 +1,12 @@
 const roleTyping = document.querySelector("#role-typing");
 
+document.body.addEventListener("htmx:beforeSwap", (event) => {
+  if (event.detail.xhr.status === 429 && event.detail.target.id === "contact-status") {
+    event.detail.shouldSwap = true;
+    event.detail.isError = false;
+  }
+});
+
 if (roleTyping && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const roles = roleTyping.textContent.split(/\s*·\s*/).filter(Boolean);
   roleTyping.textContent = "";
@@ -51,8 +58,8 @@ if (form) {
       classifierPromise = import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2")
         .then(({ pipeline }) => pipeline(
           "text-classification",
-          "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
-          { dtype: "q8" },
+          "JustMon1kAa/bert-tiny-sst2-homework",
+          { dtype: "fp32", revision: "811252bebec91ba0cfe35f4aaaf5a74becef06b0" },
         ));
     }
     return classifierPromise;

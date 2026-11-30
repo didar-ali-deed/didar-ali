@@ -16,6 +16,8 @@ class Project(ContentModel):
     description: str
     image: str | None = None
     fullImage: str | None = None
+    fullImageWidth: int | None = None
+    fullImageHeight: int | None = None
     impact: str
     tags: list[str]
     bullets: list[str]

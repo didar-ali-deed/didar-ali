@@ -7,7 +7,7 @@
     "phone": "+92 345 0698861",
     "github": "https://github.com/didar-ali-deed",
     "linkedin": "https://linkedin.com/in/didar-ali-deed",
-    "photo": "/profile/portrait.png",
+    "photo": "/profile/portrait.webp",
     "resumes": [
       {
         "label": "Data Analyst CV",
@@ -74,7 +74,7 @@
         "Power BI"
       ],
       "image": "/projects/nyc-taxi-analytics.webp",
-      "fullImage": "/projects/nyc-taxi-analytics.png",
+      "fullImage": "/projects/nyc-taxi-analytics-full.webp",
       "imageLabel": "POWER BI / ANALYTICS",
       "metrics": [
         "18:00 peak · 71,329 trips",
@@ -87,7 +87,9 @@
         "Retained 1,000,000 cleaned trips from January 1 through February 28, 2023 after validation and filtering.",
         "Found that 18:00 was the busiest pickup hour with 71,329 trips; JFK Airport led pickup volume with 49,673 trips and $3.90M in recorded revenue.",
         "Built a Streamlit dashboard, Python visualizations, and a Power BI report specification for demand, revenue, geography, and time patterns."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 788
     },
     {
       "number": "02",
@@ -106,7 +108,7 @@
         "DAX"
       ],
       "image": "/projects/novacart-ecommerce-analytics.webp",
-      "fullImage": "/projects/novacart-ecommerce-analytics.png",
+      "fullImage": "/projects/novacart-ecommerce-analytics-full.webp",
       "imageLabel": "POWER BI / E-COMMERCE",
       "repository": "https://github.com/didar-ali-deed/novacart-ecommerce-analytics",
       "metrics": [
@@ -118,7 +120,9 @@
         "Audited, cleaned, and validated six raw CSV tables with Pandas, then modeled the data in SQLite and wrote 25 business queries.",
         "Built a four-page Power BI dashboard with a relational model, DAX measures, and Power Query transformations.",
         "Reported $16.44M revenue, $4.93M profit, 29.98% margin, and 7.07% returns; the figures come from synthetic case-study data."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 841
     },
     {
       "number": "09",
@@ -145,7 +149,7 @@
         "Power BI"
       ],
       "image": "/projects/uci-retail-observatory.webp",
-      "fullImage": "/projects/uci-retail-observatory.png",
+      "fullImage": "/projects/uci-retail-observatory-full.webp",
       "imageLabel": "POWER BI / EXECUTIVE OVERVIEW",
       "repository": "https://github.com/didar-ali-deed/advanced-data-analytics-ml-pipeline",
       "metrics": [
@@ -159,7 +163,9 @@
         "Compared next-day forecasting models with chronological splits and expanding-window cross-validation.",
         "Selected Ridge regression: holdout MAE GBP 11,275.68, 8.1% below the same-weekday baseline over 142 days. This historical evaluation does not establish future performance.",
         "Used Daqing Chen's UCI Online Retail II dataset (CC BY 4.0). Source and attribution: https://doi.org/10.24432/C5CG6D."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 933
     },
     {
       "number": "03",
@@ -185,7 +191,7 @@
         "OCR"
       ],
       "image": "/projects/identity-verification.webp",
-      "fullImage": "/projects/identity-verification.png",
+      "fullImage": "/projects/identity-verification-full.webp",
       "imageLabel": "KYC / DOCUMENT INTELLIGENCE",
       "repository": "https://github.com/didar-ali-deed/Identity-Verification-System",
       "metrics": [
@@ -197,7 +203,9 @@
         "Built a FastAPI pipeline for MRZ/VIZ extraction and normalization, cross-validation, liveness checks, duplicate detection, watchlist screening, and decisioning.",
         "Implemented asynchronous processing with Redis and Celery, JWT authentication, and nine PostgreSQL tables for immutable stage results and audit logs.",
         "Delivered a React admin dashboard with stage evidence and score charts; packaged the service with Docker Compose and Nginx and configured GitHub Actions CI/CD."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 788
     },
     {
       "number": "04",
@@ -217,7 +225,7 @@
         "OpenCV"
       ],
       "image": "/projects/face-recognition-liveness.webp",
-      "fullImage": "/projects/face-recognition-liveness.png",
+      "fullImage": "/projects/face-recognition-liveness-full.webp",
       "imageLabel": "FACE MATCHING / LIVENESS",
       "metrics": [
         "Face detection",
@@ -228,7 +236,9 @@
         "Built face detection and matching with MTCNN and InceptionResNetV1/VGGFace2.",
         "Combined anti-spoofing checks for liveness detection and added NFC e-passport DG2 face-image decoding for document-to-selfie comparison.",
         "Documented automated coverage for vision modules, validation, and API behavior."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 788
     },
     {
       "number": "05",
@@ -252,7 +262,7 @@
         "Transformers"
       ],
       "image": "/projects/speech-emotion-recognition.webp",
-      "fullImage": "/projects/speech-emotion-recognition.png",
+      "fullImage": "/projects/speech-emotion-recognition-full.webp",
       "imageLabel": "WAV2VEC2 / AUDIO ML",
       "repository": "https://github.com/didar-ali-deed/Vocal-Sentiment-SER",
       "metrics": [
@@ -264,7 +274,9 @@
         "Built audio preprocessing, batched feature extraction, Wav2Vec2 fine-tuning, validation monitoring, and model evaluation.",
         "Used noise augmentation and tested performance under environmental noise; the published study reports 79.01% accuracy.",
         "Published as “Vocal Sentiments: Transformer-Based Speech Emotion Recognition” in VFAST Transactions on Software Engineering (2025)."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 788
     },
     {
       "number": "06",
@@ -285,7 +297,7 @@
         "SQLite"
       ],
       "image": "/projects/health-ai-super-app.webp",
-      "fullImage": "/projects/health-ai-super-app.png",
+      "fullImage": "/projects/health-ai-super-app-full.webp",
       "imageLabel": "ML / HEALTHCARE AI",
       "repository": "https://github.com/didar-ali-deed/health-ai-super-app",
       "demo": "https://health-ai-super-app-deed.streamlit.app",
@@ -299,7 +311,9 @@
         "Built three reported model pathways: XGBoost for diabetes, a deep neural network for Parkinson’s screening, and a CNN for pneumonia X-rays.",
         "Added authentication, SQLite-backed user records, prediction history, and a Streamlit interface; extended the application with a FastAPI web experience.",
         "The reported model accuracies are approximately 88% for diabetes, 91% for Parkinson’s, and 92% for pneumonia."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 788
     },
     {
       "number": "07",
@@ -325,7 +339,7 @@
         "ONNX Runtime"
       ],
       "image": "/projects/sentiment-intelligence-lab.webp",
-      "fullImage": "/projects/sentiment-intelligence-lab.png",
+      "fullImage": "/projects/sentiment-intelligence-lab-full.webp",
       "imageLabel": "SENTIMENT ANALYSIS / NLP APP",
       "repository": "https://github.com/didar-ali-deed/sentiment-analysis-app",
       "metrics": [
@@ -338,7 +352,9 @@
         "Built a FastAPI inference workflow with a React interface for sentiment predictions and confidence visualization.",
         "Also served a DistilBERT SST-2 model through a Flask REST app using ONNX Runtime; the CV reports reducing its dependency footprint from about 700 MB to about 10 MB.",
         "The Sentiment Lab interface supports individual text scoring, batch insights, confidence metadata, and a model card."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 653
     },
     {
       "number": "08",
@@ -357,13 +373,15 @@
         "Deduplication"
       ],
       "image": "/projects/job-data-scraper.webp",
-      "fullImage": "/projects/job-data-scraper.png",
+      "fullImage": "/projects/job-data-scraper-full.webp",
       "imageLabel": "WEB SCRAPING / DATA PIPELINE",
       "bullets": [
         "Built a Python/Playwright pipeline for collecting job data from multiple sources.",
         "Added deduplication logic to reduce repeated listings.",
         "Structured scraped records into a more consistent dataset for analysis."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 788
     },
     {
       "number": "10",
@@ -384,7 +402,7 @@
         "Render"
       ],
       "image": "/projects/maternal-disease-risk.webp",
-      "fullImage": "/projects/maternal-disease-risk.png",
+      "fullImage": "/projects/maternal-disease-risk-full.webp",
       "imageLabel": "HEALTHCARE AI / ML DEPLOYMENT",
       "repository": "https://github.com/didar-ali-deed/maternal_disease_risk",
       "bullets": [
@@ -392,7 +410,9 @@
         "Implemented model training, preprocessing, and model serialization for inference.",
         "Built a backend API and HTML frontend for submitting patient data and generating predictions.",
         "Deployed the application on Render for public access."
-      ]
+      ],
+      "fullImageWidth": 1400,
+      "fullImageHeight": 933
     }
   ],
   "skillGroups": [
@@ -517,19 +537,25 @@
       "title": "Artificial Intelligence (AI) Certificate",
       "provider": "NAVTTC · Prime Minister's Youth Skill Development Program (PMYSDP), Batch II · UET Peshawar",
       "date": "2025",
-      "image": "/certifications/navttc-ai.jpg"
+      "image": "/certifications/navttc-ai.webp",
+      "width": 1800,
+      "height": 1272
     },
     {
       "title": "Google Data Analytics Professional Certificate",
       "provider": "Google · Coursera",
       "date": "November 2024",
-      "image": "/certifications/google-data-analytics.jpg"
+      "image": "/certifications/google-data-analytics.webp",
+      "width": 995,
+      "height": 749
     },
     {
       "title": "Google Cybersecurity Professional Certificate",
       "provider": "Google · Coursera",
       "date": "September 2024",
-      "image": "/certifications/google-cybersecurity.jpg"
+      "image": "/certifications/google-cybersecurity.webp",
+      "width": 973,
+      "height": 738
     }
   ],
   "publication": {

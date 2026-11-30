@@ -3,7 +3,7 @@ import re
 import smtplib
 from datetime import datetime
 
-from fastapi import FastAPI, Form, Request
+from fastapi import Depends, FastAPI, Form, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -15,6 +15,7 @@ from portfolio.data import (
 from portfolio.services.contact import send_contact_message
 from portfolio.services.feeds import rss_xml, sitemap_xml
 from portfolio.services.ml_demo import predict_sentiment
+from portfolio.security import enforce_rate_limit, new_csrf_token, require_csrf
 from portfolio.settings import settings
 
 ROOT = Path(__file__).parent
@@ -23,6 +24,42 @@ app.mount("/static", StaticFiles(directory=ROOT / "portfolio/static"), name="sta
 templates = Jinja2Templates(directory=ROOT / "portfolio/templates")
 templates.env.filters["asset"] = lambda path: "/static/assets" + path if path else ""
 templates.env.globals["url_for"] = app.url_path_for
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    issue_csrf_cookie = False
+    if request.method == "GET" and (request.url.path == "/" or request.url.path.startswith("/projects")):
+        csrf_token = request.cookies.get("csrf_token", "")
+        if not csrf_token or len(csrf_token) < 32:
+            csrf_token = new_csrf_token()
+            issue_csrf_cookie = True
+        request.state.csrf_token = csrf_token
+
+    response = await call_next(request)
+    if issue_csrf_cookie:
+        response.set_cookie(
+            "csrf_token", csrf_token, max_age=60 * 60 * 2, path="/",
+            secure=settings.secure_cookies, httponly=True, samesite="strict",
+        )
+
+    response.headers.setdefault(
+        "Content-Security-Policy",
+        "default-src 'self'; "
+        "script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; "
+        "connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; "
+        "worker-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data:; "
+        "style-src 'self'; style-src-attr 'unsafe-inline'; "
+        "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    )
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    if settings.secure_cookies:
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+    if request.url.path.startswith("/static/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800")
+    return response
 
 
 def theme_context(request: Request) -> str:
@@ -36,6 +73,7 @@ def page_context(request: Request, **extra):
         "skill_groups": skill_groups, "education": education,
         "certifications": certifications, "publication": publication,
         "project_filters": PROJECT_FILTERS, "site_url": settings.site_url.rstrip("/"),
+        "csrf_token": getattr(request.state, "csrf_token", ""),
         "project_counts": {label: len(filtered_projects(None if label == "All work" else label)) for label in PROJECT_FILTERS},
         "featured_mode": False,
         "filtered_projects": projects,
@@ -87,7 +125,7 @@ def projects_api(tag: str | None = None):
     return {"count": len(results), "projects": [item.model_dump() for item in results]}
 
 
-@app.post("/theme")
+@app.post("/theme", dependencies=[Depends(require_csrf)])
 def set_theme(theme: str = Form(...)):
     value = "light" if theme == "light" else "dark"
     response = RedirectResponse("/", status_code=303)
@@ -95,12 +133,22 @@ def set_theme(theme: str = Form(...)):
     return response
 
 
-@app.post("/contact", response_class=HTMLResponse)
+@app.post("/contact", response_class=HTMLResponse, dependencies=[Depends(require_csrf)])
 def contact(
     request: Request,
     name: str = Form(""), email: str = Form(""), message: str = Form(""),
     contact_reference_6b0c: str = Form(""),
 ):
+    try:
+        enforce_rate_limit(request, bucket="contact", limit=5, window_seconds=60 * 60)
+    except HTTPException as exc:
+        if request.headers.get("HX-Request") == "true":
+            return templates.TemplateResponse(
+                request, "partials/contact_status.html",
+                {"status_message": exc.detail, "status_ok": False}, status_code=exc.status_code,
+                headers=exc.headers,
+            )
+        return HTMLResponse(str(exc.detail), status_code=exc.status_code, headers=exc.headers)
     if contact_reference_6b0c.strip():
         message_text, ok = "Your message was not sent. Please retry or use the email link above.", False
     else:
@@ -120,8 +168,9 @@ def contact(
     return RedirectResponse("/?sent=" + ("1" if ok else "0") + "#contact", status_code=303)
 
 
-@app.post("/api/demo/sentiment")
+@app.post("/api/demo/sentiment", dependencies=[Depends(require_csrf)])
 def sentiment_demo(request: Request, text: str = Form(...)):
+    enforce_rate_limit(request, bucket="sentiment", limit=10, window_seconds=60)
     clean = text.strip()
     if not clean or len(clean) > 2000:
         result = {"error": "Enter text between 1 and 2,000 characters."}
