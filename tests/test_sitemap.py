@@ -1,7 +1,6 @@
-from datetime import datetime, timezone
 from xml.etree import ElementTree
 
-from portfolio.data import CONTENT_PATH, projects
+from portfolio.data import projects
 from portfolio.settings import settings
 
 
@@ -23,8 +22,7 @@ def test_sitemap_is_valid_canonical_and_deterministic(client):
     assert locations[2:] == [prefix + f"/projects/{project.number}" for project in sorted(projects, key=lambda item: int(item.number))]
     assert len(locations[2:]) == 10
     assert not any(path in location for location in locations for path in ("/api/", "/static/", "/contact", "/docs", "/redoc", "/openapi.json"))
-    expected_lastmod = datetime.fromtimestamp(CONTENT_PATH.stat().st_mtime, timezone.utc).date().isoformat()
-    assert all(entry.findtext("sm:lastmod", namespaces=namespace) == expected_lastmod for entry in entries)
+    assert all(entry.find("sm:lastmod", namespace) is None for entry in entries)
 
 
 def test_robots_txt_advertises_sitemap_and_disallows_api(client):
