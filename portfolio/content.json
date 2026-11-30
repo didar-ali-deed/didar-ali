@@ -5,6 +5,7 @@
     "location": "Rawalpindi, Pakistan",
     "email": "didarali1129@gmail.com",
     "phone": "+92 345 0698861",
+    "whatsapp": "923450698861",
     "github": "https://github.com/didar-ali-deed",
     "linkedin": "https://linkedin.com/in/didar-ali-deed",
     "photo": "/profile/portrait.webp",
@@ -29,6 +30,7 @@
       "I approach engineering problems with an emphasis on sound implementation, reliable data, and measurable outcomes. I am particularly interested in opportunities where I can apply my skills in data engineering, analytics, and AI/ML to develop systems that solve real-world problems."
     ],
     "availability": "Available for opportunities",
+    "featuredProjects": ["09", "03", "05", "07"],
     "heroStats": [
       {
         "value": "1.04M",

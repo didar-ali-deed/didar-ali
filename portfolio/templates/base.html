@@ -92,7 +92,7 @@
   {% block structured_data %}{% endblock %}
 
   <!-- Styles -->
-  <link rel="stylesheet" href="{{ url_for('static', path='css/global.css') }}?v=technical-audit-16">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/global.css') }}?v={{ css_version }}">
 
   <!-- HTMX -->
   {% if request.url.path in ["/", "/projects"] %}
@@ -108,7 +108,7 @@
     <div class="container header-content">
       <a href="/#about" class="brand"><img class="brand-photo" src="{{ profile.photo|asset }}" alt=""><span>Didar Ali</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">{% for item in nav_items %}<a class="nav-link"
-          href="/{{ item.href }}">{{ item.label }}</a>{% endfor %}</nav>
+          href="{{ item.href }}">{{ item.label }}</a>{% endfor %}</nav>
       <div class="header-actions"><a href="/#contact" class="header-cta">Let's talk ↗</a>
         <form action="/theme" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="theme"
             value="{{ 'dark' if theme == 'light' else 'light' }}"><button class="icon-button"

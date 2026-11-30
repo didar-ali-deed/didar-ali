@@ -97,6 +97,8 @@ class Settings:
     smtp_from: str = os.getenv("SMTP_FROM", "portfolio@localhost")
     sentiment_model: str = os.getenv("SENTIMENT_MODEL", "distilbert-base-uncased-finetuned-sst-2-english")
     secure_cookies: bool = _is_production() or os.getenv("SECURE_COOKIES", "false").lower() in {"1", "true", "yes", "on"}
+    upstash_redis_url: str = os.getenv("UPSTASH_REDIS_REST_URL", "")
+    upstash_redis_token: str = os.getenv("UPSTASH_REDIS_REST_TOKEN", "")
 
 
 settings = Settings()

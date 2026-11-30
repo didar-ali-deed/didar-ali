@@ -1,0 +1,61 @@
+PORTFOLIO FIX LOG — 2026-11-30 (Updated)
+=========================================
+
+ALL DONE
+--------
+
+[1] FIXED — Nav double-slash bug (base.html)
+    Was:  href="/{{ item.href }}"   → rendered //#about
+    Now:  href="{{ item.href }}"    → renders #about correctly
+    File: portfolio/templates/base.html
+
+[2] FIXED — demoNote field never rendered (project_detail.html)
+    Added below the "Open live demo" button:
+      {% if project.demoNote %}<p class="secondary-text">{{ project.demoNote }}</p>{% endif %}
+    Affects: Project 06 (AI Health Super App — Streamlit wake-up warning).
+    File: portfolio/templates/project_detail.html
+
+[3] FIXED — metrics array never rendered on detail pages (project_detail.html)
+    Added metric-strip block below project description.
+    Affects: Projects 01, 02, 03, 05, 07, 09.
+    File: portfolio/templates/project_detail.html
+
+[4] FIXED — WhatsApp number mismatch
+    Added "whatsapp": "923450698861" to content.json (matches profile.phone).
+    index.html now reads: href="https://wa.me/{{ profile.whatsapp }}"
+    Files: portfolio/content.json, portfolio/templates/index.html
+
+[5] FIXED — Rate limiter now persists across serverless cold starts (security.py)
+    Added Upstash Redis REST API backend via fixed-window INCR+EXPIRE pipeline.
+    Falls back to in-memory automatically when env vars not set (local dev unchanged).
+    - settings.py: added upstash_redis_url, upstash_redis_token settings
+    - security.py: _upstash_rate_limit() + _memory_rate_limit() with auto-selection
+    - .env.example: documented UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
+    - render.yaml: added both env var slots (sync: false)
+    HOW TO ACTIVATE: Create a free Redis DB at https://upstash.com
+    Then set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN in your deployment.
+
+[6] FIXED — Hard-coded featured project numbers (app.py)
+    Moved to content.json under profile.featuredProjects: ["09","03","05","07"]
+    app.py now reads: profile.get("featuredProjects", ["09","03","05","07"])
+    To change featured projects, edit content.json only — no code change needed.
+    Files: portfolio/content.json, app.py
+
+[7] FIXED — CSS cache-busting is now automatic (app.py + base.html)
+    app.py computes MD5 hash of global.css at startup, injects as css_version global.
+    base.html uses: ?v={{ css_version }} — updates automatically on every CSS change.
+    No more manual version bumps needed.
+    Files: app.py, portfolio/templates/base.html
+
+
+REMAINING (genuinely blocked)
+------------------------------
+
+[8] BLOCKED — Project 08 (Multi-Source Job Data Scraper) has no repository link
+    Searched all public repos at github.com/didar-ali-deed — no job scraper repo found.
+    The repo is either private, not yet pushed, or under a different name.
+    Public repos found: nyc-taxi-pulse, novacart-ecommerce-analytics, Identity-Verification-System,
+      Vocal-Sentiment-SER, health-ai-super-app, sentiment-analysis-app, maternal_disease_risk,
+      advanced-data-analytics-ml-pipeline (and others — none match the scraper project).
+    ACTION NEEDED: Push the repo to GitHub and add its URL to:
+      portfolio/content.json → projects[number=="08"].repository

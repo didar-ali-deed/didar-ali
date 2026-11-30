@@ -1,4 +1,5 @@
 from pathlib import Path
+import hashlib
 import re
 import smtplib
 from datetime import datetime
@@ -24,6 +25,11 @@ app.mount("/static", StaticFiles(directory=ROOT / "portfolio/static"), name="sta
 templates = Jinja2Templates(directory=ROOT / "portfolio/templates")
 templates.env.filters["asset"] = lambda path: "/static/assets" + path if path else ""
 templates.env.globals["url_for"] = app.url_path_for
+
+# Compute a short content hash of global.css for automatic cache-busting.
+_css_path = ROOT / "portfolio/static/css/global.css"
+_css_version = hashlib.md5(_css_path.read_bytes()).hexdigest()[:10] if _css_path.exists() else "1"
+templates.env.globals["css_version"] = _css_version
 
 
 @app.middleware("http")
@@ -93,7 +99,7 @@ def home(request: Request, sent: bool | None = None):
         contact_notice = "Message sent. I will reply to your email soon."
     elif sent is False:
         contact_notice = "Message could not be sent. Please use the email link or contact form again."
-    featured_numbers = ("09", "03", "05", "07")
+    featured_numbers = profile.get("featuredProjects", ["09", "03", "05", "07"])
     featured_projects = [project for number in featured_numbers for project in projects if project.number == number]
     return templates.TemplateResponse(
         request, "index.html",
