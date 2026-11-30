@@ -5,7 +5,7 @@
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": {{ (site_url ~ "/")|tojson }},
-  "name": "Didar Ali Engineer | Data Engineer, Machine Learning Engineer, AI Engineer & Python Developer",
+  "name": "Engineer Didar Ali",
   "mainEntity": { "@id": {{ (site_url ~ "/#person")|tojson }} },
   "hasPart": {
     "@type": "ScholarlyArticle",
@@ -81,7 +81,7 @@
           <p class="eyebrow"><span>03</span> Projects</p>
           <h2>Selected Work</h2>
         </div>
-        <p class="section-copy">A focused selection across data engineering, AI engineering, machine learning, and Python development. Each project links to its implementation and technical details.</p>
+        <p class="section-copy">Explore implementations across data engineering, analytics, machine learning, and Python development, with technical details for each project.</p>
       </div>
       <div id="projects-area">{% include "partials/project_grid.html" %}</div>
       <div class="hero-actions project-section-actions">
@@ -203,20 +203,32 @@
         <p class="section-copy">I'm open to opportunities in data engineering, machine learning, AI engineering, and Python development.
           If my
           work fits your team or a project you have in mind, I'd be glad to hear from you.</p>
-        <div class="contact-details"><a href="mailto:{{ profile.email }}" class="contact-link">✉ {{ profile.email
-            }}</a>
-          <p class="secondary-text">⌖ {{ profile.location }} · Open to relocation</p>
-        </div>
-        <div class="social-links"><a href="{{ profile.github }}" target="_blank" rel="noreferrer"
-            class="text-link">GitHub
-            ↗</a><a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer" class="text-link">LinkedIn ↗</a>
+
+        <p class="secondary-text">⌖ {{ profile.location }} · Open to relocation</p>
+
+        <div class="social-links" aria-label="Connect with me">
+          <a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer" class="social-button social-linkedin" aria-label="LinkedIn (opens in a new tab)">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.34H4.96V9.01h2.97v9.33ZM6.45 7.74a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12 10.6h-2.97v-4.54c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.62H9.28V9.01h2.85v1.28h.04c.4-.74 1.37-1.52 2.82-1.52 3.01 0 3.57 1.98 3.57 4.56v5.01Z"/></svg>
+            <span>LinkedIn</span><span class="social-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="{{ profile.github }}" target="_blank" rel="noreferrer" class="social-button social-github" aria-label="GitHub (opens in a new tab)">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.61 1.21 3.25.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            <span>GitHub</span><span class="social-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="https://wa.me/923420032958" target="_blank" rel="noreferrer" class="social-button social-whatsapp" aria-label="WhatsApp (opens in a new tab)">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.3 14.72L2.4 21.6l5.02-1.3A9.7 9.7 0 1 0 12 2Zm0 17.64a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.98.78.8-2.9-.19-.3A7.9 7.9 0 1 1 12 19.64Zm4.34-5.92c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.57.18 1.08.15 1.49.09.46-.07 1.4-.57 1.6-1.12.2-.55.2-1.02.14-1.12-.06-.1-.22-.16-.46-.28Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="mailto:{{ profile.email }}" class="social-button social-email" aria-label="Gmail: email {{ profile.email }}">
+            <svg class="social-icon social-email-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4l9 7 9-7v16"/></svg>
+          </a>
         </div>
       </div>
       <form class="contact-form" action="/contact" method="post" hx-post="/contact" hx-target="#contact-status"
         hx-swap="outerHTML">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <h3>Start a Conversation</h3>
-        <p class="form-note">Send a message here, or use the email link above.</p><input type="text"
+        <p class="form-note">Send a message here, or use the email icon above.</p><input type="text"
           name="contact_reference_6b0c" tabindex="-1" autocomplete="new-password" aria-hidden="true"
           class="contact-honeypot">
         <div class="form-row"><label>Name<input name="name" required maxlength="100" autocomplete="name"
