@@ -12,14 +12,14 @@
   <meta name="description"
     content="{% block meta_description %}Portfolio of Engineer Didar Ali — Data Engineer, Machine Learning Engineer, AI Engineer, and Python Developer from Pakistan. Explore data pipelines, applied AI, machine learning, and Python projects.{% endblock %}">
 
-  <title>{% block title %}Engineer Didar Ali | Data &amp; AI Engineer{% endblock %}</title>
+  <title>{% block title %}Engineer Didar Ali{% endblock %}</title>
 
   <link rel="canonical" href="{{ site_url }}{{ request.url.path }}">
   <link rel="alternate" type="application/rss+xml" title="Didar Ali — Projects" href="{{ site_url }}/feed.xml">
 
   <!-- Website identity -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Didar Ali">
+  <meta property="og:site_name" content="Engineer Didar Ali">
   <meta property="og:title" content="{{ self.title()|striptags }}">
   <meta property="og:description" content="{{ self.meta_description()|striptags }}">
   <meta property="og:url" content="{{ site_url }}{{ request.url.path }}">
@@ -35,8 +35,6 @@
   <meta name="twitter:image" content="{{ self.og_image()|striptags }}">
 
   <!-- Favicon -->
-  <link rel="icon" href="{{ url_for('static', path='assets/icon.svg') }}" type="image/svg+xml">
-  <link rel="icon" href="{{ url_for('static', path='assets/favicon-32.png') }}" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ url_for('static', path='assets/favicon-48.png') }}" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="{{ url_for('static', path='assets/apple-touch-icon.png') }}" sizes="180x180">
 
@@ -48,7 +46,7 @@
       {
         "@type": "WebSite",
         "@id": {{ (site_url ~ "/#website")|tojson }},
-        "name": "Didar Ali",
+        "name": "Engineer Didar Ali",
         "alternateName": ["Didar Ali Engineer", "Engineer Didar Ali", "Didar Ali Portfolio"],
         "url": {{ (site_url ~ "/")|tojson }},
         "inLanguage": "en",
