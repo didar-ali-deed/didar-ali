@@ -1,14 +1,22 @@
-import html
 import json
 import logging
+from pathlib import Path
 import smtplib
 from email.message import EmailMessage
 from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from portfolio.settings import settings
 
 logger = logging.getLogger(__name__)
+
+_EMAIL_TEMPLATES = Environment(
+    loader=FileSystemLoader(Path(__file__).resolve().parents[1] / "templates" / "email"),
+    autoescape=select_autoescape(["html", "xml"]),
+)
 
 
 def _contact_email_content(name: str, email: str, message: str) -> tuple[str, str]:
@@ -23,40 +31,15 @@ def _contact_email_content(name: str, email: str, message: str) -> tuple[str, st
         "Reply to this email to respond directly to the sender."
     )
 
-    safe_name = html.escape(clean_name)
-    safe_email = html.escape(email)
-    safe_message = html.escape(message).replace("\n", "<br>")
-    html_body = f"""\
-<!doctype html>
-<html lang="en">
-  <body style="margin:0;padding:32px 16px;background:#f3f4f6;color:#172033;font-family:Arial,Helvetica,sans-serif;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;">
-      <tr>
-        <td style="padding:28px 32px;background:#111827;color:#ffffff;">
-          <p style="margin:0 0 8px;color:#a5b4fc;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Portfolio contact</p>
-          <h1 style="margin:0;font-size:24px;line-height:1.3;">New message received</h1>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:28px 32px 12px;">
-          <p style="margin:0 0 18px;color:#4b5563;font-size:15px;line-height:1.6;">Someone sent you a message through your portfolio contact form.</p>
-          <table role="presentation" cellspacing="0" cellpadding="0" style="font-size:14px;line-height:1.6;">
-            <tr><td style="padding:4px 18px 4px 0;color:#6b7280;">Name</td><td style="padding:4px 0;font-weight:600;">{safe_name}</td></tr>
-            <tr><td style="padding:4px 18px 4px 0;color:#6b7280;">Email</td><td style="padding:4px 0;"><a href="mailto:{safe_email}" style="color:#4f46e5;text-decoration:none;">{safe_email}</a></td></tr>
-          </table>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:12px 32px 28px;">
-          <h2 style="margin:0 0 10px;font-size:15px;color:#374151;">Message</h2>
-          <div style="padding:18px 20px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;font-size:15px;line-height:1.7;white-space:normal;overflow-wrap:anywhere;">{safe_message}</div>
-          <p style="margin:20px 0 0;color:#6b7280;font-size:13px;line-height:1.6;">You can reply directly to this email to reach {safe_name}.</p>
-        </td>
-      </tr>
-    </table>
-  </body>
-</html>
-"""
+    preview = " ".join(message.split())[:110]
+    template = _EMAIL_TEMPLATES.get_template("contact_notification.html")
+    html_body = template.render(
+        name=clean_name,
+        email=email,
+        message_lines=message.splitlines() or [""],
+        preview=preview,
+        reply_subject=quote(f"Re: Your portfolio message"),
+    )
     return text_body, html_body
 
 

@@ -1,14 +1,17 @@
+import os
 from pathlib import Path
-import hashlib
 import re
+import secrets
 import smtplib
 from datetime import datetime
 
 from fastapi import Depends, FastAPI, Form, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from portfolio.assets import asset_url, asset_variant_url, static_url, static_version
 from portfolio.data import (
     PROJECT_FILTERS, certifications, education, experience, filtered_projects,
     get_project_by_identifier, nav_items, profile, publication, projects, skill_groups,
@@ -21,20 +24,23 @@ from portfolio.settings import settings
 
 ROOT = Path(__file__).parent
 app = FastAPI(title="Didar Ali Portfolio", version="1.0.0")
+if not os.getenv("VERCEL"):
+    # Vercel's edge proxy handles Brotli/Gzip compression; compress locally when running uvicorn directly.
+    app.add_middleware(GZipMiddleware, minimum_size=500)
 app.mount("/static", StaticFiles(directory=ROOT / "portfolio/static"), name="static")
 templates = Jinja2Templates(directory=ROOT / "portfolio/templates")
-templates.env.filters["asset"] = lambda path: "/static/assets" + path if path else ""
+templates.env.filters["asset"] = asset_url
+templates.env.filters["asset_variant"] = asset_variant_url
 templates.env.globals["url_for"] = app.url_path_for
-
-# Compute a short content hash of global.css for automatic cache-busting.
-_css_path = ROOT / "portfolio/static/css/global.css"
-_css_version = hashlib.md5(_css_path.read_bytes()).hexdigest()[:10] if _css_path.exists() else "1"
-templates.env.globals["css_version"] = _css_version
+templates.env.globals["static_url"] = static_url
+templates.env.globals["css_version"] = static_version("css/global.min.css")
 
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
     issue_csrf_cookie = False
+    csp_nonce = secrets.token_urlsafe(16)
+    request.state.csp_nonce = csp_nonce
     # These pages include POST forms; create their shared token before rendering.
     if request.method == "GET" and (request.url.path == "/" or request.url.path.startswith("/projects")):
         csrf_token = request.cookies.get("csrf_token", "")
@@ -50,24 +56,36 @@ async def security_headers(request: Request, call_next):
             secure=settings.secure_cookies, httponly=True, samesite="strict",
         )
 
-    response.headers.setdefault(
-        "Content-Security-Policy",
-        "default-src 'self'; "
-        "script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; "
-        "connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; "
-        "worker-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data:; "
-        "style-src 'self'; "
-        "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
-    )
+    csp_directives = [
+        "default-src 'self'",
+        f"script-src 'nonce-{csp_nonce}' 'strict-dynamic' 'wasm-unsafe-eval'",
+        "connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co",
+        "worker-src 'self' blob:",
+        "img-src 'self' data: blob:",
+        "font-src 'self' data:",
+        "style-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+    ]
+    if settings.secure_cookies:
+        csp_directives.append("upgrade-insecure-requests")
+
+    response.headers.setdefault("Content-Security-Policy", "; ".join(csp_directives))
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
     response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+    response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
     if settings.secure_cookies:
-        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload")
     if request.url.path.startswith("/static/"):
-        # Static URLs are not fingerprinted, so cache briefly and revalidate in the background.
-        response.headers.setdefault("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800")
+        if request.query_params.get("v"):
+            response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")
+        else:
+            response.headers.setdefault("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800")
     return response
 
 
@@ -83,6 +101,7 @@ def page_context(request: Request, **extra):
         "certifications": certifications, "publication": publication,
         "project_filters": PROJECT_FILTERS, "site_url": settings.site_url.rstrip("/"),
         "csrf_token": getattr(request.state, "csrf_token", ""),
+        "csp_nonce": getattr(request.state, "csp_nonce", ""),
         "project_counts": {label: len(filtered_projects(None if label == "All work" else label)) for label in PROJECT_FILTERS},
         "featured_mode": False,
         "filtered_projects": projects,

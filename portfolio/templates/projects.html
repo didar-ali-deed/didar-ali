@@ -35,6 +35,16 @@ projects by Engineer Didar Ali across data engineering, data analytics, machine 
 }
 </script>
 {% endblock %}
+{% block head_preload %}
+{% if filtered_projects and filtered_projects[0].image %}
+{% set lcp_img = filtered_projects[0].image %}
+<link rel="preload" as="image"
+  href="{{ lcp_img|asset_variant(540) }}"
+  imagesrcset="{{ lcp_img|asset_variant(360) }} 360w, {{ lcp_img|asset_variant(540) }} 540w, {{ lcp_img|asset_variant(680) }} 680w, {{ lcp_img|asset }} 960w"
+  imagesizes="(max-width: 640px) 92vw, (max-width: 1023px) 45vw, 300px"
+  fetchpriority="high">
+{% endif %}
+{% endblock %}
 {% block body %}
 <main id="main-content">
  <section id="projects" class="section-wrap">

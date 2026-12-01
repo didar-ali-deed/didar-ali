@@ -65,3 +65,17 @@ def test_resend_rejection_is_logged_without_logging_secrets(monkeypatch, caplog)
         contact.send_contact_message("Visitor", "visitor@example.com", "Hello")
     assert "HTTP 403" in caplog.text
     assert "secret-key" not in caplog.text
+
+
+def test_contact_email_template_escapes_html_and_preserves_lines():
+    text_body, html_body = contact._contact_email_content(
+        "Ada <script>alert(1)</script>",
+        "ada@example.com",
+        "Line 1\nLine 2 <b>bold</b>",
+    )
+
+    assert "Ada <script>alert(1)</script>" in text_body
+    assert "<script>" not in html_body
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html_body
+    assert "Line 1<br>Line 2 &lt;b&gt;bold&lt;/b&gt;" in html_body
+    assert "mailto:ada@example.com" in html_body

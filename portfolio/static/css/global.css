@@ -3275,6 +3275,9 @@ h3 {
    .project-marquee-group {
       animation: none;
    }
+   .project-marquee-clone {
+      display: none;
+   }
    .project-marquee-wrapper {
       overflow-x: auto;
       mask-image: none;
@@ -3369,4 +3372,99 @@ h3 {
       font-size: clamp(1.5rem, 2vw, 1.75rem);
       font-weight: 700;
    }
+}
+
+/* ---------- Project Card Demo Badge ---------- */
+.demo-badge {
+   position: absolute;
+   top: 0.65rem;
+   right: 0.65rem;
+   z-index: 2;
+   padding: 0.2rem 0.5rem;
+   border-radius: 4px;
+   background: #10b981;
+   color: #fff;
+   font-size: 0.65rem;
+   font-weight: 700;
+   letter-spacing: 0.05em;
+   text-transform: uppercase;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Project Detail Pagination ---------- */
+.project-pagination {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 1rem;
+   margin-top: 3.5rem;
+   padding-top: 1.5rem;
+   border-top: 1px solid var(--line);
+}
+
+.project-pagination-link {
+   display: inline-flex;
+   flex-direction: column;
+   align-items: flex-start;
+   text-decoration: none;
+}
+
+.project-pagination-next {
+   align-items: flex-end;
+   text-align: right;
+}
+
+.project-pagination-label {
+   font-size: 0.75rem;
+   text-transform: uppercase;
+   letter-spacing: 0.05em;
+   opacity: 0.65;
+}
+
+.project-pagination-title {
+   margin-top: 0.25rem;
+   color: var(--heading);
+   font-size: 1rem;
+}
+
+/* ---------- 404 Not Found Page ---------- */
+.not-found-section {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   min-height: 60vh;
+   text-align: center;
+}
+
+.not-found-container {
+   max-width: 640px;
+   margin: 0 auto;
+   padding: 3rem 1.5rem;
+}
+
+.not-found-eyebrow {
+   margin-bottom: 0.5rem;
+   color: var(--accent);
+   font-size: 1rem;
+   font-weight: 700;
+}
+
+.not-found-title {
+   margin-bottom: 1rem;
+   font-size: clamp(2.2rem, 5vw, 3.5rem);
+   line-height: 1.15;
+}
+
+.not-found-copy {
+   margin-bottom: 2rem;
+   color: var(--muted);
+   font-size: 1.05rem;
+}
+
+.not-found-actions {
+   display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   gap: 1rem;
 }

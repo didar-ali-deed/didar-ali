@@ -1,3 +1,5 @@
+import re
+
 from portfolio.data import projects
 
 
@@ -44,3 +46,38 @@ def test_project_detail_and_unknown_project(client):
     first = projects[0]
     assert client.get(f"/projects/{first.number}").status_code == 200
     assert client.get("/projects/missing").status_code == 404
+
+
+def test_pages_have_no_inline_styles_or_scripts(client):
+    for path in ("/", "/projects", f"/projects/{projects[0].number}", "/projects/missing"):
+        response = client.get(path)
+        assert "style=" not in response.text
+        assert "<style" not in response.text.lower()
+        inline_scripts = [
+            tag for tag in re.findall(r"<script\b[^>]*>", response.text, flags=re.IGNORECASE)
+            if "src=" not in tag.lower() and 'type="application/ld+json"' not in tag.lower()
+        ]
+        assert inline_scripts == []
+
+
+def test_security_headers_caching_and_accessibility_guards(client):
+    home = client.get("/")
+    assert home.headers["cross-origin-opener-policy"] == "same-origin"
+    assert "'strict-dynamic'" in home.headers["content-security-policy"]
+    assert "nonce-" in home.headers["content-security-policy"]
+    assert 'aria-hidden="true" inert' in home.text
+
+    css_match = re.search(r'/static/css/global\.min\.css\?v=[a-f0-9]+', home.text)
+    assert css_match is not None
+    css_resp = client.get(css_match.group(0))
+    assert css_resp.status_code == 200
+    assert css_resp.headers["cache-control"] == "public, max-age=31536000, immutable"
+
+
+def test_minified_css_matches_source():
+    from pathlib import Path
+    from portfolio.assets import minify_css
+
+    src = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
+    minified = Path("portfolio/static/css/global.min.css").read_text(encoding="utf-8")
+    assert minified == minify_css(src)

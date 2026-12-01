@@ -24,6 +24,13 @@
 }
 </script>
 {% endblock %}
+{% block head_preload %}
+<link rel="preload" as="image"
+  href="{{ profile.photo|asset_variant(640) }}"
+  imagesrcset="{{ profile.photo|asset_variant(360) }} 360w, {{ profile.photo|asset_variant(640) }} 640w, {{ profile.photo|asset }} 1254w"
+  imagesizes="(max-width: 1023px) 268px, 320px"
+  fetchpriority="high">
+{% endblock %}
 {% block body %}
 <main id="main-content">
   <section id="about" class="hero-section">
@@ -42,7 +49,11 @@
           <div class="hero-meta"><span>⌖ {{ profile.location }}</span><span>Open to relocation</span></div>
         </div>
         <figure class="portrait-card">
-          <div class="portrait-image"><img src="{{ profile.photo|asset }}" alt="Portrait of Didar Ali"
+          <div class="portrait-image"><img
+              src="{{ profile.photo|asset_variant(640) }}"
+              srcset="{{ profile.photo|asset_variant(360) }} 360w, {{ profile.photo|asset_variant(640) }} 640w, {{ profile.photo|asset }} 1254w"
+              sizes="(max-width: 1023px) 268px, 320px"
+              alt="Portrait of Didar Ali"
               class="portrait-photo" width="1254" height="1254" loading="eager" fetchpriority="high" decoding="async"></div>
         </figure>
       </div>
@@ -70,7 +81,7 @@
         <div>
           <h3>{{ item.role }}</h3>
           <p class="company-name">{{ item.company }}</p>
-          <ul class="experience-points">{% for point in item.points %}<li>✓ {{ point }}</li>{% endfor %}</ul>
+          <ul class="experience-points">{% for point in item.points %}<li><span aria-hidden="true">✓</span> {{ point }}</li>{% endfor %}</ul>
         </div>
       </article>{% endfor %}
     </div>
@@ -105,7 +116,7 @@
           I continue building applied skills in analytics, cybersecurity, and Python.</p>
       </div>
       <div class="education-grid">{% for item in education %}<article class="education-card"><span
-            class="skill-icon">⌂</span>
+            class="skill-icon" aria-hidden="true">⌂</span>
           <h3>{{ item.degree }}</h3>
           <p>{{ item.school }}</p>
           <p class="secondary-text">{{ item.period }}</p><span class="tag">{{ item.result }}</span>{% if item.board %}<p
@@ -114,7 +125,7 @@
       <details class="credentials compact-disclosure">
         <summary class="credential-heading">Certifications ({{ certifications|length }})</summary>
         <div class="cert-grid">{% for cert in certifications %}<article class="cert-card"><a class="cert-thumb"
-              href="{{ cert.image|asset }}" target="_blank" rel="noreferrer" aria-label="View certificate: {{ cert.title }}"><img src="{{ cert.image|asset }}"
+              href="{{ cert.image|asset }}" target="_blank" rel="noreferrer" aria-label="View certificate: {{ cert.title }}"><img src="{{ cert.image|asset_variant(480) }}"
                 alt="" width="{{ cert.width }}" height="{{ cert.height }}" loading="lazy" decoding="async"></a>
             <div class="cert-copy"><span>{{ cert.provider }}</span>
               <h4>{{ cert.title }}</h4>
@@ -137,7 +148,7 @@
           building the APIs and services that make them accessible.</p>
       </div>
       <div class="skills-grid">{% for group in skill_groups %}<article class="skill-card"><span
-            class="skill-icon">⌘</span>
+            class="skill-icon" aria-hidden="true">⌘</span>
           <h3>{{ group.label }}</h3>
           <div class="tag-list">{% for item in group['items'] %}<span class="tag">{{ item }}</span>{% endfor %}</div>
         </article>{% endfor %}</div>
@@ -165,7 +176,7 @@
         <summary>Try the interactive model <span>TinyBERT · about 18 MB on first use</span></summary>
       <div class="demo-panel">
         <div class="demo-main">
-          <div class="demo-heading"><span class="demo-mark">AI</span>
+          <div class="demo-heading"><span class="demo-mark" aria-hidden="true">AI</span>
             <div>
               <p class="eyebrow">TEXT CLASSIFICATION</p>
               <h3>Try the model</h3>
@@ -247,4 +258,4 @@
   </section>
 </main>{% endblock %}
 {% block scripts %}
-<script type="module" src="{{ url_for('static', path='js/sentiment-demo.js') }}"></script>{% endblock %}
+<script type="module" src="{{ static_url('js/sentiment-demo.js') }}" nonce="{{ csp_nonce }}"></script>{% endblock %}

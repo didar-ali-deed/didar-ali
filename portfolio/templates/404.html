@@ -4,14 +4,14 @@
 
 {% block body %}
 <main id="main-content">
-  <section class="section-wrap" style="min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center;">
-    <div class="container" style="max-width: 640px; margin: 0 auto; padding: 3rem 1.5rem;">
-      <p class="eyebrow" style="color: var(--accent); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">404 ERROR</p>
-      <h1 style="font-size: clamp(2.2rem, 5vw, 3.5rem); margin-bottom: 1rem; line-height: 1.15;">Page Not Found</h1>
-      <p class="section-copy" style="margin-bottom: 2rem; color: var(--muted, #64748b); font-size: 1.05rem;">
+  <section class="section-wrap not-found-section">
+    <div class="container not-found-container">
+      <p class="eyebrow not-found-eyebrow">404 ERROR</p>
+      <h1 class="not-found-title">Page Not Found</h1>
+      <p class="section-copy not-found-copy">
         The requested resource, project, or link is no longer available or was moved.
       </p>
-      <div class="hero-actions" style="justify-content: center; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <div class="hero-actions not-found-actions">
         <a href="/" class="button button-primary">Return Home ↗</a>
         <a href="/projects" class="button button-secondary">Explore Projects ↓</a>
       </div>

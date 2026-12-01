@@ -1,3 +1,35 @@
+{% macro render_project_card(project, sizes_attr, is_marquee=false, is_clone=false, is_lcp=false) %}
+  <article class="project-card{% if is_marquee %} marquee-card{% endif %}">
+    <div class="project-preview">
+      <div class="project-cover">{% if project.image %}<img
+          src="{{ project.image|asset_variant(540) }}"
+          srcset="{{ project.image|asset_variant(360) }} 360w, {{ project.image|asset_variant(540) }} 540w, {{ project.image|asset_variant(680) }} 680w, {{ project.image|asset }} 960w"
+          sizes="{{ sizes_attr }}"
+          alt="{{ project.title }} project thumbnail" width="960" height="540"
+          loading="{{ 'eager' if is_lcp else 'lazy' }}"{% if is_lcp %} fetchpriority="high"{% endif %} decoding="async">{% else
+        %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}{% if project.demo %}<span class="demo-badge">Live Demo</span>{% endif %}</div><span class="preview-hint"
+        aria-hidden="true">View project ↗</span>
+    </div>
+    <div class="project-content">
+      <p class="project-type">{{ project.type }}</p>
+      <h3><a class="project-title-link" href="/projects/{{ project.number }}"{% if is_clone %} tabindex="-1"{% endif %}>{{ project.title }}</a></h3>
+      <p class="project-description">{{ project.description }}</p>
+      <div class="tag-list" role="list" aria-label="Technology stack: {{ project.tags|join(', ') }}">{% for tag in
+        project.tags[:4] %}<span class="tag" role="listitem">{{ tag }}</span>{% endfor %}{% if project.tags|length > 4
+        %}<span class="tag tag-overflow" role="listitem"
+          aria-label="{{ project.tags|length - 4 }} additional technologies">+{{ project.tags|length - 4 }}</span>{%
+        endif %}
+      </div>
+      <div class="project-bottom">
+        <p class="project-impact">{{ project.impact }}</p>
+        <div class="project-actions">{% if project.repository %}<a class="project-link" href="{{ project.repository }}"
+            target="_blank" rel="noreferrer"{% if is_clone %} tabindex="-1"{% endif %}>Code ↗</a>{% endif %}{% if project.demo %}<a class="project-link"
+            href="{{ project.demo }}" target="_blank" rel="noreferrer"{% if is_clone %} tabindex="-1"{% endif %}>Live demo ↗</a>{% endif %}<a class="text-link"
+            href="/projects/{{ project.number }}"{% if is_clone %} tabindex="-1"{% endif %}>Details ›</a></div>
+      </div>
+    </div>
+  </article>
+{% endmacro %}
 {% if not featured_mode %}<div class="project-browser" role="group" aria-label="Filter projects">
   {% for filter in project_filters %}{% set key = {'All work':'all','Data Analysis':'data','Data Engineering':'data-eng','AI/ML Engineering':'ml','Python Development':'python'}[filter] %}<a class="project-filter"
     {% if selected_tag == filter %}aria-current="page"{% endif %} href="/projects?tag={{ key }}"
@@ -9,66 +41,17 @@
 <p class="project-count" role="status">Showing {{ filtered_projects|length }} of {{ projects|length }} projects</p>
 <div class="project-grid">
   {% for project in filtered_projects %}
-  <article class="project-card">
-    <div class="project-preview">
-      <div class="project-cover">{% if project.image %}<img src="{{ project.image|asset }}"
-          alt="{{ project.title }} project thumbnail" width="960" height="540" loading="lazy" decoding="async">{% else
-        %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}{% if project.demo %}<span class="demo-badge" style="position: absolute; top: 0.65rem; right: 0.65rem; background: #10b981; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">Live Demo</span>{% endif %}</div><span class="preview-hint"
-        aria-hidden="true">View project ↗</span>
-    </div>
-    <div class="project-content">
-      <p class="project-type">{{ project.type }}</p>
-      <h3><a class="project-title-link" href="/projects/{{ project.number }}">{{ project.title }}</a></h3>
-      <p class="project-description">{{ project.description }}</p>
-      <div class="tag-list" role="list" aria-label="Technology stack: {{ project.tags|join(', ') }}">{% for tag in
-        project.tags[:4] %}<span class="tag" role="listitem">{{ tag }}</span>{% endfor %}{% if project.tags|length > 4
-        %}<span class="tag tag-overflow" role="listitem"
-          aria-label="{{ project.tags|length - 4 }} additional technologies">+{{ project.tags|length - 4 }}</span>{%
-        endif %}
-      </div>
-      <div class="project-bottom">
-        <p class="project-impact">{{ project.impact }}</p>
-        <div class="project-actions">{% if project.repository %}<a class="project-link" href="{{ project.repository }}"
-            target="_blank" rel="noreferrer">Code ↗</a>{% endif %}{% if project.demo %}<a class="project-link"
-            href="{{ project.demo }}" target="_blank" rel="noreferrer">Live demo ↗</a>{% endif %}<a class="text-link"
-            href="/projects/{{ project.number }}">Details ›</a></div>
-      </div>
-    </div>
-  </article>
+  {{ render_project_card(project, "(max-width: 640px) 92vw, (max-width: 1023px) 45vw, 300px", is_lcp=loop.first) }}
   {% else %}<p>No projects match that filter.</p>{% endfor %}
 </div>
 {% else %}
 <div class="project-marquee-wrapper" aria-label="Auto-scrolling projects showcase">
   <div class="project-marquee-track">
     {% for loop_set in [1, 2] %}
-    <div class="project-marquee-group" aria-hidden="{{ 'true' if loop_set == 2 else 'false' }}">
+    {% set is_clone = (loop_set == 2) %}
+    <div class="project-marquee-group{% if is_clone %} project-marquee-clone{% endif %}"{% if is_clone %} aria-hidden="true" inert{% endif %}>
       {% for project in filtered_projects %}
-      <article class="project-card marquee-card">
-        <div class="project-preview">
-          <div class="project-cover">{% if project.image %}<img src="{{ project.image|asset }}"
-              alt="{{ project.title }} project thumbnail" width="960" height="540" loading="lazy" decoding="async">{% else
-            %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}{% if project.demo %}<span class="demo-badge" style="position: absolute; top: 0.65rem; right: 0.65rem; background: #10b981; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">Live Demo</span>{% endif %}</div><span class="preview-hint"
-            aria-hidden="true">View project ↗</span>
-        </div>
-        <div class="project-content">
-          <p class="project-type">{{ project.type }}</p>
-          <h3><a class="project-title-link" href="/projects/{{ project.number }}">{{ project.title }}</a></h3>
-          <p class="project-description">{{ project.description }}</p>
-          <div class="tag-list" role="list" aria-label="Technology stack: {{ project.tags|join(', ') }}">{% for tag in
-            project.tags[:4] %}<span class="tag" role="listitem">{{ tag }}</span>{% endfor %}{% if project.tags|length > 4
-            %}<span class="tag tag-overflow" role="listitem"
-              aria-label="{{ project.tags|length - 4 }} additional technologies">+{{ project.tags|length - 4 }}</span>{%
-            endif %}
-          </div>
-          <div class="project-bottom">
-            <p class="project-impact">{{ project.impact }}</p>
-            <div class="project-actions">{% if project.repository %}<a class="project-link" href="{{ project.repository }}"
-                target="_blank" rel="noreferrer">Code ↗</a>{% endif %}{% if project.demo %}<a class="project-link"
-                href="{{ project.demo }}" target="_blank" rel="noreferrer">Live demo ↗</a>{% endif %}<a class="text-link"
-                href="/projects/{{ project.number }}">Details ›</a></div>
-          </div>
-        </div>
-      </article>
+      {{ render_project_card(project, "(max-width: 1023px) 280px, 360px", is_marquee=true, is_clone=is_clone) }}
       {% endfor %}
     </div>
     {% endfor %}

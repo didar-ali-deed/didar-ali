@@ -61,7 +61,7 @@
       {% endif %}
       {% if project.image %}<img class="project-detail-image"
         src="{{ (project.fullImage or project.image)|asset }}" alt="{{ project.imageLabel or project.title }}"
-        width="{{ project.fullImageWidth or 960 }}" height="{{ project.fullImageHeight or 540 }}" loading="lazy" decoding="async">{% endif %}
+        width="{{ project.fullImageWidth or 960 }}" height="{{ project.fullImageHeight or 540 }}" loading="eager" fetchpriority="high" decoding="async">{% endif %}
       <div class="tag-list project-detail-tags">{% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
       <div class="hero-actions">
         {% if project.repository %}<a class="button button-primary" href="{{ project.repository }}" target="_blank" rel="noreferrer">View source code ↗</a>{% endif %}
@@ -70,20 +70,20 @@
         <a class="text-link" href="/#contact">Discuss an opportunity</a>
       </div>
 
-      <nav class="project-pagination" aria-label="Project pagination" style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color, rgba(255,255,255,0.1)); margin-top: 3.5rem; padding-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <nav class="project-pagination" aria-label="Project pagination">
         {% if prev_project %}
-        <a class="text-link" href="/projects/{{ prev_project.number }}" style="display: inline-flex; flex-direction: column; text-decoration: none;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.65;">← Previous Project</span>
-          <strong style="color: var(--text-color, #fff); font-size: 1rem; margin-top: 0.25rem;">{{ prev_project.title }}</strong>
+        <a class="text-link project-pagination-link" href="/projects/{{ prev_project.number }}">
+          <span class="project-pagination-label">← Previous Project</span>
+          <strong class="project-pagination-title">{{ prev_project.title }}</strong>
         </a>
         {% else %}
         <div></div>
         {% endif %}
 
         {% if next_project %}
-        <a class="text-link" href="/projects/{{ next_project.number }}" style="display: inline-flex; flex-direction: column; text-align: right; text-decoration: none;">
-          <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.65;">Next Project →</span>
-          <strong style="color: var(--text-color, #fff); font-size: 1rem; margin-top: 0.25rem;">{{ next_project.title }}</strong>
+        <a class="text-link project-pagination-link project-pagination-next" href="/projects/{{ next_project.number }}">
+          <span class="project-pagination-label">Next Project →</span>
+          <strong class="project-pagination-title">{{ next_project.title }}</strong>
         </a>
         {% endif %}
       </nav>
