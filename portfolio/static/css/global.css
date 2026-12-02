@@ -199,8 +199,8 @@ html:has(dialog[open]) {
 }
 
 body {
-   --sans: var(--font-sans), "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-   --mono: var(--font-mono), "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+   --sans: "Inter", sans-serif;
+   --mono: var(--sans);
 
    margin: 0;
    min-width: 20rem;
@@ -1852,7 +1852,7 @@ body {
    background-image: radial-gradient(ellipse at 82% 3%, rgb(255 122 26 / 7%), transparent 34rem),
       radial-gradient(ellipse at 4% 36%, rgb(255 169 77 / 4%), transparent 38rem);
    color: var(--text);
-   font-family: Inter, var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+   font-family: var(--sans);
    line-height: 1.6;
 }
 
@@ -1861,7 +1861,7 @@ h2,
 h3,
 h4 {
    color: var(--heading);
-   font-family: Inter, var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+   font-family: var(--sans);
    font-weight: 750;
    letter-spacing: -0.04em;
    line-height: 1.1;
@@ -2001,7 +2001,7 @@ h3 {
    .tag,
    .project-filter span,
    .metric-item span {
-   font-family: "JetBrains Mono", var(--mono), ui-monospace, monospace;
+   font-family: var(--sans);
 }
 
 .hero-identification {
@@ -2423,7 +2423,7 @@ h3 {
 
 .cert-copy h4 {
    color: var(--heading);
-   font-family: Inter, var(--sans);
+   font-family: var(--sans);
    font-size: 1.05rem;
    letter-spacing: -0.02em;
 }
@@ -2442,57 +2442,46 @@ h3 {
 }
 
 #contact.section-tint {
-   background: #10141b;
+   background: var(--section-bg);
    border-color: var(--line);
-   color: #e8ebf2;
+   color: var(--text);
 }
 
-#contact h2,
 #contact .contact-form h3 {
-   color: var(--subheading);
-}
-
-#contact .eyebrow {
-   color: var(--label);
+   color: var(--heading);
 }
 
 #contact .section-copy,
 #contact .secondary-text,
 #contact .form-note,
 #contact .contact-form label {
-   color: #c2c9d5;
+   color: var(--secondary);
 }
 
 #contact .contact-link,
 #contact .social-links .text-link {
-   color: #ffa94d;
+   color: var(--link);
 }
 
 #contact .contact-form {
-   border-color: #293341;
-   background: #161b26;
+   border-color: var(--line);
+   background: var(--surface);
 }
 
 #contact .contact-form input,
 #contact .contact-form textarea {
-   border-color: #3b4859;
-   background: #0b0e14;
-   color: #e8ebf2;
+   border-color: var(--line-strong);
+   background: var(--background);
+   color: var(--text);
 }
 
 #contact .contact-form input:focus-visible,
 #contact .contact-form textarea:focus-visible {
-   border-color: #ffa94d;
-}
-
-#contact .button-primary {
-   border-color: #ff7a1a;
-   background: linear-gradient(135deg, #ff7a1a, #ffa94d);
-   color: #0b0e14;
+   border-color: var(--accent-ring);
 }
 
 #contact .form-status {
-   color: #c2c9d5;
+   color: var(--secondary);
 }
 
 .icon-button {
@@ -3000,7 +2989,7 @@ h3 {
 
 /* Professional typography: a restrained system sans-serif scale. */
 body {
-   font-family: Inter, "Segoe UI", Arial, system-ui, sans-serif;
+   font-family: var(--sans);
    font-size: 1rem;
    line-height: 1.6;
 }
@@ -3296,8 +3285,8 @@ h3 {
 @media (max-width: 500px) { #contact .social-button { min-width: calc(50% - 0.3rem); } }
 @media (max-width: 380px) { #contact .social-links { gap: 0.4rem; } #contact .social-button { min-width: 100%; padding-inline: 0.6rem; } }
 
-/* Give the section name visual priority over its supporting line. */
-.section-intro > div > .eyebrow {
+/* Use one heading treatment and number sequence across the portfolio sections. */
+.section-name {
    gap: 0.5rem;
    color: var(--accent);
    font-family: var(--sans);
@@ -3307,15 +3296,15 @@ h3 {
    text-transform: none;
 }
 
-.section-intro > div > .eyebrow > span {
+.section-name > span {
    font-family: var(--mono);
    font-size: 0.75em;
    font-weight: 600;
    letter-spacing: 0;
 }
 
-.section-intro > div > h2,
-.section-intro > div > .projects-page-title {
+.section-heading > h2,
+.section-heading > .projects-page-title {
    margin-top: 0.35rem;
    color: var(--secondary);
    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
