@@ -3292,13 +3292,6 @@ h3 {
    text-transform: none;
 }
 
-.section-name > span {
-   font-family: var(--mono);
-   font-size: 0.75em;
-   font-weight: 600;
-   letter-spacing: 0;
-}
-
 .section-heading > h2,
 .section-heading > .projects-page-title {
    margin-top: 0.35rem;

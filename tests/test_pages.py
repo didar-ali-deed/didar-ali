@@ -26,28 +26,26 @@ def test_home_security_policy_and_htmx_config_support_external_styles(client):
     assert response.headers["permissions-policy"] == "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
 
-def test_home_section_numbers_are_sequential_and_contact_uses_shared_heading(client):
+def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(client):
     from pathlib import Path
 
     response = client.get("/")
-    labels = re.findall(
-        r'<p class="eyebrow section-name"><span>(\d{2})</span>\s*([^<]+)</p>',
-        response.text,
-    )
+    labels = re.findall(r'<p class="eyebrow section-name">([^<]+)</p>', response.text)
 
     assert labels == [
-        ("01", "About"),
-        ("02", "Experience"),
-        ("03", "Projects"),
-        ("04", "Education & Learning"),
-        ("05", "Skills & Tools"),
-        ("06", "Interactive Demo"),
-        ("07", "Contact"),
+        "About",
+        "Experience",
+        "Projects",
+        "Education & Learning",
+        "Skills & Tools",
+        "Interactive Demo",
+        "Contact",
     ]
     assert response.text.index('<h1 class="hero-title"') < response.text.index(
-        '<p class="eyebrow section-name"><span>01</span> About</p>'
+        '<p class="eyebrow section-name">About</p>'
     )
-    assert 'class="section-heading">\n          <p class="eyebrow section-name"><span>07</span> Contact</p>\n          <h2>Let\'s Work Together</h2>' in response.text
+    assert 'class="section-heading">\n          <p class="eyebrow section-name">Contact</p>\n          <h2>Let\'s Work Together</h2>' in response.text
+    assert "<span>03</span> Projects" not in client.get("/projects").text
 
     css = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
     assert "#about .section-name {" in css
