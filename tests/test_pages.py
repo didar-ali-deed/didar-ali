@@ -50,8 +50,10 @@ def test_home_section_numbers_are_sequential_and_contact_uses_shared_heading(cli
     assert 'class="section-heading">\n          <p class="eyebrow section-name"><span>07</span> Contact</p>\n          <h2>Let\'s Work Together</h2>' in response.text
 
     css = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
-    assert "#about .section-name { order: 2; }" in css
-    assert "#about .section-name {" in css and "justify-content: center;" in css
+    assert "#about .section-name {" in css
+    assert "order: 2;\n      justify-content: center;\n      text-align: center;" in css
+    assert "#about .hero-layout > div:first-child > .section-name" in css
+    assert "justify-content: flex-start;" in css and "text-align: left;" in css
     assert "#contact h2" not in css
     assert ".section-heading > h2" in css
 

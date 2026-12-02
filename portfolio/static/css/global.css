@@ -3308,15 +3308,6 @@ h3 {
    letter-spacing: 0;
 }
 
-#about .section-name {
-   justify-content: center;
-   text-align: center;
-}
-
-#about .hero-title + .section-name {
-   margin-top: 0.5rem;
-}
-
 @media (max-width: 1023px) {
    #about .hero-layout {
       display: grid;
@@ -3335,7 +3326,11 @@ h3 {
       text-align: center;
    }
 
-   #about .section-name { order: 2; }
+   #about .section-name {
+      order: 2;
+      justify-content: center;
+      text-align: center;
+   }
 
    #about .portrait-card {
       order: 3;
@@ -3357,10 +3352,31 @@ h3 {
 }
 
 @media (min-width: 1024px) {
+   #about .hero-layout > div:first-child {
+      display: flex;
+      flex-direction: column;
+   }
+
    #about .hero-title {
+      order: 1;
       max-width: 100%;
       text-align: center;
    }
+
+   #about .hero-identification { order: 2; }
+
+   #about .hero-layout > div:first-child > .section-name {
+      order: 3;
+      align-self: flex-start;
+      justify-content: flex-start;
+      margin-top: 0.75rem;
+      text-align: left;
+   }
+
+   #about .hero-summary { order: 4; }
+   #about .hero-actions { order: 5; }
+   #about .resume-links { order: 6; }
+   #about .hero-meta { order: 7; }
 
    #about .hero-identification {
       margin-inline: auto;
