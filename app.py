@@ -42,7 +42,14 @@ async def security_headers(request: Request, call_next):
     csp_nonce = secrets.token_urlsafe(16)
     request.state.csp_nonce = csp_nonce
     # These pages include POST forms; create their shared token before rendering.
-    if request.method == "GET" and (request.url.path == "/" or request.url.path.startswith("/projects")):
+    page_path = request.url.path
+    if request.method == "GET" and not (
+        page_path.startswith("/static/")
+        or page_path in {
+            "/api/projects", "/robots.txt", "/sitemap.xml", "/feed.xml",
+            "/googlef2d797e53aa5a1b2.html",
+        }
+    ):
         csrf_token = request.cookies.get("csrf_token", "")
         if not csrf_token or len(csrf_token) < 32:
             csrf_token = new_csrf_token()
@@ -118,12 +125,6 @@ def home(request: Request, sent: bool | None = None):
         contact_notice = "Message sent. I will reply to your email soon."
     elif sent is False:
         contact_notice = "Message could not be sent. Please use the email link or contact form again."
-    featured_selectors = profile.get("featuredProjects", ["09", "03", "05", "07"])
-    featured_projects = []
-    for selector in featured_selectors:
-        p = get_project_by_identifier(str(selector))
-        if p and p not in featured_projects:
-            featured_projects.append(p)
     # Pass all projects to home page to power the full auto-scrolling carousel
     return templates.TemplateResponse(
         request, "index.html",

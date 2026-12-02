@@ -7,6 +7,7 @@ def test_home_renders_portfolio_and_assets(client):
     response = client.get("/")
     assert response.status_code == 200
     assert "Didar Ali" in response.text
+    assert "<title>Didar Ali Engineer</title>" in response.text
     assert "Selected Work" in response.text
     assert "/static/assets/profile/portrait.webp" in response.text
 
@@ -15,11 +16,53 @@ def test_home_security_policy_and_htmx_config_support_external_styles(client):
     response = client.get("/")
     csp = response.headers["content-security-policy"]
 
-    assert "style-src 'self';" in csp
+    assert "style-src 'self' https://fonts.googleapis.com;" in csp
+    assert "font-src 'self' data: https://fonts.gstatic.com;" in csp
+    assert 'rel="preconnect" href="https://fonts.googleapis.com"' in response.text
+    assert "family=Inter:ital,opsz,wght" in response.text
     assert "unsafe-inline" not in csp
     assert 'content=\'{"includeIndicatorStyles":false}\'' in response.text
     assert response.text.index('name="htmx-config"') < response.text.index("htmx-2.0.4.min.js")
     assert response.headers["permissions-policy"] == "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+
+def test_home_section_numbers_are_sequential_and_contact_uses_shared_heading(client):
+    from pathlib import Path
+
+    response = client.get("/")
+    labels = re.findall(
+        r'<p class="eyebrow section-name"><span>(\d{2})</span>\s*([^<]+)</p>',
+        response.text,
+    )
+
+    assert labels == [
+        ("01", "About"),
+        ("02", "Experience"),
+        ("03", "Projects"),
+        ("04", "Education & Learning"),
+        ("05", "Skills & Tools"),
+        ("06", "Interactive Demo"),
+        ("07", "Contact"),
+    ]
+    assert 'class="section-heading">\n          <p class="eyebrow section-name"><span>07</span> Contact</p>\n          <h2>Let\'s Work Together</h2>' in response.text
+
+    css = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
+    assert "#contact h2" not in css
+    assert ".section-heading > h2" in css
+
+
+def test_not_found_page_keeps_theme_form_csrf_token(client):
+    page = client.get("/not-a-real-page")
+    assert page.status_code == 404
+    token = re.search(r'name="csrf_token" value="([^"]+)"', page.text)
+    assert token is not None
+
+    response = client.post(
+        "/theme",
+        data={"csrf_token": token.group(1), "theme": "light"},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303
 
 
 def test_theme_is_stored_in_cookie_and_rendered(client):
