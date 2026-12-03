@@ -73,7 +73,6 @@ img {
 html {
    scroll-behavior: smooth;
    scroll-padding-top: 5rem;
-   scrollbar-gutter: stable;
    scrollbar-color: var(--line-strong) transparent;
    -webkit-text-size-adjust: 100%;
 }
@@ -559,44 +558,6 @@ textarea:disabled {
    color: var(--muted);
    font-size: 0.8rem;
    line-height: 1.5;
-}
-
-/* Single page-load reveal (hero only) */
-@keyframes rise {
-   from {
-      opacity: 0;
-      transform: translateY(10px);
-   }
-
-   to {
-      opacity: 1;
-      transform: none;
-   }
-}
-
-.hero-layout>div:first-child>*,
-.portrait-card {
-   animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.hero-layout>div:first-child> :nth-child(2) {
-   animation-delay: 0.05s;
-}
-
-.hero-layout>div:first-child> :nth-child(3) {
-   animation-delay: 0.1s;
-}
-
-.hero-layout>div:first-child> :nth-child(4) {
-   animation-delay: 0.15s;
-}
-
-.hero-layout>div:first-child> :nth-child(5) {
-   animation-delay: 0.2s;
-}
-
-.portrait-card {
-   animation-delay: 0.12s;
 }
 
 /* ---------- Cards: shared base ---------- */
@@ -1240,54 +1201,6 @@ textarea:disabled {
       grid-template-columns: 4rem minmax(0, 1fr);
    }
 
-}
-
-@keyframes role-float {
-
-   0%,
-   100% {
-      transform: translateY(0);
-   }
-
-   50% {
-      transform: translateY(-3px);
-   }
-}
-
-.hero-identification {
-   width: fit-content;
-   max-width: 100%;
-   animation: role-float 4s ease-in-out infinite;
-}
-
-@keyframes section-reveal {
-   from {
-      opacity: 0;
-      transform: translateY(14px);
-   }
-
-   to {
-      opacity: 1;
-      transform: translateY(0);
-   }
-}
-
-@supports (animation-timeline: view()) {
-   .section-wrap {
-      animation: section-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 24%;
-   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-   .hero-identification {
-      animation: none;
-   }
-
-   .section-wrap {
-      animation: none;
-   }
 }
 
 @media (max-width: 359px) {
@@ -2998,104 +2911,6 @@ textarea:disabled {
 #contact .social-arrow { font-size: 0.85em; opacity: 0.8; margin-left: 0.1rem; }
 @media (max-width: 500px) { #contact .social-button { min-width: calc(50% - 0.3rem); } }
 @media (max-width: 380px) { #contact .social-links { gap: 0.4rem; } #contact .social-button { min-width: 100%; padding-inline: 0.6rem; } }
-
-/* Use one heading treatment and number sequence across the portfolio sections. */
-.section-name {
-   gap: 0.5rem;
-   color: var(--accent);
-   font-family: var(--sans);
-   font-size: clamp(1.35rem, 2vw, 1.5rem);
-   font-weight: 700;
-   letter-spacing: -0.02em;
-   text-transform: none;
-}
-
-.section-heading > h2,
-.section-heading > .projects-page-title {
-   margin-top: 0.35rem;
-   color: var(--secondary);
-   font-size: clamp(1.1rem, 1.5vw, 1.25rem);
-   font-weight: 500;
-   letter-spacing: 0;
-}
-
-@media (max-width: 1023px) {
-   #about .hero-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-   }
-
-   #about .hero-layout > div:first-child {
-      display: contents;
-   }
-
-   #about .hero-title {
-      order: 1;
-      justify-self: center;
-      max-width: 100%;
-      text-align: center;
-   }
-
-   #about .section-name {
-      order: 2;
-      justify-content: center;
-      text-align: center;
-   }
-
-   #about .portrait-card {
-      order: 3;
-      justify-self: center;
-      width: min(100%, 18rem);
-      margin-top: 1rem;
-   }
-
-   #about .hero-identification {
-      order: 4;
-      margin: 1rem auto 0;
-      text-align: center;
-   }
-
-   #about .hero-summary { order: 5; }
-   #about .hero-actions { order: 6; }
-   #about .resume-links { order: 7; }
-   #about .hero-meta { order: 8; }
-}
-
-@media (min-width: 1024px) {
-   #about .hero-layout > div:first-child {
-      display: flex;
-      flex-direction: column;
-   }
-
-   #about .hero-title {
-      order: 1;
-      max-width: 100%;
-      text-align: center;
-   }
-
-   #about .hero-identification { order: 2; }
-
-   #about .hero-layout > div:first-child > .section-name {
-      order: 3;
-      align-self: flex-start;
-      justify-content: flex-start;
-      margin-top: 0.75rem;
-      text-align: left;
-   }
-
-   #about .hero-summary { order: 4; }
-   #about .hero-actions { order: 5; }
-   #about .resume-links { order: 6; }
-   #about .hero-meta { order: 7; }
-
-   #about .hero-identification {
-      margin-inline: auto;
-      text-align: center;
-      font-size: clamp(1.5rem, 2vw, 1.75rem);
-      font-weight: 700;
-   }
-}
 
 /* ---------- Project Card Demo Badge ---------- */
 .demo-badge {

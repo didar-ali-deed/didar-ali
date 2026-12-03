@@ -57,12 +57,12 @@ def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(c
     assert "<span>03</span> Projects" not in client.get("/projects").text
 
     css = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
-    assert "#about .section-name {" in css
-    assert "order: 2;\n      justify-content: center;\n      text-align: center;" in css
-    assert "#about .hero-layout > div:first-child > .section-name" in css
-    assert "justify-content: flex-start;" in css and "text-align: left;" in css
+    components = Path("portfolio/static/css/components.css").read_text(encoding="utf-8")
+    assert not re.search(r"\border\s*:", components)
+    assert ".hero-layout {" in components and "grid-template-columns: minmax(0, 1.15fr)" in components
+    assert "grid-template-columns: minmax(0, 1fr);" in components
     assert "#contact h2" not in css
-    assert ".section-heading > h2" in css
+    assert ".section-heading > h2" in components
 
 
 def test_not_found_page_has_no_theme_switcher(client):
