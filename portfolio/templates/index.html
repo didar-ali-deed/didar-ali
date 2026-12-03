@@ -77,6 +77,25 @@
               }}</strong><span>{{ stat.label }}</span></div>{% endfor %}</div><a href="#experience" class="text-link">My
           Experience ↓</a>
       </div>
+      {% if profile.summary %}
+      <div class="about-band" aria-labelledby="about-heading">
+        <div class="about-band-head">
+          <div>
+            <p class="eyebrow">About</p>
+            <h2 id="about-heading">Engineering Background</h2>
+          </div>
+          <a href="#skills" class="text-link">Core competencies ↓</a>
+        </div>
+        <div class="about-grid">
+          {% for paragraph in profile.summary %}
+          <div class="about-cell">
+            <span class="about-cell-index">0{{ loop.index }}</span>
+            <p>{{ paragraph }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
     </div>
   </section>
 
