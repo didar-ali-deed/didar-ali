@@ -1,4 +1,4 @@
-/* Minimalist Vercel-inspired dark system: obsidian (#080808), charcoal (#151515), orange (#FF7900), cyan (#00D9FF). */
+/* Minimalist Vercel-inspired dark system: obsidian (#050505), charcoal (#151515), orange (#FF7900), cyan (#00D9FF). */
 @font-face {
   font-family: "Inter";
   src: url("/static/fonts/inter-latin.woff2") format("woff2");
@@ -48,14 +48,14 @@
   --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
 
   /* Core palette */
-  --bg: #080808;
+  --bg: #050505;
   --surface: #151515;
   --surface-elevated: #1c1c1c;
   --text: #f5f5f5;
   --muted: #a3a3a3;
   --accent: #ff7900;
   --accent-hover: #ff9433;
-  --accent-contrast: #080808;
+  --accent-contrast: #050505;
   --border: #262626;
   --success: #45d483;
   --cyan: #00d9ff;
@@ -87,7 +87,7 @@
   --accent-2: var(--cyan);
   --accent-2-hover: #66e8ff;
   --cyan-soft: rgb(0 217 255 / 8%);
-  --header-bg: rgb(8 8 8 / 84%);
+  --header-bg: rgb(5 5 5 / 84%);
   --shadow: var(--shadow-sm);
   --shadow-hover: var(--shadow-md);
 
