@@ -69,75 +69,6 @@ img {
    object-position: center 22%;
 }
 
-/* ---------- Tokens: dark (default) ---------- */
-:root {
-   color-scheme: dark;
-
-   /* Surfaces (neutral carbon) */
-   --background: #0a0a0a;
-   --section-bg: #111111;
-   --surface: #191919;
-   --surface-2: #222222;
-   --cover-bg: #111111;
-
-   /* Text */
-   --heading: #ffffff;
-   --subheading: #ffb454;
-   --label: #ff7a1a;
-   --text: #e5e5e5;
-   --secondary: #c4c4c4;
-   --muted: #a3a3a3;
-   --link: #ff8a00;
-   --link-hover: #ff9f1c;
-
-   /* Lines */
-   --line: #2e2e2e;
-   --line-strong: #444444;
-
-   /* Brand: orange */
-   --brand: #ff8a00;
-   --on-brand: #0a0a0a;
-   --accent: #ff8a00;
-   --accent-hover: #ff9f1c;
-   --accent-active: #e87500;
-   --accent-soft: #2a1706;
-   --accent-ring: #ff8a00;
-   --highlight: #ff8a00;
-   --cta: #ff8a00;
-   --cta-hover: #ff9f1c;
-   --cta-active: #e87500;
-   --on-cta: #0a0a0a;
-
-   /* Secondary: cyan */
-   --accent-2: #22d3ee;
-   --accent-2-hover: #67e8f9;
-   --cyan-soft: #06262e;
-
-   --success: #4ade80;
-
-   /* Effects: flat */
-   --header-bg: #0a0a0a;
-   --shadow: none;
-   --shadow-hover: none;
-
-   /* Geometry */
-   --r-sm: 0.375rem;
-   --r-md: 0.5rem;
-   --r-lg: 0.75rem;
-   --r-xl: 1rem;
-   --r-pill: 999px;
-
-   /* Layout */
-   --content-width: 88rem;
-   --gutter: clamp(1rem, 4vw, 4rem);
-   --reading-width: 42rem;
-   --section-space: clamp(3rem, 5vw, 4.5rem);
-
-   /* Cards: one source of truth */
-   --card-gap: 1rem;
-   --card-pad: 1.25rem;
-}
-
 /* ---------- Base ---------- */
 html {
    scroll-behavior: smooth;
@@ -160,7 +91,7 @@ body {
    background: var(--background);
    color: var(--text);
    font-family: var(--sans);
-   font-size: 1rem;
+   font-size: var(--text-base);
    line-height: 1.7;
    text-rendering: optimizeLegibility;
    -webkit-font-smoothing: antialiased;
@@ -177,12 +108,16 @@ h4 {
    text-wrap: balance;
 }
 
+h1 {
+   font-size: var(--text-4xl);
+}
+
 h2 {
-   font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+   font-size: var(--text-3xl);
 }
 
 h3 {
-   font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+   font-size: var(--text-xl);
 }
 
 p {
@@ -1706,94 +1641,6 @@ textarea:disabled {
    }
 }
 
-/* ---------- Unified dark portfolio design ---------- */
-:root {
-   color-scheme: dark;
-   --background: #0b0e14;
-   --section-bg: #10141b;
-   --surface: #161b26;
-   --surface-2: #1c2330;
-   --cover-bg: #0d121a;
-   --heading: #ff7a1a;
-   --subheading: #ffb454;
-   --label: #ff7a1a;
-   --text: #e8ebf2;
-   --secondary: #c2c9d5;
-   --muted: #a7b0c2;
-   --link: #ffa94d;
-   --link-hover: #ffd08f;
-   --line: #293341;
-   --line-strong: #3b4859;
-   --brand: #ff7a1a;
-   --on-brand: #0b0e14;
-   --accent: #ff7a1a;
-   --accent-hover: #ffa94d;
-   --accent-active: #e8660b;
-   --accent-soft: #2a1c12;
-   --accent-ring: #ffa94d;
-   --highlight: #ff7a1a;
-   --cta: #ff7a1a;
-   --cta-hover: #ffa94d;
-   --cta-active: #e8660b;
-   --on-cta: #0b0e14;
-   --accent-2: #ffa94d;
-   --accent-2-hover: #ffd08f;
-   --cyan-soft: #2a1c12;
-   --success: #67d99b;
-   --header-bg: rgb(11 14 20 / 82%);
-   --shadow: 0 14px 38px rgb(0 0 0 / 24%);
-   --shadow-hover: 0 20px 46px rgb(0 0 0 / 38%);
-   --content-width: 90rem;
-   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-   --reading-width: 65ch;
-   --section-space: clamp(3.5rem, 6.5vw, 5.5rem);
-   --card-gap: 1.5rem;
-   --card-pad: 1.5rem;
-   --card-pad-compact: 1rem;
-   --section-head-space: 2.5rem;
-   --r-lg: 1.125rem;
-   --r-xl: 1.125rem;
-}
-
-html {
-   scroll-behavior: smooth;
-}
-
-body {
-   min-width: 0;
-   overflow-x: hidden;
-   background-color: var(--background);
-   background-image: radial-gradient(ellipse at 82% 3%, rgb(255 122 26 / 7%), transparent 34rem),
-      radial-gradient(ellipse at 4% 36%, rgb(255 169 77 / 4%), transparent 38rem);
-   color: var(--text);
-   font-family: var(--sans);
-   line-height: 1.6;
-}
-
-h1,
-h2,
-h3,
-h4 {
-   color: var(--heading);
-   font-family: var(--sans);
-   font-weight: 750;
-   letter-spacing: -0.04em;
-   line-height: 1.1;
-   text-wrap: balance;
-}
-
-h1 {
-   font-size: clamp(2.75rem, 6vw, 4.5rem);
-}
-
-h2 {
-   font-size: clamp(2rem, 4vw, 3rem);
-}
-
-h3 {
-   font-size: clamp(1.125rem, 2vw, 1.375rem);
-}
-
 .container {
    width: min(100% - 2 * var(--gutter), var(--content-width));
 }
@@ -2900,50 +2747,6 @@ h3 {
    }
 }
 
-/* Professional typography: a restrained system sans-serif scale. */
-body {
-   font-family: var(--sans);
-   font-size: 1rem;
-   line-height: 1.6;
-}
-
-h1,
-h2,
-h3,
-h4 {
-   font-family: inherit;
-   font-weight: 600;
-   letter-spacing: -0.02em;
-   line-height: 1.2;
-}
-
-h1 {
-   font-size: clamp(2.5rem, 5vw, 3.75rem);
-}
-
-h2,
-.section-intro h2,
-.section-intro .projects-page-title {
-   font-size: clamp(1.9rem, 3.4vw, 2.5rem);
-}
-
-h3 {
-   font-size: 1.2rem;
-}
-
-.hero-title {
-   font-size: clamp(2.75rem, 5.5vw, 4rem);
-}
-
-.hero-identification {
-   display: block;
-   width: fit-content;
-   max-width: 100%;
-   margin-top: 1.35rem;
-   font-size: clamp(1.45rem, 1.9vw, 1.65rem);
-   font-weight: 600;
-   line-height: 1.5;
-}
 
 .visually-hidden {
    position: absolute;

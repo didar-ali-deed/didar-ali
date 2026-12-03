@@ -125,6 +125,28 @@ def test_minified_css_matches_source():
     assert minified == minify_css(src)
 
 
+def test_dark_design_tokens_meet_text_contrast_targets():
+    from pathlib import Path
+    import re
+
+    tokens = Path("portfolio/static/css/tokens.css").read_text(encoding="utf-8")
+    values = dict(re.findall(r"--(bg|surface|text|muted|accent|accent-contrast):\s*(#[0-9a-fA-F]{6})", tokens))
+
+    def luminance(color):
+        channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels]
+        return sum(weight * value for weight, value in zip((0.2126, 0.7152, 0.0722), linear))
+
+    def contrast(first, second):
+        lighter, darker = sorted((luminance(first), luminance(second)), reverse=True)
+        return (lighter + 0.05) / (darker + 0.05)
+
+    assert contrast(values["text"], values["bg"]) >= 4.5
+    assert contrast(values["muted"], values["surface"]) >= 4.5
+    assert contrast(values["accent"], values["bg"]) >= 4.5
+    assert contrast(values["accent-contrast"], values["accent"]) >= 4.5
+
+
 def test_featured_portfolio_content_is_data_driven(client):
     response = client.get("/")
     assert response.status_code == 200
