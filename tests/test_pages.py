@@ -65,27 +65,11 @@ def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(c
     assert ".section-heading > h2" in css
 
 
-def test_not_found_page_keeps_theme_form_csrf_token(client):
+def test_not_found_page_has_no_theme_switcher(client):
     page = client.get("/not-a-real-page")
     assert page.status_code == 404
-    token = re.search(r'name="csrf_token" value="([^"]+)"', page.text)
-    assert token is not None
-
-    response = client.post(
-        "/theme",
-        data={"csrf_token": token.group(1), "theme": "light"},
-        follow_redirects=False,
-    )
-    assert response.status_code == 303
-
-
-def test_theme_is_stored_in_cookie_and_rendered(client):
-    response = client.post("/theme", data={"csrf_token": client.cookies["csrf_token"], "theme": "light"}, follow_redirects=False)
-    assert response.status_code == 303
-    assert "theme=light" in response.headers["set-cookie"]
-    client.cookies.set("theme", "light")
-    page = client.get("/")
-    assert '<html lang="en" class="light"' in page.text
+    assert "/theme" not in page.text
+    assert "data-theme-toggle" not in page.text
 
 
 def test_project_filter_supports_query_and_htmx(client):
@@ -154,13 +138,20 @@ def test_featured_portfolio_content_is_data_driven(client):
     }
 
 
-def test_system_theme_is_default_and_prefers_http_only_override(client):
+def test_dark_theme_is_permanent_and_ignores_old_theme_cookie(client):
+    from pathlib import Path
+
+    client.cookies.set("theme", "light")
     page = client.get("/")
-    assert 'data-theme="system"' in page.text
-    response = client.post("/theme", data={"csrf_token": client.cookies["csrf_token"], "theme": "dark"}, follow_redirects=False)
-    assert "theme=dark" in response.headers["set-cookie"]
-    client.cookies.set("theme", "dark")
-    assert 'data-theme="dark"' in client.get("/").text
+    assert '<html lang="en" class="dark" data-theme="dark">' in page.text
+    assert "/theme" not in page.text
+    assert client.post("/theme", data={"theme": "light"}).status_code == 404
+
+    for filename in ("tokens.css", "global.css", "components.css"):
+        css = Path("portfolio/static/css", filename).read_text(encoding="utf-8")
+        assert "prefers-color-scheme" not in css
+        assert ":root.light" not in css
+        assert "data-theme=\"light\"" not in css
 
 
 def test_sentiment_runtime_is_self_hosted(client):

@@ -1,12 +1,11 @@
 /* ============================================================
    Didar Ali Portfolio - globals.css
-   Carbon + Orange + Cyan (dark default, light optional)
+   Carbon + Orange + Cyan (permanent dark theme)
    Surfaces: neutral carbon. Headings: white.
    Orange: CTAs, links, icons, accents.
    Cyan: eyebrows, labels, subheadings, tags.
    Flat: no shadows, glows, gradients, blur or translucent overlays.
    Cards: one gap token, one padding token, equal-height rows.
-   Theme: add class "light" on <html> for light mode.
    Class names are unchanged, so this is a drop-in replacement.
    ============================================================ */
 
@@ -137,52 +136,6 @@ img {
    /* Cards: one source of truth */
    --card-gap: 1rem;
    --card-pad: 1.25rem;
-}
-
-/* ---------- Tokens: light (optional, add class "light") ---------- */
-:root.light {
-   color-scheme: light;
-
-   --background: #f5f5f5;
-   --section-bg: #ececec;
-   --surface: #ffffff;
-   --surface-2: #f5f5f5;
-   --cover-bg: #ececec;
-
-   --heading: #0a0a0a;
-   --subheading: #a34e00;
-   --label: #7c2d12;
-   --text: #262626;
-   --secondary: #404040;
-   --muted: #595959;
-   --link: #b45309;
-   --link-hover: #92400e;
-
-   --line: #e0e0e0;
-   --line-strong: #bdbdbd;
-
-   --brand: #0a0a0a;
-   --on-brand: #ffffff;
-   --accent: #b45309;
-   --accent-hover: #92400e;
-   --accent-active: #78350f;
-   --accent-soft: #fff1e0;
-   --accent-ring: #b45309;
-   --highlight: #ff8a00;
-   --cta: #ff8a00;
-   --cta-hover: #ff9f1c;
-   --cta-active: #e87500;
-   --on-cta: #0a0a0a;
-
-   --accent-2: #0e7490;
-   --accent-2-hover: #155e75;
-   --cyan-soft: #e0f7fa;
-
-   --success: #15803d;
-
-   --header-bg: #f5f5f5;
-   --shadow: none;
-   --shadow-hover: none;
 }
 
 /* ---------- Base ---------- */
@@ -1800,44 +1753,6 @@ textarea:disabled {
    --section-head-space: 2.5rem;
    --r-lg: 1.125rem;
    --r-xl: 1.125rem;
-}
-
-:root.light {
-   color-scheme: light;
-   --background: #fafaf7;
-   --section-bg: #f0f1f3;
-   --surface: #ffffff;
-   --surface-2: #f4f5f7;
-   --cover-bg: #111821;
-   --heading: #c2500e;
-   --subheading: #a34e00;
-   --label: #7c2d12;
-   --text: #17191e;
-   --secondary: #414854;
-   --muted: #626b78;
-   --link: #a7470b;
-   --link-hover: #7d3507;
-   --line: #e2e4e8;
-   --line-strong: #c7cbd2;
-   --brand: #f26a1b;
-   --on-brand: #ffffff;
-   --accent: #c2500e;
-   --accent-hover: #a3410b;
-   --accent-active: #873607;
-   --accent-soft: #fff0e6;
-   --accent-ring: #a3410b;
-   --highlight: #f26a1b;
-   --cta: #c2500e;
-   --cta-hover: #a3410b;
-   --cta-active: #873607;
-   --on-cta: #ffffff;
-   --accent-2: #a34e00;
-   --accent-2-hover: #7f3b00;
-   --cyan-soft: #fff0e6;
-   --success: #267345;
-   --header-bg: rgb(250 250 247 / 84%);
-   --shadow: 0 14px 38px rgb(21 27 38 / 7%);
-   --shadow-hover: 0 20px 46px rgb(21 27 38 / 13%);
 }
 
 html {

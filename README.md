@@ -11,7 +11,7 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 - **Server-rendered pages:** FastAPI routes and Jinja2 templates for the homepage, project index, and individual project pages.
 - **Structured portfolio content:** Projects, experience, education, skills, certifications, and profile details are maintained in `portfolio/content.json` and validated with Pydantic at application startup.
 - **Progressive project filtering:** Self-hosted HTMX 2.0.4 updates project results without a full-page reload; normal links remain available as a fallback.
-- **Theme preference:** A server-managed theme preference stored in an HttpOnly, SameSite cookie, marked Secure in production.
+- **Appearance:** The portfolio uses a permanent dark theme.
 - **Contact form:** Input validation, CSRF protection, an IP-based submission limit, and email delivery through Resend or SMTP.
 - **Browser-based sentiment demo:** A compact TinyBERT SST-2 model runs client-side through Transformers.js. Its ONNX weights are about 18 MB, downloaded only when the visitor first runs the demo; text stays in the browser.
 - **Security defaults:** Production requires an HTTPS `SITE_URL`; POST forms validate a CSRF token; responses include CSP and standard security headers.
@@ -127,7 +127,6 @@ Do not commit `.env`, API keys, SMTP credentials, or other secrets. The browser-
 | `/projects` | GET | Project index with optional tag filter |
 | `/projects/{number}` | GET | Project detail page |
 | `/api/projects` | GET | Filtered project data as JSON |
-| `/theme` | POST | Update the theme preference cookie |
 | `/contact` | POST | Validate and deliver a contact message |
 | `/api/demo/sentiment` | POST | Optional server-side sentiment inference |
 | `/sitemap.xml` | GET | XML sitemap |

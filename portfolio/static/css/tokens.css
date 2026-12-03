@@ -3,7 +3,7 @@
    - Fluid typography scale (clamp)
    - 4px-base spacing scale
    - Radius, shadow, and z-index tokens
-   - Semantic color tokens (light & dark, WCAG AA, 1 accent)
+   - Permanent dark semantic color tokens
    ============================================================ */
 
 @font-face {
@@ -69,35 +69,6 @@
   --border: #272b33;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not(.dark):not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-elevated: #f1f5f9;
-    --text: #0f172a;
-    --muted: #475569;
-    --accent: #c2410c;
-    --accent-hover: #9a3412;
-    --accent-contrast: #ffffff;
-    --border: #cbd5e1;
-  }
-}
-
-html.light,
-html[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-elevated: #f1f5f9;
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #c2410c;
-  --accent-hover: #9a3412;
-  --accent-contrast: #ffffff;
-  --border: #cbd5e1;
-}
-
 /* Existing layout aliases consume this same semantic palette. */
 :root {
   --neutral-0: #ffffff;
@@ -140,24 +111,4 @@ html[data-theme="light"] {
   --header-bg: var(--bg);
   --shadow: var(--shadow-sm);
   --shadow-hover: var(--shadow-md);
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]):not([data-theme="light"]) {
-    color-scheme: light;
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-elevated: #f1f5f9;
-    --text: #0f172a;
-    --muted: #475569;
-    --accent: #9a3412;
-    --accent-hover: #7c2d12;
-    --accent-contrast: #ffffff;
-    --border: #cbd5e1;
-  }
-}
-
-html.dark,
-html[data-theme="dark"] {
-  color-scheme: dark;
 }

@@ -96,14 +96,9 @@ async def security_headers(request: Request, call_next):
     return response
 
 
-def theme_context(request: Request) -> str:
-    saved_theme = request.cookies.get("theme")
-    return saved_theme if saved_theme in {"light", "dark"} else "system"
-
-
 def page_context(request: Request, **extra):
     return {
-        "request": request, "theme": theme_context(request), "profile": profile,
+        "request": request, "profile": profile,
         "nav_items": nav_items, "experience": experience, "projects": projects,
         "skill_groups": skill_groups, "education": education,
         "certifications": certifications, "publication": publication,
@@ -173,14 +168,6 @@ def projects_api(tag: str | None = None):
     selected = aliases.get((tag or "").lower(), tag)
     results = filtered_projects(selected)
     return {"count": len(results), "projects": [item.model_dump() for item in results]}
-
-
-@app.post("/theme", dependencies=[Depends(require_csrf)])
-def set_theme(theme: str = Form(...)):
-    value = "light" if theme == "light" else "dark"
-    response = RedirectResponse("/", status_code=303)
-    response.set_cookie("theme", value, max_age=60 * 60 * 24 * 365, httponly=True, samesite="lax", secure=settings.secure_cookies)
-    return response
 
 
 @app.post("/contact", response_class=HTMLResponse, dependencies=[Depends(require_csrf)])
