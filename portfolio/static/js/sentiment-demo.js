@@ -1,5 +1,27 @@
 const roleTyping = document.querySelector("#role-typing");
 
+const sections = document.querySelectorAll("main section[id]");
+const navigationLinks = document.querySelectorAll('.site-header .nav-link[href^="#"]');
+if ("IntersectionObserver" in window && sections.length && navigationLinks.length) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      navigationLinks.forEach((link) => {
+        if (link.getAttribute("href") === `#${entry.target.id}`) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+  }, { rootMargin: "-20% 0px -65% 0px" });
+  sections.forEach((section) => sectionObserver.observe(section));
+}
+
+document.querySelectorAll(".mobile-nav-panel a").forEach((link) => {
+  link.addEventListener("click", () => { link.closest("details")?.removeAttribute("open"); });
+});
+
 document.body.addEventListener("htmx:beforeSwap", (event) => {
   if (event.detail.xhr.status === 429 && event.detail.target.id === "contact-status") {
     event.detail.shouldSwap = true;
@@ -62,12 +84,15 @@ if (form) {
 
   function getClassifier() {
     if (!classifierPromise) {
-      classifierPromise = import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2")
-        .then(({ pipeline }) => pipeline(
+    classifierPromise = import("/static/vendors/transformers/transformers.min.js")
+        .then(({ pipeline, env }) => {
+          env.backends.onnx.wasm.wasmPaths = "/static/vendors/transformers/";
+          return pipeline(
           "text-classification",
           "JustMon1kAa/bert-tiny-sst2-homework",
           { dtype: "fp32", revision: "811252bebec91ba0cfe35f4aaaf5a74becef06b0" },
-        ));
+        );
+      });
     }
     return classifierPromise;
   }
@@ -78,8 +103,9 @@ if (form) {
     if (!text) return;
 
     submit.disabled = true;
+    form.setAttribute("aria-busy", "true");
     status.classList.add("is-visible");
-    status.textContent = "Loading the model (first use may take a moment)…";
+    status.textContent = "Downloading the demo model (~18 MB, first use only)…";
     title.textContent = "Analyzing your text…";
     message.textContent = "The model runs locally in your browser; your text is not sent to a server.";
 
@@ -98,6 +124,7 @@ if (form) {
       classifierPromise = undefined;
     } finally {
       submit.disabled = false;
+      form.removeAttribute("aria-busy");
     }
   });
 }

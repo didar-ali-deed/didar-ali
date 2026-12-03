@@ -79,6 +79,7 @@ class Project(ContentModel):
     fullImageWidth: Optional[int] = Field(default=None, description="Width of the full image in pixels")
     fullImageHeight: Optional[int] = Field(default=None, description="Height of the full image in pixels")
     impact: str = Field(..., description="High-level impact statement")
+    outcome: Optional[str] = Field(default=None, description="One-line project outcome for featured cards")
     tags: List[str] = Field(default_factory=list, description="Associated technology keywords")
     bullets: List[str] = Field(default_factory=list, description="Bullet points detailing engineering accomplishments")
     disciplines: List[str] = Field(default_factory=list, description="Discipline taxonomy used for filtering")

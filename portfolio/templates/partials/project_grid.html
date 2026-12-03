@@ -13,7 +13,7 @@
     <div class="project-content">
       <p class="project-type">{{ project.type }}</p>
       <h3><a class="project-title-link" href="/projects/{{ project.number }}"{% if is_clone %} tabindex="-1"{% endif %}>{{ project.title }}</a></h3>
-      <p class="project-description">{{ project.description }}</p>
+      <p class="project-description">{{ project.outcome or project.impact }}</p>
       <div class="tag-list" role="list" aria-label="Technology stack: {{ project.tags|join(', ') }}">{% for tag in
         project.tags[:4] %}<span class="tag" role="listitem">{{ tag }}</span>{% endfor %}{% if project.tags|length > 4
         %}<span class="tag tag-overflow" role="listitem"
@@ -21,7 +21,7 @@
         endif %}
       </div>
       <div class="project-bottom">
-        <p class="project-impact">{{ project.impact }}</p>
+        <p class="project-impact">{{ (project.metrics or [project.impact])[:2]|join(' · ') }}</p>
         <div class="project-actions">{% if project.repository %}<a class="project-link" href="{{ project.repository }}"
             target="_blank" rel="noreferrer"{% if is_clone %} tabindex="-1"{% endif %}>Code ↗</a>{% endif %}{% if project.demo %}<a class="project-link"
             href="{{ project.demo }}" target="_blank" rel="noreferrer"{% if is_clone %} tabindex="-1"{% endif %}>Live demo ↗</a>{% endif %}<a class="text-link"
@@ -45,16 +45,9 @@
   {% else %}<p>No projects match that filter.</p>{% endfor %}
 </div>
 {% else %}
-<div class="project-marquee-wrapper" aria-label="Auto-scrolling projects showcase">
-  <div class="project-marquee-track">
-    {% for loop_set in [1, 2] %}
-    {% set is_clone = (loop_set == 2) %}
-    <div class="project-marquee-group{% if is_clone %} project-marquee-clone{% endif %}"{% if is_clone %} aria-hidden="true" inert{% endif %}>
-      {% for project in filtered_projects %}
-      {{ render_project_card(project, "(max-width: 1023px) 280px, 360px", is_marquee=true, is_clone=is_clone) }}
-      {% endfor %}
-    </div>
-    {% endfor %}
-  </div>
+<div class="project-grid featured-project-grid" aria-label="Featured projects">
+  {% for project in filtered_projects %}
+  {{ render_project_card(project, "(max-width: 640px) 92vw, (max-width: 1023px) 45vw, 360px", is_lcp=loop.first) }}
+  {% endfor %}
 </div>
 {% endif %}
