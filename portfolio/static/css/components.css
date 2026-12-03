@@ -52,7 +52,7 @@
 .hero-identification {
   max-width: 60ch;
   margin-top: var(--space-4);
-  color: var(--accent);
+  color: var(--pure-white);
   font-size: var(--text-lg);
   font-weight: 600;
   line-height: 1.5;

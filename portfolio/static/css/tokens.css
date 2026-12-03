@@ -1,4 +1,4 @@
-/* Vercel-inspired minimal monochrome design tokens. */
+/* Linear + Vercel inspired dark theme with vibrant orange (#FF6B00) and bright cyan (#00E5FF). */
 @font-face {
   font-family: "Inter";
   src: url("/static/fonts/inter-latin.woff2") format("woff2");
@@ -34,61 +34,63 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* Geometry and elevation */
+  /* Geometry and elevation (6-8px sharp subtle corners) */
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-full: 9999px;
   --shadow-sm: none;
-  --shadow-md: 0 12px 32px rgb(0 0 0 / 60%);
+  --shadow-md: 0 12px 32px rgb(0 0 0 / 55%);
+  --glow-cyan: 0 0 0 1px rgb(0 229 255 / 22%), 0 8px 28px rgb(0 229 255 / 10%);
   --z-base: 1;
   --z-sticky: 20;
   --z-overlay: 40;
   --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
   --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* Minimal monochrome palette */
-  --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-elevated: #141414;
-  --text: #ededed;
-  --muted: #9a9a9a;
-  --accent: #ffffff;
-  --accent-hover: #e5e5e5;
-  --accent-contrast: #000000;
+  /* Core palette */
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-elevated: #1a1a1a;
+  --text: #e5e5e5;
+  --muted: #a0a0a0;
+  --accent: #ff6b00;
+  --accent-hover: #ff8533;
+  --accent-contrast: #0a0a0a;
   --border: #242424;
   --success: #45d483;
-  --cyan: #d4d4d4;
+  --cyan: #00e5ff;
 
   /* Component aliases */
   --background: var(--bg);
-  --section-bg: #050505;
+  --section-bg: #0d0d0d;
   --surface-2: var(--surface-elevated);
-  --cover-bg: #050505;
-  --heading: #ffffff;
-  --subheading: #a1a1a1;
-  --label: #a1a1a1;
-  --secondary: #b4b4b4;
-  --link: #ededed;
-  --link-hover: #ffffff;
-  --line: var(--border);
-  --line-strong: #383838;
+  --cover-bg: #0d0d0d;
+  --heading: var(--accent);
+  --subheading: var(--cyan);
+  --label: var(--cyan);
+  --secondary: #e5e5e5;
+  --pure-white: #ffffff;
+  --link: var(--cyan);
+  --link-hover: #66f0ff;
+  --line: rgb(0 229 255 / 14%);
+  --line-strong: rgb(0 229 255 / 32%);
   --brand: var(--accent);
   --on-brand: var(--accent-contrast);
-  --accent-active: #d4d4d4;
-  --accent-soft: #171717;
-  --accent-ring: #ffffff;
-  --highlight: #ffffff;
+  --accent-active: #e66000;
+  --accent-soft: rgb(255 107 0 / 12%);
+  --accent-ring: var(--cyan);
+  --highlight: var(--accent);
   --cta: var(--accent);
   --cta-hover: var(--accent-hover);
   --cta-active: var(--accent-active);
   --on-cta: var(--accent-contrast);
-  --accent-2: #a1a1a1;
-  --accent-2-hover: #ededed;
-  --cyan-soft: #141414;
-  --header-bg: rgb(0 0 0 / 82%);
+  --accent-2: var(--cyan);
+  --accent-2-hover: #66f0ff;
+  --cyan-soft: rgb(0 229 255 / 10%);
+  --header-bg: rgb(10 10 10 / 85%);
   --shadow: var(--shadow-sm);
-  --shadow-hover: var(--shadow-md);
+  --shadow-hover: var(--glow-cyan);
 
   /* Layout */
   --content-width: 78rem;
