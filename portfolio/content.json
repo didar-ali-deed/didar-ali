@@ -260,7 +260,7 @@
         "AI/ML Engineering",
         "Python Development"
       ],
-      "description": "A multi-model health screening demo with separate prediction workflows for tabular data, voice features, and chest X-ray images, plus login and prediction history.",
+      "description": "A multi-model health screening demo with separate prediction workflows for tabular data, voice features, and chest X-ray images, plus login and prediction history. Educational/research demo only; not for clinical diagnosis.",
       "impact": "3 model pathways · reported 88–92% accuracy",
       "tags": [
         "Python",
@@ -377,7 +377,7 @@
         "AI/ML Engineering",
         "Python Development"
       ],
-      "description": "An end-to-end machine learning application that predicts maternal health risk levels using clinical input features, with a deployed web interface for real-time predictions.",
+      "description": "An end-to-end machine learning application that predicts maternal health risk levels using clinical input features, with a deployed web interface for real-time predictions. Educational/research demo only; not for clinical diagnosis.",
       "impact": "Machine Learning · Risk Classification · Live Deployment",
       "tags": [
         "Python",
