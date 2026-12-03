@@ -40,13 +40,13 @@
           <h1 class="hero-title">{{ profile.name }}</h1>
           <p class="eyebrow section-name">About</p>
           <p class="hero-identification"><span id="role-typing" aria-hidden="true">{{ profile.roleLine }}</span><span class="visually-hidden">{{ profile.roleLine }}</span></p>
-          <p class="hero-summary">I’m a Computer Systems Engineering graduate from UET Peshawar, working across data engineering, machine learning, deep learning research, and Python development. I enjoy turning complex data and model ideas into reliable tools that people can use.</p>
-          <p class="hero-summary">At Xflow Research, I contributed to identity verification systems involving document OCR, face recognition, anti-spoofing, and NFC e-passport checks. My published deep learning research applies Wav2Vec2 to speech emotion recognition.</p>
-          <p class="hero-summary">Across my projects, I build Python and SQL data pipelines, validate datasets, train and evaluate models, and deliver them through APIs and applications. My toolkit includes Pandas, scikit-learn, PyTorch, FastAPI, and Docker.</p>
-          <div class="hero-actions"><a href="#projects" class="button button-primary">Explore Projects ↓</a><a
-              href="#contact" class="button button-secondary">Contact Me ↗</a></div>
-          <div class="resume-links" aria-label="Download a CV">{% for resume in profile.resumes %}<a class="text-link"
-              href="{{ resume.href|asset }}" download>{{ resume.label }} ↓</a>{% endfor %}</div>
+          <p class="hero-summary">Building production ML pipelines, OCR &amp; biometric systems, and Python/FastAPI backends—backed by published Wav2Vec2 deep learning research.</p>
+          <div class="hero-actions"><a href="#projects" class="button button-primary">View projects ↓</a><a
+              href="{{ profile.resumes[0].href|asset }}" download class="button button-secondary">Download CV ↓</a></div>
+          <div class="hero-social">
+            <a class="text-link" href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="text-link" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          </div>
           <div class="hero-meta"><span>⌖ {{ profile.location }}</span><span>Open to relocation</span></div>
         </div>
         <figure class="portrait-card">
@@ -183,13 +183,20 @@
               <h3>Try the model</h3>
             </div>
           </div>
-          <form class="demo-form" id="sentiment-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="demo-text">Your text <span>Up to 2,000
+          <form class="demo-form" id="sentiment-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <div class="demo-prompts" role="group" aria-label="Example prompts">
+              <button type="button" class="demo-prompt-btn" data-prompt="The data pipeline cut inference latency by 40% and passed all validation checks.">Positive engineering</button>
+              <button type="button" class="demo-prompt-btn" data-prompt="The model failed to converge and threw out-of-memory errors on the test split.">Negative engineering</button>
+              <button type="button" class="demo-prompt-btn" data-prompt="Clean API, fast response times, and clear documentation.">Short review</button>
+            </div>
+            <label for="demo-text">Your text <span>Up to 2,000
                 characters</span></label><textarea id="demo-text" name="text" maxlength="2000" required rows="5"
               placeholder="For example: The service was quick, thoughtful, and easy to use."></textarea>
             <div class="demo-form-footer"><button class="button button-primary" id="sentiment-submit"
                 type="submit">Analyze sentiment <span aria-hidden="true">↗</span></button><span id="demo-loading"
                 class="demo-loading">Analyzing…</span>
             </div>
+            <p class="demo-disclaimer">Note: This is a lightweight client-side demo model (TinyBERT · SST-2, ~18 MB) for illustration only.</p>
           </form>
         </div>
         <aside class="demo-result-card">

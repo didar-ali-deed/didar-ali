@@ -53,6 +53,13 @@ if (form) {
   const message = document.querySelector("#demo-result-message");
   let classifierPromise;
 
+  document.querySelectorAll(".demo-prompt-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      input.value = btn.dataset.prompt || "";
+      input.focus();
+    });
+  });
+
   function getClassifier() {
     if (!classifierPromise) {
       classifierPromise = import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2")
