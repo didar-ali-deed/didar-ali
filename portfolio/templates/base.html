@@ -96,9 +96,10 @@
   {% block head_preload %}{% endblock %}
 
   <!-- Styles -->
-  <link rel="stylesheet" href="{{ static_url('css/tokens.css') }}">
   <link rel="stylesheet" href="{{ static_url('css/global.min.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/tokens.css') }}">
   <link rel="stylesheet" href="{{ static_url('css/components.css') }}">
+  <script src="{{ static_url('js/theme.js') }}" nonce="{{ csp_nonce }}" defer></script>
 
   <!-- HTMX -->
   {% if request.url.path in ["/", "/projects"] %}
@@ -121,10 +122,9 @@
             href="{{ item.href }}">{{ item.label }}</a>{% endfor %}</nav>
       </details>
       <div class="header-actions"><a href="/#contact" class="header-cta">Let's talk ↗</a>
-        <form action="/theme" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="theme"
+        <form action="/theme" method="post" data-theme-toggle><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="theme"
             value="{{ 'dark' if theme == 'light' else 'light' }}"><button class="icon-button"
-            aria-label="Switch to {{ 'dark' if theme == 'light' else 'light' }} mode"><span aria-hidden="true">{{ '☾' if theme == 'light' else
-            '☼' }}</span></button></form>
+            aria-label="{{ 'Switch to dark mode' if theme == 'light' else ('Switch to light mode' if theme == 'dark' else 'Switch color theme') }}"><span aria-hidden="true">{{ '☾' if theme == 'light' else ('☼' if theme == 'dark' else '◐') }}</span></button></form>
       </div>
     </div>
   </header>

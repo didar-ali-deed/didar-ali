@@ -37,12 +37,12 @@
     <div class="container">
       <div class="hero-layout">
         <div>
-          <h1 class="hero-title">{{ profile.name }}</h1>
+          <h1 class="hero-title">{{ profile.valueProposition }}</h1>
           <p class="eyebrow section-name">About</p>
-          <p class="hero-identification"><span id="role-typing" aria-hidden="true">{{ profile.roleLine }}</span><span class="visually-hidden">{{ profile.roleLine }}</span></p>
-          <p class="hero-summary">Building production ML pipelines, OCR &amp; biometric systems, and Python/FastAPI backends—backed by published Wav2Vec2 deep learning research.</p>
+          <p class="hero-identification">{{ profile.roleLine }}</p>
+          <p class="hero-summary">{{ profile.summary[1] }}</p>
           <div class="hero-actions"><a href="#projects" class="button button-primary">View projects ↓</a><a
-              href="{{ profile.resumes[0].href|asset }}" download class="button button-secondary">Download CV ↓</a></div>
+              href="{{ profile.featuredResume|asset }}" download class="button button-secondary">Download CV ↓</a></div>
           <div class="hero-social">
             <a class="text-link" href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub ↗</a>
             <a class="text-link" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn ↗</a>

@@ -66,11 +66,11 @@ async def security_headers(request: Request, call_next):
     csp_directives = [
         "default-src 'self'",
         f"script-src 'nonce-{csp_nonce}' 'strict-dynamic' 'wasm-unsafe-eval'",
-        "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co",
+        "connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co",
         "worker-src 'self' blob:",
         "img-src 'self' data: blob:",
-        "font-src 'self' data: https://fonts.gstatic.com",
-        "style-src 'self' https://fonts.googleapis.com",
+        "font-src 'self' data:",
+        "style-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
@@ -97,7 +97,8 @@ async def security_headers(request: Request, call_next):
 
 
 def theme_context(request: Request) -> str:
-    return "light" if request.cookies.get("theme") == "light" else "dark"
+    saved_theme = request.cookies.get("theme")
+    return saved_theme if saved_theme in {"light", "dark"} else "system"
 
 
 def page_context(request: Request, **extra):
@@ -125,10 +126,12 @@ def home(request: Request, sent: bool | None = None):
         contact_notice = "Message sent. I will reply to your email soon."
     elif sent is False:
         contact_notice = "Message could not be sent. Please use the email link or contact form again."
-    # Pass all projects to home page to power the full auto-scrolling carousel
+    featured_ids = profile.get("featuredProjects", [])
+    featured_projects = [project for project in projects if project.number in featured_ids]
+    featured_projects.sort(key=lambda project: featured_ids.index(project.number))
     return templates.TemplateResponse(
         request, "index.html",
-        page_context(request, contact_notice=contact_notice, filtered_projects=projects, featured_mode=True),
+        page_context(request, contact_notice=contact_notice, filtered_projects=featured_projects, featured_mode=True),
     )
 
 

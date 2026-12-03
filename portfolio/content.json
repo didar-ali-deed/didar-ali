@@ -30,7 +30,11 @@
       "I approach engineering problems with an emphasis on sound implementation, reliable data, and measurable outcomes. I am particularly interested in opportunities where I can apply my skills in data engineering, analytics, and AI/ML to develop systems that solve real-world problems."
     ],
     "availability": "Available for opportunities",
-    "featuredProjects": ["09", "03", "05", "07"],
+    "featuredProjects": [
+      "03",
+      "05",
+      "07"
+    ],
     "heroStats": [
       {
         "value": "1.04M",
@@ -44,7 +48,9 @@
         "value": "10",
         "label": "identity workflow stages"
       }
-    ]
+    ],
+    "valueProposition": "AI/ML Engineer building production-ready intelligent systems",
+    "featuredResume": "/resumes/Didar_Ali_AI_ML_Engineer_Resume.pdf"
   },
   "experience": [
     {
@@ -167,7 +173,8 @@
         "Used Daqing Chen's UCI Online Retail II dataset (CC BY 4.0). Source and attribution: https://doi.org/10.24432/C5CG6D."
       ],
       "fullImageWidth": 1400,
-      "fullImageHeight": 933
+      "fullImageHeight": 933,
+      "outcome": "Validated 1.04M retail records and beat the weekday baseline by 8.1%"
     },
     {
       "number": "03",
@@ -250,7 +257,8 @@
         "Published as “Vocal Sentiments: Transformer-Based Speech Emotion Recognition” in VFAST Transactions on Software Engineering (2025)."
       ],
       "fullImageWidth": 1400,
-      "fullImageHeight": 788
+      "fullImageHeight": 788,
+      "outcome": "Published Wav2Vec2 speech emotion research with 79% accuracy"
     },
     {
       "number": "06",
@@ -328,7 +336,8 @@
         "The Sentiment Lab interface supports individual text scoring, batch insights, confidence metadata, and a model card."
       ],
       "fullImageWidth": 1400,
-      "fullImageHeight": 653
+      "fullImageHeight": 653,
+      "outcome": "Built an end-to-end NLP sentiment analysis application"
     },
     {
       "number": "08",
@@ -403,27 +412,6 @@
   ],
   "skillGroups": [
     {
-      "label": "Data Analysis",
-      "icon": "database",
-      "items": [
-        "SQL",
-        "Pandas",
-        "NumPy",
-        "Power BI",
-        "DAX",
-        "Power Query",
-        "Excel",
-        "SQLite",
-        "PostgreSQL",
-        "Matplotlib",
-        "Seaborn",
-        "Exploratory Data Analysis",
-        "Data Visualization"
-      ]
-    },
-    {
-      "label": "AI / Machine Learning",
-      "icon": "brain",
       "items": [
         "PyTorch",
         "TensorFlow",
@@ -440,11 +428,11 @@
         "DeepFace",
         "ONNX Runtime",
         "Hugging Face"
-      ]
+      ],
+      "icon": "brain",
+      "label": "ML Engineering"
     },
     {
-      "label": "Data Engineering",
-      "icon": "database",
       "items": [
         "ETL Pipelines",
         "Data Pipelines",
@@ -452,18 +440,20 @@
         "Data Validation",
         "Data Transformation",
         "Data Modeling",
+        "SQL",
         "PostgreSQL",
         "MySQL",
         "SQLite",
-        "SQLAlchemy",
         "Pandas",
         "NumPy",
-        "Docker"
-      ]
+        "Power BI",
+        "DAX",
+        "Power Query"
+      ],
+      "icon": "database",
+      "label": "Data Engineering"
     },
     {
-      "label": "Python Engineering",
-      "icon": "tool",
       "items": [
         "FastAPI",
         "Flask",
@@ -473,27 +463,25 @@
         "Celery",
         "Redis",
         "Pydantic",
-        "ONNX Runtime"
-      ]
+        "ONNX Runtime",
+        "Python"
+      ],
+      "icon": "tool",
+      "label": "Backend Engineering"
     },
     {
-      "label": "Languages & Delivery",
-      "icon": "code",
       "items": [
-        "Python",
-        "SQL",
-        "TypeScript",
-        "JavaScript",
-        "React",
-        "C",
-        "C++",
-        "Bash",
         "Docker",
         "Git",
         "GitHub Actions",
         "Linux",
-        "Nginx"
-      ]
+        "Nginx",
+        "Bash",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "icon": "code",
+      "label": "Deployment & Delivery"
     }
   ],
   "education": [
