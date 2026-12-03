@@ -1,0 +1,100 @@
+/* ============================================================
+   Component & Layout Enhancements (tokens.css-driven)
+   ============================================================ */
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Mobile native <details> navigation (zero heavy JS) */
+.mobile-nav {
+  position: relative;
+  display: inline-block;
+}
+
+.mobile-nav > summary {
+  list-style: none;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-nav-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-2));
+  min-width: 200px;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mobile-nav-panel .nav-link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* Hero social links */
+.hero-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* Demo example prompt chips */
+.demo-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.demo-prompt-btn {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-elevated);
+  color: var(--text);
+  min-height: 36px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.demo-prompt-btn:hover,
+.demo-prompt-btn:focus-visible {
+  border-color: var(--accent);
+}
+
+.demo-disclaimer {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-prompt-btn {
+    transition: none;
+  }
+}
