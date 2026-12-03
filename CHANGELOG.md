@@ -11,6 +11,6 @@ Scores are Performance / Accessibility / Best Practices / SEO. The baseline is t
 
 | Viewport | Before | After |
 |---|---:|---:|
-| Mobile Lighthouse default | 96 / 100 / 100 / 100 | 98 / 100 / 100 / 100 |
-| 360px mobile | — | 98 / 100 / 100 / 100 |
+| Mobile Lighthouse default | 96 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| 360px mobile | — | 99 / 100 / 100 / 100 |
 | Desktop | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |

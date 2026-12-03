@@ -33,7 +33,6 @@ def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(c
     labels = re.findall(r'<p class="eyebrow section-name">([^<]+)</p>', response.text)
 
     assert labels == [
-        "About",
         "Experience",
         "Projects",
         "Education & Learning",
@@ -42,7 +41,7 @@ def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(c
         "Contact",
     ]
     assert response.text.index('<h1 class="hero-title"') < response.text.index(
-        '<p class="eyebrow section-name">About</p>'
+        '<p class="hero-identification">'
     )
     assert 'class="section-heading">\n          <p class="eyebrow section-name">Contact</p>\n          <h2>Let\'s Work Together</h2>' in response.text
     assert "<span>03</span> Projects" not in client.get("/projects").text
@@ -136,6 +135,7 @@ def test_featured_portfolio_content_is_data_driven(client):
     response = client.get("/")
     assert response.status_code == 200
     assert profile["valueProposition"] in response.text
+    assert profile["heroSummary"] in response.text
     assert "Didar_Ali_AI_ML_Engineer_Resume.pdf" in response.text
     assert len(profile["featuredProjects"]) == 3
     assert all(project.outcome for project in projects if project.number in profile["featuredProjects"])
