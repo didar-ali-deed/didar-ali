@@ -137,7 +137,7 @@ def home(request: Request, sent: bool | None = None):
 
 @app.get("/projects", response_class=HTMLResponse, name="projects_page")
 def projects_page(request: Request, tag: str | None = None):
-    aliases = {"all": None, "ml": "AI/ML Engineering", "ai": "AI/ML Engineering", "data": "Data Analysis", "data-eng": "Data Engineering", "python": "Python Development"}
+    aliases = {"all": None, "ml": "Artificial Intelligence and Machine Learning", "ai": "Artificial Intelligence and Machine Learning", "ai/ml engineering": "Artificial Intelligence and Machine Learning", "data": "Data Analysis", "data-eng": "Data Engineering", "python": "Python Development"}
     selected = aliases.get((tag or "").lower(), tag)
     matches = filtered_projects(selected)
     context = page_context(request, filtered_projects=matches, selected_tag=selected or "All work")
@@ -169,7 +169,7 @@ def project_detail(request: Request, number: str):
 
 @app.get("/api/projects")
 def projects_api(tag: str | None = None):
-    aliases = {"ml": "AI/ML Engineering", "ai": "AI/ML Engineering", "data": "Data Analysis", "data-eng": "Data Engineering", "python": "Python Development", "all": None}
+    aliases = {"ml": "Artificial Intelligence and Machine Learning", "ai": "Artificial Intelligence and Machine Learning", "ai/ml engineering": "Artificial Intelligence and Machine Learning", "data": "Data Analysis", "data-eng": "Data Engineering", "python": "Python Development", "all": None}
     selected = aliases.get((tag or "").lower(), tag)
     results = filtered_projects(selected)
     return {"count": len(results), "projects": [item.model_dump() for item in results]}

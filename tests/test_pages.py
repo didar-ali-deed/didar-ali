@@ -7,9 +7,19 @@ def test_home_renders_portfolio_and_assets(client):
     response = client.get("/")
     assert response.status_code == 200
     assert "Didar Ali" in response.text
-    assert "<title>Didar Ali — AI/ML Engineer, Data Engineering & Python</title>" in response.text
+    assert "<title>Didar Ali — Artificial Intelligence and Machine Learning Engineer, Data Engineer, Python Developer, and Data Analyst</title>" in response.text
     assert "Selected Work" in response.text
     assert "/static/assets/profile/portrait.webp" in response.text
+
+
+def test_profile_uses_broad_role_and_full_terms_in_headings(client):
+    response = client.get("/")
+    assert "Artificial Intelligence and Machine Learning Engineer · Data Engineer · Python Developer · Data Analyst" in response.text
+    assert '"jobTitle": "Artificial Intelligence and Machine Learning Engineer, Data Engineer, Python Developer, and Data Analyst"' in response.text
+    headings = re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", response.text, flags=re.S)
+    visible = " ".join(re.sub(r"<[^>]+>", " ", heading) for heading in headings)
+    assert not re.search(r"\b(?:AI/ML|AI|ML|NLP|BI)\b", visible, flags=re.I)
+    assert "Engineering Experience" in visible
 
 
 def test_home_security_policy_and_htmx_config_support_self_hosted_styles(client):
@@ -140,7 +150,7 @@ def test_featured_portfolio_content_is_data_driven(client):
     assert len(profile["featuredProjects"]) == 3
     assert all(project.outcome for project in projects if project.number in profile["featuredProjects"])
     assert {group["label"] for group in skill_groups} == {
-        "ML Engineering", "Data Engineering", "Backend Engineering", "Deployment & Delivery"
+        "Artificial Intelligence and Machine Learning", "Data Engineering", "Python and Backend Development", "Deployment and Engineering Tools"
     }
 
 

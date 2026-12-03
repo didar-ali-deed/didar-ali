@@ -31,7 +31,7 @@
   </article>
 {% endmacro %}
 {% if not featured_mode %}<div class="project-browser" role="group" aria-label="Filter projects">
-  {% for filter in project_filters %}{% set key = {'All work':'all','Data Analysis':'data','Data Engineering':'data-eng','AI/ML Engineering':'ml','Python Development':'python'}[filter] %}<a class="project-filter"
+  {% for filter in project_filters %}{% set key = {'All work':'all','Data Analysis':'data','Data Engineering':'data-eng','Artificial Intelligence and Machine Learning':'ml','Python Development':'python'}[filter] %}<a class="project-filter"
     {% if selected_tag == filter %}aria-current="page"{% endif %} href="/projects?tag={{ key }}"
     hx-get="/projects?tag={{ key }}" hx-target="#projects-area" hx-push-url="true">{{ filter }} <span>{{
       project_counts[filter] }}</span></a>{% endfor %}

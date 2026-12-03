@@ -58,7 +58,7 @@ class Project(ContentModel):
         number (str): Two-digit zero-padded index (e.g., '01', '08') assigned sequentially.
         slug (str): Unique URL-friendly slug identifier for clean routing.
         title (str): Display title of the project.
-        type (str): High-level category or architectural classification (e.g. 'Data Engineering · ML').
+        type (str): High-level category or architectural classification (e.g. 'Data Engineering · Machine Learning').
         description (str): Executive summary of the problem and engineering solution.
         image (Optional[str]): Asset path to the optimized card thumbnail image.
         fullImage (Optional[str]): Asset path to the expanded modal or detail view image.
@@ -124,7 +124,7 @@ PROJECT_FILTERS: Final[list[str]] = [
     "All work",
     "Data Analysis",
     "Data Engineering",
-    "AI/ML Engineering",
+    "Artificial Intelligence and Machine Learning",
     "Python Development",
 ]
 
@@ -166,7 +166,7 @@ def filtered_projects(tag: Optional[str] = None) -> list[Project]:
     Filter the global collection of projects according to a selected specialty discipline or technology tag.
     
     Args:
-        tag (Optional[str]): Target discipline filter label (e.g., 'AI/ML Engineering', 'Data Analysis').
+        tag (Optional[str]): Target discipline filter label (e.g., 'Artificial Intelligence and Machine Learning', 'Data Analysis').
                              If None or 'all', the complete list of projects is returned.
                              
     Returns:
