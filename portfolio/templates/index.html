@@ -37,28 +37,31 @@
     <div class="container">
       <div class="hero-layout">
         <div>
+          <p class="eyebrow hero-kicker">Didar Ali · Computer Systems Engineer</p>
           <h1 class="hero-title">{{ profile.valueProposition }}</h1>
           <p class="hero-identification">{{ profile.roleLine }}</p>
           <p class="hero-summary">{{ profile.heroSummary }}</p>
-          <div class="hero-actions"><a href="#projects" class="button button-primary">View projects ↓</a>
+          <div class="hero-actions"><a href="#projects" class="button button-primary">View projects <span aria-hidden="true">↓</span></a>
             {% if profile.resumes %}
             <details class="resume-menu">
-              <summary class="button button-secondary">Download CV ▾</summary>
-              <div class="resume-menu-list" role="menu" aria-label="Resume variants">
-                {% for resume in profile.resumes %}
-                <a class="resume-menu-item" role="menuitem" href="{{ resume.href|asset }}" download>{{ resume.label }} ↓</a>
-                {% endfor %}
-              </div>
+              <summary class="button button-secondary">Download CV <span aria-hidden="true">▾</span></summary>
+              <nav class="resume-menu-panel" aria-label="Resume variants">
+                <ul class="resume-menu-list">
+                  {% for resume in profile.resumes %}
+                  <li><a class="resume-menu-item" href="{{ resume.href|asset }}" download>{{ resume.label }} <span aria-hidden="true">↓</span></a></li>
+                  {% endfor %}
+                </ul>
+              </nav>
             </details>
             {% else %}
-            <a href="{{ profile.featuredResume|asset }}" download class="button button-secondary">Download CV ↓</a>
+            <a href="{{ profile.featuredResume|asset }}" download class="button button-secondary">Download CV <span aria-hidden="true">↓</span></a>
             {% endif %}
           </div>
           <div class="hero-social">
-            <a class="text-link" href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a class="text-link" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="text-link" href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-meta"><span>⌖ {{ profile.location }}</span><span>Open to relocation</span></div>
+          <div class="hero-meta"><span>⌖ {{ profile.location }}</span><span>Open to relocation</span><span>{{ profile.availability }}</span></div>
         </div>
         <figure class="portrait-card">
           <div class="portrait-image"><img
@@ -134,8 +137,11 @@
           <p class="secondary-text">{{ item.period }}</p><span class="tag">{{ item.result }}</span>{% if item.board %}<p
             class="secondary-text">{{ item.board }}</p>{% endif %}
         </article>{% endfor %}</div>
-      <details class="credentials compact-disclosure">
-        <summary class="credential-heading">Certifications ({{ certifications|length }})</summary>
+      <div class="credentials">
+        <div class="credentials-header">
+          <h3 class="credentials-title">Professional Certifications</h3>
+          <span class="secondary-text">{{ certifications|length }} verified credentials</span>
+        </div>
         <div class="cert-grid">{% for cert in certifications %}<article class="cert-card"><a class="cert-thumb"
               href="{{ cert.image|asset }}" target="_blank" rel="noreferrer" aria-label="View certificate: {{ cert.title }}"><img src="{{ cert.image|asset_variant(480) }}"
                 alt="" width="{{ cert.width }}" height="{{ cert.height }}" loading="lazy" decoding="async"></a>
@@ -144,7 +150,7 @@
               <p>{{ cert.date }}</p>
             </div>
           </article>{% endfor %}</div>
-      </details>
+      </div>
     </div>
   </section>
 
@@ -158,17 +164,21 @@
         <p class="section-copy">I combine Python development, data engineering, data analytics, and machine learning to prepare reliable data, develop useful models, and deliver applications.</p>
       </div>
       <div class="skills-grid">{% for group in skill_groups %}<article class="skill-card"><span
-            class="skill-icon" aria-hidden="true">⌘</span>
+            class="skill-icon" aria-hidden="true">{% if loop.index == 1 %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>{% elif loop.index == 2 %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>{% elif loop.index == 3 %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>{% elif loop.index == 4 %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="8" rx="2"/><path d="M6 10h.01M10 10h.01M6 18h12M12 14v4"/></svg>{% endif %}</span>
           <h3>{{ group.label }}</h3>
           <div class="tag-list">{% for item in group['items'] %}<span class="tag">{{ item }}</span>{% endfor %}</div>
         </article>{% endfor %}</div>
       <article id="research" class="publication-panel">
-        <div>
+        <div class="publication-copy">
           <p class="eyebrow">Published Research · {{ publication.year }}</p>
           <h3>{{ publication.title }}</h3>
           <p>{{ publication.description }}</p>
           <p class="secondary-text">{{ publication.publisher }}</p>
-        </div><a href="{{ publication.url }}" target="_blank" rel="noreferrer" class="text-link">Read Publication ↗</a>
+        </div>
+        <div class="publication-actions">
+          <a href="{{ publication.url }}" target="_blank" rel="noreferrer" class="button button-secondary">Read Publication <span aria-hidden="true">↗</span></a>
+          <a href="/projects/05" class="text-link">View case study <span aria-hidden="true">→</span></a>
+        </div>
       </article>
     </div>
   </section>
@@ -225,7 +235,7 @@
     </div>
   </section>
 
-  <section id="contact" class="section-wrap section-tint">
+  <section id="contact" class="section-wrap">
     <div class="container contact-grid">
       <div>
         <div class="section-heading">

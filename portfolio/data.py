@@ -50,6 +50,23 @@ class ContentModel(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
 
+class ArchitectureStage(ContentModel):
+    """Single stage inside a project's system architecture flow."""
+    stage: str = Field(..., description="Two-digit stage index")
+    title: str = Field(..., description="Short stage title")
+    detail: str = Field(..., description="Concise summary of what happens in this stage")
+
+
+class CaseStudy(ContentModel):
+    """Structured engineering case-study sections for project detail pages."""
+    problem: str = Field(..., description="Problem being addressed")
+    approach: Optional[str] = Field(default=None, description="Technical approach and design decisions")
+    contribution: Optional[str] = Field(default=None, description="Legacy summary alias for contribution")
+    architecture: List[ArchitectureStage] = Field(default_factory=list, description="Ordered system architecture stages")
+    result: str = Field(..., description="Results and measurable outcomes")
+    caveat: Optional[str] = Field(default=None, description="Dataset scope, publication note, or non-clinical disclaimer")
+
+
 class Project(ContentModel):
     """
     Structured domain model representing a portfolio project showcase item.
@@ -83,6 +100,12 @@ class Project(ContentModel):
     tags: List[str] = Field(default_factory=list, description="Associated technology keywords")
     bullets: List[str] = Field(default_factory=list, description="Bullet points detailing engineering accomplishments")
     disciplines: List[str] = Field(default_factory=list, description="Discipline taxonomy used for filtering")
+    caseStudy: Optional[CaseStudy] = Field(default=None, description="Structured case study sections")
+    metrics: List[str] = Field(default_factory=list, description="Highlight metrics")
+    repository: Optional[str] = Field(default=None, description="Source repository URL")
+    demo: Optional[str] = Field(default=None, description="Live demo URL")
+    demoNote: Optional[str] = Field(default=None, description="Operational note for live demo")
+    imageLabel: Optional[str] = Field(default=None, description="Caption or badge label for project preview")
 
 
 class Content(ContentModel):

@@ -31,9 +31,9 @@
     ],
     "availability": "Available for opportunities",
     "featuredProjects": [
+      "01",
       "03",
-      "05",
-      "07"
+      "04"
     ],
     "heroStats": [
       {
@@ -49,7 +49,7 @@
         "label": "identity workflow stages"
       }
     ],
-    "valueProposition": "Building intelligent systems, reliable data pipelines, and data-driven applications.",
+    "valueProposition": "Engineering intelligent systems. Building reliable data solutions.",
     "heroSummary": "I develop practical software and data solutions across machine learning, data engineering, business analytics, and Python-based application development. My work spans data preparation, ETL pipelines, analytical reporting, predictive modeling, and backend systems.",
     "featuredResume": "/resumes/Didar_Ali_AI_ML_Engineer_Resume.pdf"
   },
@@ -70,6 +70,38 @@
     {
       "number": "01",
       "title": "NYC Taxi Pulse",
+      "caseStudy": {
+        "problem": "Raw public NYC Yellow Taxi Parquet feeds contain null coordinates, duplicate rows, impossible fares or speeds, and out-of-scope dates that distort demand and revenue reporting unless audited.",
+        "approach": "Built a reproducible ingestion-to-BI pipeline that cleans trip records in Pandas and NumPy, structures them in a SQLite star schema for analytical SQL, and powers both Streamlit and Power BI views.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "Parquet Ingestion",
+            "detail": "Load Jan–Feb 2023 public NYC TLC Yellow Taxi trip files."
+          },
+          {
+            "stage": "02",
+            "title": "Pandas Validation",
+            "detail": "Filter nulls, duplicates, and impossible trip records down to 1,000,000 rows."
+          },
+          {
+            "stage": "03",
+            "title": "SQLite Star Schema",
+            "detail": "Model fact trips with zone, payment type, and calendar dimensions."
+          },
+          {
+            "stage": "04",
+            "title": "Analytical SQL",
+            "detail": "Query hourly peaks, zone revenue, tips, and derived congestion speed via CTEs and window functions."
+          },
+          {
+            "stage": "05",
+            "title": "BI Delivery",
+            "detail": "Expose interactive Streamlit exploration and a Power BI DAX report specification."
+          }
+        ],
+        "result": "Retained 1,000,000 validated trips representing $27.30M in recorded revenue, identifying 18:00 as peak demand (71,329 trips), JFK Airport as top pickup zone (49,673 trips, $3.90M revenue), and 25.21% average recorded tips on card trips."
+      },
       "type": "Data Analysis · Business Intelligence",
       "disciplines": [
         "Data Analysis"
@@ -80,7 +112,9 @@
         "Python",
         "SQL",
         "SQLite",
-        "Power BI"
+        "Power BI",
+        "Pandas",
+        "Streamlit"
       ],
       "image": "/projects/nyc-taxi-analytics.webp",
       "fullImage": "/projects/nyc-taxi-analytics-full.webp",
@@ -92,17 +126,51 @@
       ],
       "repository": "https://github.com/didar-ali-deed/nyc-taxi-pulse",
       "bullets": [
-        "Built a reproducible workflow from public TLC Parquet ingestion through pandas/NumPy cleaning, SQLite modeling, analytical SQL, and dashboard design.",
-        "Retained 1,000,000 cleaned trips from January 1 through February 28, 2023 after validation and filtering.",
-        "Found that 18:00 was the busiest pickup hour with 71,329 trips; JFK Airport led pickup volume with 49,673 trips and $3.90M in recorded revenue.",
-        "Built a Streamlit dashboard, Python visualizations, and a Power BI report specification for demand, revenue, geography, and time patterns."
+        "Implemented modular download, loading, and cleaning scripts removing null, duplicate, impossible, and out-of-scope records.",
+        "Designed a SQLite star schema with dimensional keys for pickup/dropoff taxi zones, payment categories, and calendar attributes.",
+        "Authored analytical SQL queries using Common Table Expressions (CTEs) and window functions, deriving trip speed as a congestion proxy.",
+        "Delivered a Streamlit interactive dashboard, Seaborn/Matplotlib visualizations, and a Power BI report specification with DAX measures."
       ],
       "fullImageWidth": 1400,
-      "fullImageHeight": 788
+      "fullImageHeight": 788,
+      "outcome": "Analyzed 1M validated taxi trips and $27.30M revenue with SQL and Power BI"
     },
     {
       "number": "02",
       "title": "NovaCart E-Commerce Analytics",
+      "caseStudy": {
+        "problem": "Disconnected e-commerce exports across orders, customers, products, payments, marketing, and returns obscure true profitability and category-level return drivers.",
+        "approach": "Audited and reconciled six raw CSV tables with Pandas, loaded them into a relational SQLite store for structured querying, and built a four-page Power BI model using Power Query and DAX.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "CSV Data Audit",
+            "detail": "Profile 6 operational CSV tables for missing values, keys, and schema consistency."
+          },
+          {
+            "stage": "02",
+            "title": "Pandas Cleaning",
+            "detail": "Standardize order, product, customer, marketing, and return fields."
+          },
+          {
+            "stage": "03",
+            "title": "SQLite Queries",
+            "detail": "Run 25 business SQL queries across revenue, margin, shipping, and customer cohorts."
+          },
+          {
+            "stage": "04",
+            "title": "Power Query & DAX",
+            "detail": "Shape dimensional tables and define reusable profitability and return-rate measures."
+          },
+          {
+            "stage": "05",
+            "title": "4-Page Dashboard",
+            "detail": "Deliver interactive executive reporting on sales, category margin, customers, and operations."
+          }
+        ],
+        "result": "Measured $16.44M total revenue, $4.93M profit (29.98% profit margin), and a 7.07% return rate, pinpointing Electronics as top revenue driver, Beauty as highest margin, and Fashion as highest return category.",
+        "caveat": "All metrics are derived from synthetic case-study data created to demonstrate end-to-end data cleaning, relational SQL analysis, and Power BI modeling."
+      },
       "type": "Data Analysis · Business Intelligence",
       "disciplines": [
         "Data Analysis"
@@ -114,7 +182,8 @@
         "Pandas",
         "SQLite",
         "Power BI",
-        "DAX"
+        "DAX",
+        "Power Query"
       ],
       "image": "/projects/novacart-ecommerce-analytics.webp",
       "fullImage": "/projects/novacart-ecommerce-analytics-full.webp",
@@ -126,9 +195,9 @@
         "7.07% return rate"
       ],
       "bullets": [
-        "Audited, cleaned, and validated six raw CSV tables with Pandas, then modeled the data in SQLite and wrote 25 business queries.",
-        "Built a four-page Power BI dashboard with a relational model, DAX measures, and Power Query transformations.",
-        "Reported $16.44M revenue, $4.93M profit, 29.98% margin, and 7.07% returns; the figures come from synthetic case-study data."
+        "Audited six operational CSV tables in Pandas to resolve referential integrity, date formatting, and categorical anomalies prior to load.",
+        "Authored 25 SQLite business queries analyzing channel attribution, category margins, shipping performance, and customer retention.",
+        "Built a relational star-style Power BI data model with Power Query transformations and custom DAX measures across four report pages."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 841
@@ -137,9 +206,37 @@
       "number": "09",
       "title": "UCI Retail Observatory",
       "caseStudy": {
-        "problem": "Historical retail data needs careful validation and time-aware forecasting before business trends can be trusted.",
-        "contribution": "Built a 25-stage Python and SQL workflow, relational tables, 22 business queries, and three Power BI report pages. Evaluated forecasting with chronological splits and expanding-window cross-validation.",
-        "result": "Accepted 1,044,843 rows. Ridge achieved holdout MAE GBP 11,275.68, 8.1% below the same-weekday baseline across a 142-day test. This historical result does not guarantee future performance."
+        "problem": "Historical retail logs contain cancellations, missing identifiers, and duplicate rows, while naive feature engineering introduces look-ahead leakage that invalidates demand forecasts.",
+        "approach": "Constructed a 25-stage modular Python and SQL pipeline with strict quarantine reconciliation, pairing 22 business SQL queries and a three-page Power BI dashboard with chronological holdout and expanding-window cross-validation.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "Source Acquisition",
+            "detail": "Ingest 1,067,371 raw UCI Online Retail II transaction rows."
+          },
+          {
+            "stage": "02",
+            "title": "25-Stage Validation",
+            "detail": "Accept 1,044,843 valid rows and quarantine 22,528 duplicate or invalid records with full reconciliation."
+          },
+          {
+            "stage": "03",
+            "title": "Relational SQL & Diagnostics",
+            "detail": "Execute 22 business SQL queries and statistical seasonality analyses."
+          },
+          {
+            "stage": "04",
+            "title": "Leakage-Safe Forecasting",
+            "detail": "Benchmark regression models using chronological splits and expanding-window CV."
+          },
+          {
+            "stage": "05",
+            "title": "3-Page Power BI Report",
+            "detail": "Deliver star-model executive overview, buyer behavior, and forecast dashboards with DAX."
+          }
+        ],
+        "result": "Reconciled 100% of 1,067,371 source lines (GBP 20.53M gross sales) and selected Ridge regression achieving holdout MAE GBP 11,275.68—8.1% lower than the same-weekday baseline (R² 0.603 vs 0.472) over a 142-day test window.",
+        "caveat": "Historical evaluation uses Daqing Chen's UCI Online Retail II dataset (CC BY 4.0, doi:10.24432/C5CG6D); past holdout accuracy does not guarantee future performance."
       },
       "type": "Data Analytics / Machine Learning / Power BI",
       "disciplines": [
@@ -154,8 +251,9 @@
         "Python",
         "Pandas",
         "SQL",
-        "scikit-learn",
-        "Power BI"
+        "Scikit-learn",
+        "Power BI",
+        "DAX"
       ],
       "image": "/projects/uci-retail-observatory.webp",
       "fullImage": "/projects/uci-retail-observatory-full.webp",
@@ -167,11 +265,10 @@
         "142-day historical holdout"
       ],
       "bullets": [
-        "Processed 1,067,371 source rows through 25 stages, retaining 1,044,843 and quarantining 22,528.",
-        "Built relational tables, 22 business SQL queries, statistical analyses, and three completed Power BI report pages.",
-        "Compared next-day forecasting models with chronological splits and expanding-window cross-validation.",
-        "Selected Ridge regression: holdout MAE GBP 11,275.68, 8.1% below the same-weekday baseline over 142 days. This historical evaluation does not establish future performance.",
-        "Used Daqing Chen's UCI Online Retail II dataset (CC BY 4.0). Source and attribution: https://doi.org/10.24432/C5CG6D."
+        "Organized modular pipeline runners, config loaders, data validators, feature builders, and forecasting evaluators across 25 sequential stages.",
+        "Quarantined 22,528 invalid or duplicate source rows with automated integrity and leakage unit tests.",
+        "Modeled relational retail tables supporting 22 business SQL queries and a three-page Power BI report with DAX measures.",
+        "Evaluated next-day revenue predictors strictly under chronological holdout and expanding-window cross-validation to prevent temporal leakage."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 933,
@@ -181,9 +278,36 @@
       "number": "03",
       "title": "Identity Verification System",
       "caseStudy": {
-        "problem": "KYC decisions need to combine document and biometric checks while preserving evidence for review.",
-        "contribution": "Built a FastAPI verification workflow for MRZ/VIZ extraction, cross-validation, liveness, duplicate detection, watchlist screening, and decisioning; integrated Redis/Celery processing and PostgreSQL audit tables.",
-        "result": "Delivered 10 verification stages, a five-channel weighted score, 11 hard-rule overrides, and nine PostgreSQL tables for stage results and audit logs."
+        "problem": "Know-Your-Customer verification must run compute-heavy OCR, biometric matching, and fraud checks reliably while enforcing deterministic policy rules and immutable compliance logs.",
+        "approach": "Built an asynchronous FastAPI, Celery, and Redis pipeline backed by nine PostgreSQL audit tables, combining MRZ/VIZ OCR, DeepFace/MTCNN matching, liveness checks, and NFC verification into a five-channel weighted scoring and rule engine.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "FastAPI Gateway",
+            "detail": "Authenticate via JWT rotation, enforce rate limits, and validate document uploads."
+          },
+          {
+            "stage": "02",
+            "title": "OCR & MRZ Extraction",
+            "detail": "Extract visual-zone and machine-readable fields and normalize dates, names, and IDs."
+          },
+          {
+            "stage": "03",
+            "title": "Biometrics & Liveness",
+            "detail": "Compare selfies with document and NFC DG2 photos via MTCNN/InceptionResNetV1 and anti-spoofing."
+          },
+          {
+            "stage": "04",
+            "title": "10-Stage Decision Engine",
+            "detail": "Run async Celery tasks computing 5-channel weighted scores, watchlist checks, and 11 hard-rule overrides."
+          },
+          {
+            "stage": "05",
+            "title": "Audit DB & React UI",
+            "detail": "Persist immutable per-stage records in 9 PostgreSQL tables for React admin review."
+          }
+        ],
+        "result": "Delivered a 10-stage automated verification platform with five-channel risk scoring, 11 hard-rule policy overrides, and full per-stage audit persistence across nine PostgreSQL tables."
       },
       "type": "Python Backend · Artificial Intelligence Engineering",
       "disciplines": [
@@ -214,21 +338,50 @@
         "11 hard-rule overrides"
       ],
       "bullets": [
-        "Built a FastAPI pipeline for MRZ/VIZ extraction and normalization, cross-validation, face detection and matching with MTCNN and InceptionResNetV1/VGGFace2, and selfie comparison with e-passport NFC DG2 images.",
-        "Added anti-spoofing liveness checks, duplicate detection, watchlist screening, and decisioning across 10 verification stages with a five-channel weighted score and 11 hard-rule overrides.",
-        "Implemented asynchronous processing with Redis and Celery, JWT authentication, and nine PostgreSQL tables for immutable stage results and audit logs.",
-        "Delivered a React admin dashboard with stage evidence and score charts; packaged the service with Docker Compose and Nginx and configured GitHub Actions CI/CD."
+        "Implemented FastAPI REST endpoints with JWT refresh-token rotation, rate limiting, and strict upload validation.",
+        "Orchestrated asynchronous Celery workers over Redis for OCR, MRZ parsing, face alignment, anti-spoofing liveness, duplicate detection, and watchlist screening.",
+        "Modeled nine PostgreSQL tables using SQLAlchemy and Alembic migrations to store immutable stage outcomes and admin audit logs.",
+        "Built a React and TypeScript admin dashboard and packaged the full stack with Docker Compose, Nginx, and GitHub Actions CI/CD."
       ],
       "fullImageWidth": 1400,
-      "fullImageHeight": 788
+      "fullImageHeight": 788,
+      "outcome": "Built a 10-stage FastAPI KYC pipeline with biometrics and PostgreSQL audit logs"
     },
     {
       "number": "05",
       "title": "Speech Emotion Recognition",
       "caseStudy": {
-        "problem": "Recognize emotion in speech while evaluating how environmental noise affects model performance.",
-        "contribution": "Built audio preprocessing, batched Wav2Vec2 feature extraction, fine-tuning, and evaluation on RAVDESS and TESS, including noise augmentation.",
-        "result": "Published research reports 79.01% accuracy. The evaluation also tested performance under environmental noise."
+        "problem": "Acoustic emotion classifiers often overfit clean studio recordings and lose accuracy across speakers or realistic ambient noise.",
+        "approach": "Developed an audio preprocessing and fine-tuning pipeline built on self-supervised Wav2Vec2 embeddings over merged RAVDESS and TESS corpora, incorporating 16 kHz normalization and Gaussian noise augmentation.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "Corpus Merging",
+            "detail": "Validate metadata and harmonize emotion labels across RAVDESS and TESS datasets."
+          },
+          {
+            "stage": "02",
+            "title": "Signal Preprocessing",
+            "detail": "Resample audio waveforms to 16 kHz and apply optional Gaussian noise augmentation."
+          },
+          {
+            "stage": "03",
+            "title": "Wav2Vec2 Encoding",
+            "detail": "Extract contextual hidden states through CNN feature encoder and 12 transformer blocks."
+          },
+          {
+            "stage": "04",
+            "title": "Pooling & Classification",
+            "detail": "Apply mean pooling over sequence frames into a fine-tuned emotion classification head."
+          },
+          {
+            "stage": "05",
+            "title": "Multi-Metric Evaluation",
+            "detail": "Evaluate 8 emotion classes under both clean and noise-augmented conditions."
+          }
+        ],
+        "result": "Achieved 79.01% classification accuracy (79.88% precision, 79.01% recall, 79.25% F1-score) across eight speech emotion classes under noise-robust evaluation.",
+        "caveat": "Published as 'Vocal Sentiments: Transformer-Based Speech Emotion Recognition' in VFAST Transactions on Software Engineering (2025)."
       },
       "type": "Published Research · Audio Machine Learning",
       "disciplines": [
@@ -241,7 +394,8 @@
         "PyTorch",
         "Wav2Vec2",
         "Librosa",
-        "Transformers"
+        "Transformers",
+        "Scikit-learn"
       ],
       "image": "/projects/speech-emotion-recognition.webp",
       "fullImage": "/projects/speech-emotion-recognition-full.webp",
@@ -253,9 +407,9 @@
         "Noise-robust evaluation"
       ],
       "bullets": [
-        "Built audio preprocessing, batched feature extraction, Wav2Vec2 fine-tuning, validation monitoring, and model evaluation.",
-        "Used noise augmentation and tested performance under environmental noise; the published study reports 79.01% accuracy.",
-        "Published as “Vocal Sentiments: Transformer-Based Speech Emotion Recognition” in VFAST Transactions on Software Engineering (2025)."
+        "Standardized multi-speaker recordings from RAVDESS and TESS into unified 16 kHz waveform manifests with Librosa.",
+        "Implemented batched Wav2Vec2 feature extraction, mean-pooled embeddings, and PyTorch fine-tuning with validation checkpointing.",
+        "Benchmarked model stability under additive Gaussian environmental noise across eight emotion classes."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 788,
@@ -264,6 +418,39 @@
     {
       "number": "06",
       "title": "Artificial Intelligence Health Super App",
+      "caseStudy": {
+        "problem": "Multi-modal health screening demos commonly scatter tabular, voice, and medical-imaging models across standalone notebooks without unified authentication or history logging.",
+        "approach": "Unified three independent machine learning pathways—XGBoost for tabular diabetes inputs, a Deep Neural Network on Librosa voice features for Parkinson's screening, and a TensorFlow/Keras CNN for chest X-rays—inside a single Streamlit and FastAPI application backed by SQLite.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "Auth & UI Layer",
+            "detail": "Provide login, registration, and pathway navigation in Streamlit and FastAPI."
+          },
+          {
+            "stage": "02",
+            "title": "Tabular Pathway",
+            "detail": "Preprocess clinical metrics and generate diabetes screening predictions via XGBoost."
+          },
+          {
+            "stage": "03",
+            "title": "Voice Pathway",
+            "detail": "Extract acoustic features with Librosa and classify Parkinson's indicators via DNN."
+          },
+          {
+            "stage": "04",
+            "title": "Imaging Pathway",
+            "detail": "Normalize chest X-ray images with OpenCV and classify pneumonia via TensorFlow CNN."
+          },
+          {
+            "stage": "05",
+            "title": "SQLite History",
+            "detail": "Persist per-user prediction records, confidence outputs, and session logs."
+          }
+        ],
+        "result": "Delivered an integrated three-pathway health screening prototype (~88% reported diabetes, ~91% Parkinson's, ~92% pneumonia accuracy) with user accounts, SQLite prediction tracking, and a live Streamlit Cloud deployment.",
+        "caveat": "Educational and research prototype only; model outputs are illustrative demonstrations and must not be used for clinical diagnosis or medical decisions."
+      },
       "type": "Applied Machine Learning · Python Application",
       "disciplines": [
         "Artificial Intelligence and Machine Learning",
@@ -277,6 +464,7 @@
         "TensorFlow",
         "Keras",
         "Streamlit",
+        "FastAPI",
         "SQLite"
       ],
       "image": "/projects/health-ai-super-app.webp",
@@ -291,9 +479,9 @@
         "Pneumonia · ~92%"
       ],
       "bullets": [
-        "Built three reported model pathways: XGBoost for diabetes, a deep neural network for Parkinson’s screening, and a CNN for pneumonia X-rays.",
-        "Added authentication, SQLite-backed user records, prediction history, and a Streamlit interface; extended the application with a FastAPI web experience.",
-        "The reported model accuracies are approximately 88% for diabetes, 91% for Parkinson’s, and 92% for pneumonia."
+        "Trained and integrated three dedicated inference pipelines: XGBoost (tabular), Keras DNN (acoustic features), and Keras CNN (chest X-rays).",
+        "Added user authentication and SQLite persistence for storing individual prediction history across sessions.",
+        "Built both a deployed Streamlit interface and a FastAPI web experience for local API-driven evaluation."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 788,
@@ -303,9 +491,31 @@
       "number": "07",
       "title": "Sentiment Analysis Lab",
       "caseStudy": {
-        "problem": "Provide sentiment predictions through a full web app and a lightweight model-serving path.",
-        "contribution": "Fine-tuned BERT on IMDb, built a FastAPI inference workflow with a React interface, and served DistilBERT through Flask with ONNX Runtime.",
-        "result": "The BERT model reports 93.66% test accuracy; the ONNX path supports single-text and batch analysis."
+        "problem": "Transformer sentiment services often force a tradeoff between full-scale benchmark accuracy and lightweight web deployment when shipping heavy ~700 MB PyTorch dependencies.",
+        "approach": "Built both a fine-tuned bert-base-uncased model served via FastAPI and React and a lightweight DistilBERT SST-2 inference path compiled onto ONNX Runtime behind a Flask REST API supporting single-text and batch analysis.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "BERT Fine-Tuning",
+            "detail": "Fine-tune bert-base-uncased on IMDb reviews (93.66% test accuracy)."
+          },
+          {
+            "stage": "02",
+            "title": "FastAPI & React Lab",
+            "detail": "Serve interactive sentiment scoring, confidence metadata, and model card documentation."
+          },
+          {
+            "stage": "03",
+            "title": "ONNX Runtime Export",
+            "detail": "Run DistilBERT SST-2 on ONNX Runtime without PyTorch (~700 MB down to ~10 MB)."
+          },
+          {
+            "stage": "04",
+            "title": "Flask Batch API",
+            "detail": "Support single-text and multi-row batch sentiment distribution analytics via Gunicorn."
+          }
+        ],
+        "result": "Achieved 93.66% IMDb test accuracy on the BERT pipeline while reducing the lightweight Flask DistilBERT deployment dependency footprint from roughly 700 MB to about 10 MB with ONNX Runtime."
       },
       "type": "Natural Language Processing · Full-stack Machine Learning",
       "disciplines": [
@@ -332,10 +542,9 @@
         "Batch sentiment insights"
       ],
       "bullets": [
-        "Fine-tuned bert-base-uncased on IMDb, reporting 93.66% test accuracy and F1-score.",
-        "Built a FastAPI inference workflow with a React interface for sentiment predictions and confidence visualization.",
-        "Also served a DistilBERT SST-2 model through a Flask REST app using ONNX Runtime; the CV reports reducing its dependency footprint from about 700 MB to about 10 MB.",
-        "The Sentiment Lab interface supports individual text scoring, batch insights, confidence metadata, and a model card."
+        "Fine-tuned bert-base-uncased on IMDb sentiment data, tracking test accuracy (93.66%) and F1-score.",
+        "Connected a FastAPI backend to a React workspace for confidence visualization, batch dataset profiling, and model-card inspection.",
+        "Packaged DistilBERT SST-2 inside a Flask JSON REST service using ONNX Runtime and Gunicorn to eliminate PyTorch runtime overhead."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 653,
@@ -344,6 +553,38 @@
     {
       "number": "08",
       "title": "CFPB Complaint Intelligence",
+      "caseStudy": {
+        "problem": "Real federal consumer complaint exports contain high-cardinality text, duplicates, and quality anomalies that complicate memory-safe ETL and analytical SQL modeling.",
+        "approach": "Engineered a streaming Python and SQLite ETL pipeline with chunked profiling and disk-backed deduplication, producing a normalized star schema, Power BI-ready exports, Seaborn diagnostics, and time-aware timeliness classification.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "Streaming Ingestion",
+            "detail": "Stream 100,000 real CFPB complaint records across 15 audited source columns."
+          },
+          {
+            "stage": "02",
+            "title": "Chunked Dedup & QA",
+            "detail": "Perform disk-backed duplicate auditing and generate data quality diagnostics."
+          },
+          {
+            "stage": "03",
+            "title": "SQLite Star Schema",
+            "detail": "Build normalized relational tables, dimensional indexes, and analytical views."
+          },
+          {
+            "stage": "04",
+            "title": "Visual & BI Exports",
+            "detail": "Generate automated Seaborn summary dashboards and Power BI-ready tables."
+          },
+          {
+            "stage": "05",
+            "title": "Timeliness Modeling",
+            "detail": "Train time-aware Scikit-learn classifiers on dispute and response outcomes."
+          }
+        ],
+        "result": "Processed and audited 100,000 real CFPB records across 15 source columns with zero synthetic data, delivering a reproducible SQLite star schema, automated quality reporting, and Power BI-ready analytical views."
+      },
       "type": "Data Engineering · Analytics · Machine Learning",
       "disciplines": [
         "Data Engineering",
@@ -363,7 +604,7 @@
         "Seaborn"
       ],
       "image": "/projects/cfpb-complaint-intelligence.webp",
-      "fullImage": "/projects/job-data-scraper-full.webp",
+      "fullImage": "/projects/cfpb-complaint-intelligence-full.webp",
       "imageLabel": "CFPB ANALYTICS / ETL PIPELINE",
       "repository": "https://github.com/didar-ali-deed/cfpb-consumer-complaint-analysis",
       "metrics": [
@@ -372,10 +613,10 @@
         "Reproducible SQLite star schema"
       ],
       "bullets": [
-        "Architected an end-to-end streaming ETL pipeline processing real CFPB complaint extracts with chunked profiling and disk-backed duplicate auditing.",
-        "Built normalized SQLite relational schemas, analytical views, and dimensional indexes for high-performance complaint trend exploration.",
-        "Engineered data validation and quality metrics reports alongside automated Seaborn dashboards and Power BI-ready export summaries.",
-        "Trained time-aware classification models to evaluate dispute timeliness and response characteristics across financial products and institutions."
+        "Implemented chunked streaming ingestion and disk-backed duplicate auditing to bound memory consumption across real CFPB extracts.",
+        "Designed a normalized SQLite star schema with indexed dimensions and pre-built SQL views for complaint-volume exploration.",
+        "Automated data quality metrics summaries, Seaborn exploratory visualizations, and Power BI-ready tabular exports.",
+        "Evaluated time-aware Scikit-learn classification models on consumer dispute and timely-response targets."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 788
@@ -383,6 +624,34 @@
     {
       "number": "10",
       "title": "Maternal Disease Risk Prediction",
+      "caseStudy": {
+        "problem": "Tabular clinical risk classifiers often stay trapped in exploratory scripts instead of being exposed through a validated web service for real-time evaluation.",
+        "approach": "Packaged a Scikit-learn and Pandas preprocessing and classification pipeline into a serialized artifact served via a FastAPI endpoint and responsive HTML form deployed on Render.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "Data Preparation",
+            "detail": "Clean and structure physiological maternal risk indicators in Pandas."
+          },
+          {
+            "stage": "02",
+            "title": "Training & Serialization",
+            "detail": "Fit Scikit-learn risk classifier and serialize preprocessing + model pipeline."
+          },
+          {
+            "stage": "03",
+            "title": "FastAPI Endpoint",
+            "detail": "Validate submitted patient vitals and compute real-time risk classification."
+          },
+          {
+            "stage": "04",
+            "title": "Render Web App",
+            "detail": "Serve an interactive HTML submission form publicly on Render."
+          }
+        ],
+        "result": "Deployed a live maternal health risk prediction web application pairing serialized Scikit-learn preprocessing with FastAPI inference.",
+        "caveat": "Educational and research demonstration only; predictions are illustrative and must not be used for clinical diagnosis."
+      },
       "type": "Machine Learning · Healthcare Artificial Intelligence",
       "disciplines": [
         "Artificial Intelligence and Machine Learning",
@@ -403,10 +672,10 @@
       "imageLabel": "HEALTHCARE ARTIFICIAL INTELLIGENCE / MACHINE LEARNING DEPLOYMENT",
       "repository": "https://github.com/didar-ali-deed/maternal_disease_risk",
       "bullets": [
-        "Developed a machine learning pipeline for maternal health risk classification.",
-        "Implemented model training, preprocessing, and model serialization for inference.",
-        "Built a backend API and HTML frontend for submitting patient data and generating predictions.",
-        "Deployed the application on Render for public access."
+        "Built a reproducible Pandas and Scikit-learn preprocessing and classification pipeline for maternal risk categories.",
+        "Serialized trained preprocessing and model artifacts for consistent single-record API inference.",
+        "Created a FastAPI backend and clean HTML submission interface for interactive risk scoring.",
+        "Deployed the service publicly on Render for browser-based demonstration."
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 933
@@ -442,21 +711,35 @@
         "Data Validation",
         "Data Transformation",
         "Data Modeling",
-        "SQL",
         "PostgreSQL",
         "MySQL",
         "SQLite",
         "Pandas",
-        "NumPy",
-        "Power BI",
-        "DAX",
-        "Power Query"
+        "NumPy"
       ],
       "icon": "database",
       "label": "Data Engineering"
     },
     {
       "items": [
+        "SQL",
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "Excel",
+        "Exploratory Data Analysis",
+        "Statistical Analysis",
+        "Data Visualization",
+        "KPI Analysis",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "icon": "chart",
+      "label": "Data Analytics and Business Intelligence"
+    },
+    {
+      "items": [
+        "Python",
         "FastAPI",
         "Flask",
         "REST APIs",
@@ -464,9 +747,7 @@
         "Alembic",
         "Celery",
         "Redis",
-        "Pydantic",
-        "ONNX Runtime",
-        "Python"
+        "Pydantic"
       ],
       "icon": "tool",
       "label": "Python and Backend Development"

@@ -84,9 +84,34 @@ def test_project_filter_supports_query_and_htmx(client):
 
 
 def test_project_detail_and_unknown_project(client):
-    first = projects[0]
-    assert client.get(f"/projects/{first.number}").status_code == 200
+    for project in projects:
+        resp = client.get(f"/projects/{project.number}")
+        assert resp.status_code == 200
+        assert project.title in resp.text
+        for section_title in (
+            "Problem Being Addressed",
+            "Technical Approach",
+            "System Architecture",
+            "Implementation Details",
+            "Technology Stack",
+            "Results and Measurable Outcomes",
+            "Source Code and Live Demonstration",
+        ):
+            assert section_title in resp.text
+        if project.fullImage:
+            asset_path = f"/static/assets/{project.fullImage.lstrip('/')}"
+            assert asset_path in resp.text
+            assert client.get(asset_path).status_code == 200
     assert client.get("/projects/missing").status_code == 404
+
+
+def test_projects_page_navigation_links_route_back_to_home(client):
+    resp = client.get("/projects")
+    assert resp.status_code == 200
+    assert 'href="/#about"' in resp.text
+    assert 'href="/#contact"' in resp.text
+    assert 'href="/#projects" aria-current="page"' in resp.text
+    assert 'class="site-footer"' in resp.text
 
 
 def test_pages_have_no_inline_styles_or_scripts(client):
@@ -153,11 +178,31 @@ def test_featured_portfolio_content_is_data_driven(client):
     assert profile["valueProposition"] in response.text
     assert profile["heroSummary"] in response.text
     assert "Didar_Ali_AI_ML_Engineer_Resume.pdf" in response.text
-    assert len(profile["featuredProjects"]) == 3
+    assert profile["featuredProjects"] == ["01", "03", "04"]
     assert all(project.outcome for project in projects if project.number in profile["featuredProjects"])
-    assert {group["label"] for group in skill_groups} == {
-        "Artificial Intelligence and Machine Learning", "Data Engineering", "Python and Backend Development", "Deployment and Engineering Tools"
-    }
+    featured_titles = [project.title for project in projects if project.number in profile["featuredProjects"]]
+    assert featured_titles == [
+        "NYC Taxi Pulse",
+        "UCI Retail Observatory",
+        "Identity Verification System",
+    ]
+    for title in featured_titles:
+        assert title in response.text
+
+    expected_groups = [
+        "Artificial Intelligence and Machine Learning",
+        "Data Engineering",
+        "Data Analytics and Business Intelligence",
+        "Python and Backend Development",
+        "Deployment and Engineering Tools",
+    ]
+    assert [group["label"] for group in skill_groups] == expected_groups
+    by_label = {group["label"]: group["items"] for group in skill_groups}
+    for analytics_tool in ("Power BI", "DAX", "Power Query"):
+        assert analytics_tool in by_label["Data Analytics and Business Intelligence"]
+        assert analytics_tool not in by_label["Data Engineering"]
+    all_items = [item for group in skill_groups for item in group["items"]]
+    assert len(all_items) == len(set(all_items))
 
 
 def test_dark_theme_is_permanent_and_ignores_old_theme_cookie(client):
@@ -190,7 +235,31 @@ def test_hero_renders_accessible_resume_selector(client):
     response = client.get("/")
     assert response.status_code == 200
     assert 'class="resume-menu"' in response.text
-    assert 'aria-label="Resume variants"' in response.text
+    assert '<nav class="resume-menu-panel" aria-label="Resume variants">' in response.text
+    assert 'role="menu"' not in response.text
+    assert 'role="menuitem"' not in response.text
+    assert len(profile["resumes"]) == 3
     for resume in profile["resumes"]:
         assert resume["label"] in response.text
-        assert resume["href"].lstrip("/") in response.text
+        href_path = resume["href"].lstrip("/")
+        assert href_path in response.text
+        pdf_resp = client.get(f"/static/assets/{href_path}")
+        assert pdf_resp.status_code == 200
+        assert pdf_resp.headers["content-type"] == "application/pdf"
+
+
+def test_project_grid_css_uses_maximum_three_columns_without_legacy_overrides():
+    from pathlib import Path
+
+    global_css = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
+    components_css = Path("portfolio/static/css/components.css").read_text(encoding="utf-8")
+    combined = global_css + "\n" + components_css
+
+    assert "#projects .project-grid" not in combined
+    assert "repeat(5," not in combined
+    assert "repeat(4," not in combined
+    assert "nth-child(4n" not in combined
+    assert "nth-child(3n" not in combined
+    assert "repeat(3, minmax(0, 1fr))" in global_css
+    assert "repeat(2, minmax(0, 1fr))" in global_css
+    assert "summary" in global_css and ":focus-visible" in global_css

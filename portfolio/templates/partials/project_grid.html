@@ -13,7 +13,7 @@
     <div class="project-content">
       <p class="project-type">{{ project.type }}</p>
       <h3><a class="project-title-link" href="/projects/{{ project.number }}"{% if is_clone %} tabindex="-1"{% endif %}>{{ project.title }}</a></h3>
-      <p class="project-description">{{ project.outcome or project.impact }}</p>
+      <p class="project-description">{{ project.outcome or project.description }}</p>
       <div class="tag-list" role="list" aria-label="Technology stack: {{ project.tags|join(', ') }}">{% for tag in
         project.tags[:4] %}<span class="tag" role="listitem">{{ tag }}</span>{% endfor %}{% if project.tags|length > 4
         %}<span class="tag tag-overflow" role="listitem"
