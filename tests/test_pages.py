@@ -1,6 +1,6 @@
 import re
 
-from portfolio.data import projects
+from portfolio.data import profile, projects, skill_groups
 
 
 def test_home_renders_portfolio_and_assets(client):
@@ -12,12 +12,13 @@ def test_home_renders_portfolio_and_assets(client):
     assert "/static/assets/profile/portrait.webp" in response.text
 
 
-def test_home_security_policy_and_htmx_config_support_external_styles(client):
+def test_home_security_policy_and_htmx_config_support_self_hosted_styles(client):
     response = client.get("/")
     csp = response.headers["content-security-policy"]
 
-    assert "style-src 'self' https://fonts.googleapis.com;" in csp
-    assert "font-src 'self' data: https://fonts.gstatic.com;" in csp
+    assert "style-src 'self';" in csp
+    assert "font-src 'self' data:;" in csp
+    assert "https://cdn.jsdelivr.net" not in csp
     assert 'inter-latin.woff2' in response.text
     assert "unsafe-inline" not in csp
     assert 'content=\'{"includeIndicatorStyles":false}\'' in response.text
@@ -112,7 +113,8 @@ def test_security_headers_caching_and_accessibility_guards(client):
     assert home.headers["cross-origin-opener-policy"] == "same-origin"
     assert "'strict-dynamic'" in home.headers["content-security-policy"]
     assert "nonce-" in home.headers["content-security-policy"]
-    assert 'aria-hidden="true" inert' in home.text
+    assert 'class="project-grid featured-project-grid"' in home.text
+    assert home.text.count('<article class="project-card">') == 3
 
     css_match = re.search(r'/static/css/global\.min\.css\?v=[a-f0-9]+', home.text)
     assert css_match is not None
@@ -128,3 +130,34 @@ def test_minified_css_matches_source():
     src = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
     minified = Path("portfolio/static/css/global.min.css").read_text(encoding="utf-8")
     assert minified == minify_css(src)
+
+
+def test_featured_portfolio_content_is_data_driven(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert profile["valueProposition"] in response.text
+    assert "Didar_Ali_AI_ML_Engineer_Resume.pdf" in response.text
+    assert len(profile["featuredProjects"]) == 3
+    assert all(project.outcome for project in projects if project.number in profile["featuredProjects"])
+    assert {group["label"] for group in skill_groups} == {
+        "ML Engineering", "Data Engineering", "Backend Engineering", "Deployment & Delivery"
+    }
+
+
+def test_system_theme_is_default_and_prefers_http_only_override(client):
+    page = client.get("/")
+    assert 'data-theme="system"' in page.text
+    response = client.post("/theme", data={"csrf_token": client.cookies["csrf_token"], "theme": "dark"}, follow_redirects=False)
+    assert "theme=dark" in response.headers["set-cookie"]
+    client.cookies.set("theme", "dark")
+    assert 'data-theme="dark"' in client.get("/").text
+
+
+def test_sentiment_runtime_is_self_hosted(client):
+    response = client.get("/")
+    assert "cdn.jsdelivr.net" not in response.headers["content-security-policy"]
+    script = client.get("/static/js/sentiment-demo.js")
+    assert "/static/vendors/transformers/transformers.min.js" in script.text
+    runtime = client.get("/static/vendors/transformers/transformers.min.js")
+    assert runtime.status_code == 200
+    assert runtime.headers["cache-control"].startswith("public")
