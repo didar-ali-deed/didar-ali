@@ -40,8 +40,20 @@
           <h1 class="hero-title">{{ profile.valueProposition }}</h1>
           <p class="hero-identification">{{ profile.roleLine }}</p>
           <p class="hero-summary">{{ profile.heroSummary }}</p>
-          <div class="hero-actions"><a href="#projects" class="button button-primary">View projects ↓</a><a
-              href="{{ profile.featuredResume|asset }}" download class="button button-secondary">Download CV ↓</a></div>
+          <div class="hero-actions"><a href="#projects" class="button button-primary">View projects ↓</a>
+            {% if profile.resumes %}
+            <details class="resume-menu">
+              <summary class="button button-secondary">Download CV ▾</summary>
+              <div class="resume-menu-list" role="menu" aria-label="Resume variants">
+                {% for resume in profile.resumes %}
+                <a class="resume-menu-item" role="menuitem" href="{{ resume.href|asset }}" download>{{ resume.label }} ↓</a>
+                {% endfor %}
+              </div>
+            </details>
+            {% else %}
+            <a href="{{ profile.featuredResume|asset }}" download class="button button-secondary">Download CV ↓</a>
+            {% endif %}
+          </div>
           <div class="hero-social">
             <a class="text-link" href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub ↗</a>
             <a class="text-link" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn ↗</a>

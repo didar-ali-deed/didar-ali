@@ -184,3 +184,13 @@ def test_sentiment_runtime_is_self_hosted(client):
     runtime = client.get("/static/vendors/transformers/transformers.min.js")
     assert runtime.status_code == 200
     assert runtime.headers["cache-control"].startswith("public")
+
+
+def test_hero_renders_accessible_resume_selector(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert 'class="resume-menu"' in response.text
+    assert 'aria-label="Resume variants"' in response.text
+    for resume in profile["resumes"]:
+        assert resume["label"] in response.text
+        assert resume["href"].lstrip("/") in response.text

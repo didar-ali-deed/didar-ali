@@ -140,3 +140,50 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+.resume-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.resume-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.resume-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.resume-menu-list {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 30;
+  min-width: 18rem;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.resume-menu-item {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.resume-menu-item:hover,
+.resume-menu-item:focus-visible {
+  background: var(--surface-2);
+  color: var(--accent);
+}
