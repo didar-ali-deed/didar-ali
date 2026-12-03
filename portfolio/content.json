@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Didar Ali",
-    "roleLine": "Data Engineer · Machine Learning Engineer · AI Engineer · Python Developer",
+    "roleLine": "AI & Machine Learning Engineer · Data Engineering · Python Backend",
     "location": "Rawalpindi, Pakistan",
     "email": "didarali1129@gmail.com",
     "phone": "+92 345 0698861",
@@ -260,7 +260,7 @@
         "AI/ML Engineering",
         "Python Development"
       ],
-      "description": "A multi-model health screening demo with separate prediction workflows for tabular data, voice features, and chest X-ray images, plus login and prediction history.",
+      "description": "A multi-model health screening demo with separate prediction workflows for tabular data, voice features, and chest X-ray images, plus login and prediction history. Educational/research demo only; not for clinical diagnosis.",
       "impact": "3 model pathways · reported 88–92% accuracy",
       "tags": [
         "Python",
@@ -351,7 +351,7 @@
         "Power BI",
         "Seaborn"
       ],
-      "image": "/projects/job-data-scraper.webp",
+      "image": "/projects/cfpb-complaint-intelligence.webp",
       "fullImage": "/projects/job-data-scraper-full.webp",
       "imageLabel": "CFPB ANALYTICS / ETL PIPELINE",
       "repository": "https://github.com/didar-ali-deed/cfpb-consumer-complaint-analysis",
@@ -377,7 +377,7 @@
         "AI/ML Engineering",
         "Python Development"
       ],
-      "description": "An end-to-end machine learning application that predicts maternal health risk levels using clinical input features, with a deployed web interface for real-time predictions.",
+      "description": "An end-to-end machine learning application that predicts maternal health risk levels using clinical input features, with a deployed web interface for real-time predictions. Educational/research demo only; not for clinical diagnosis.",
       "impact": "Machine Learning · Risk Classification · Live Deployment",
       "tags": [
         "Python",
@@ -563,6 +563,18 @@
     {
       "label": "Projects",
       "href": "#projects"
+    },
+    {
+      "label": "Skills",
+      "href": "#skills"
+    },
+    {
+      "label": "Research",
+      "href": "#research"
+    },
+    {
+      "label": "Demo",
+      "href": "#demo"
     },
     {
       "label": "Education",

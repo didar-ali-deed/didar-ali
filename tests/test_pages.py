@@ -7,7 +7,7 @@ def test_home_renders_portfolio_and_assets(client):
     response = client.get("/")
     assert response.status_code == 200
     assert "Didar Ali" in response.text
-    assert "<title>Didar Ali Engineer</title>" in response.text
+    assert "<title>Didar Ali — AI/ML Engineer, Data Engineering & Python</title>" in response.text
     assert "Selected Work" in response.text
     assert "/static/assets/profile/portrait.webp" in response.text
 
