@@ -565,6 +565,18 @@
       "href": "#projects"
     },
     {
+      "label": "Skills",
+      "href": "#skills"
+    },
+    {
+      "label": "Research",
+      "href": "#research"
+    },
+    {
+      "label": "Demo",
+      "href": "#demo"
+    },
+    {
       "label": "Education",
       "href": "#education"
     },
