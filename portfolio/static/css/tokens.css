@@ -97,3 +97,67 @@ html[data-theme="light"] {
   --accent-contrast: #ffffff;
   --border: #cbd5e1;
 }
+
+/* Existing layout aliases consume this same semantic palette. */
+:root {
+  --neutral-0: #ffffff;
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1e293b;
+  --neutral-900: #0f172a;
+  --neutral-950: #0b0c0e;
+  --background: var(--bg);
+  --section-bg: var(--surface);
+  --surface-2: var(--surface-elevated);
+  --cover-bg: var(--surface);
+  --heading: var(--text);
+  --subheading: var(--accent);
+  --label: var(--accent);
+  --secondary: var(--muted);
+  --link: var(--accent);
+  --link-hover: var(--accent-hover);
+  --line: var(--border);
+  --line-strong: var(--border);
+  --brand: var(--accent);
+  --on-brand: var(--accent-contrast);
+  --accent-active: var(--accent-hover);
+  --accent-soft: var(--surface-elevated);
+  --accent-ring: var(--accent);
+  --highlight: var(--accent);
+  --cta: var(--accent);
+  --cta-hover: var(--accent-hover);
+  --cta-active: var(--accent-hover);
+  --on-cta: var(--accent-contrast);
+  --accent-2: var(--muted);
+  --accent-2-hover: var(--text);
+  --cyan-soft: var(--surface-elevated);
+  --header-bg: var(--bg);
+  --shadow: var(--shadow-sm);
+  --shadow-hover: var(--shadow-md);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-theme="light"]) {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-elevated: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #9a3412;
+    --accent-hover: #7c2d12;
+    --accent-contrast: #ffffff;
+    --border: #cbd5e1;
+  }
+}
+
+html.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
