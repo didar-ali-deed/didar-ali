@@ -18,8 +18,7 @@ def test_home_security_policy_and_htmx_config_support_external_styles(client):
 
     assert "style-src 'self' https://fonts.googleapis.com;" in csp
     assert "font-src 'self' data: https://fonts.gstatic.com;" in csp
-    assert 'rel="preconnect" href="https://fonts.googleapis.com"' in response.text
-    assert "family=Inter:ital,opsz,wght" in response.text
+    assert 'inter-latin.woff2' in response.text
     assert "unsafe-inline" not in csp
     assert 'content=\'{"includeIndicatorStyles":false}\'' in response.text
     assert response.text.index('name="htmx-config"') < response.text.index("htmx-2.0.4.min.js")
