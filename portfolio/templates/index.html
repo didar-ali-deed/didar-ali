@@ -64,6 +64,7 @@
           <div class="hero-meta"><span>⌖ {{ profile.location }}</span><span>Open to relocation</span><span>{{ profile.availability }}</span></div>
         </div>
         <figure class="portrait-card">
+          <span class="portrait-orbit orbit-one" aria-hidden="true"></span><span class="portrait-orbit orbit-two" aria-hidden="true"></span>
           <div class="portrait-image"><img
               src="{{ profile.photo|asset_variant(640) }}"
               srcset="{{ profile.photo|asset_variant(360) }} 360w, {{ profile.photo|asset_variant(640) }} 640w, {{ profile.photo|asset }} 1254w"
@@ -96,6 +97,21 @@
         </div>
       </div>
       {% endif %}
+    </div>
+  </section>
+
+  <section id="expertise" class="section-wrap expertise-section">
+    <div class="container">
+      <div class="section-intro">
+        <div class="section-heading"><p class="eyebrow section-name">Areas of focus</p><h2>Engineering from data to delivery.</h2></div>
+        <p class="section-copy">A connected toolkit for turning complex data and technical challenges into reliable, useful systems.</p>
+      </div>
+      <div class="expertise-grid">
+        <article class="expertise-card"><span class="expertise-index">01 / INTELLIGENCE</span><h3>AI &amp; Machine Learning</h3><p>Model development, evaluation, computer vision, and applied research.</p><span class="expertise-mark" aria-hidden="true">&#10038;</span></article>
+        <article class="expertise-card"><span class="expertise-index">02 / PIPELINES</span><h3>Data Engineering</h3><p>Data preparation, ETL workflows, validation, and analytical data models.</p><span class="expertise-mark" aria-hidden="true">⌘</span></article>
+        <article class="expertise-card"><span class="expertise-index">03 / DEVELOPMENT</span><h3>Python Engineering</h3><p>Python, SQL, FastAPI, and dependable backend application development.</p><span class="expertise-mark" aria-hidden="true">&lt;/&gt;</span></article>
+        <article class="expertise-card"><span class="expertise-index">04 / ANALYTICS</span><h3>Software &amp; Analytics</h3><p>Analytical reporting, dashboards, and software that makes insights actionable.</p><span class="expertise-mark" aria-hidden="true">↗</span></article>
+      </div>
     </div>
   </section>
 

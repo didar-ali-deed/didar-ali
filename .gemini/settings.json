@@ -1,0 +1,12 @@
+{
+  "approvalMode": "auto_edit",
+  "tools": {
+    "allowed": [
+      "run_shell_command(python)",
+      "run_shell_command(python3)",
+      "run_shell_command(pytest)",
+      "run_shell_command(pip)",
+      "run_shell_command(git)"
+    ]
+  }
+}
