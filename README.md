@@ -11,7 +11,8 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 - **Server-rendered pages:** FastAPI routes and Jinja2 templates for the homepage, project index, and individual project pages.
 - **Structured portfolio content:** Projects, experience, education, skills, certifications, and profile details are maintained in `portfolio/content.json` and validated with Pydantic at application startup.
 - **Progressive project filtering:** Self-hosted HTMX 2.0.4 updates project results without a full-page reload; normal links remain available as a fallback.
-- **Appearance:** The portfolio uses a permanent dark theme.
+- **Appearance:** A permanent dark theme with a desktop 45/55 split layout: a sticky introduction and section navigation on the left, with the portrait, projects, and portfolio sections on the right. The layout stacks cleanly on smaller screens.
+- **Interface design:** Near-black and charcoal surfaces, orange accents, editorial headings, fine borders, restrained gradients, responsive project previews, and reduced-motion-aware transitions. The font stack prefers Space Grotesk and Inter when installed locally, then falls back to system fonts.
 - **Contact form:** Input validation, CSRF protection, an IP-based submission limit, and email delivery through Resend or SMTP.
 - **Browser-based sentiment demo:** A compact TinyBERT SST-2 model runs client-side through Transformers.js. Its ONNX weights are about 18 MB, downloaded only when the visitor first runs the demo; text stays in the browser.
 - **Security defaults:** Production requires an HTTPS `SITE_URL`; POST forms validate a CSRF token; responses include CSP and standard security headers.
@@ -46,9 +47,10 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 │   │   └── ml_demo.py
 │   ├── templates/
 │   └── static/
-│       ├── assets/
-│       ├── css/
-│       └── js/
+│       ├── assets/       # Profile, project, certificate, and resume files used by the portfolio
+│       ├── css/          # Design tokens, global styles, components, and split-screen layout
+│       ├── js/           # Navigation, HTMX, and the interactive sentiment demo
+│       └── vendors/      # Self-hosted sentiment inference runtime
 ├── tests/
 ├── .env.example
 ├── .python-version
