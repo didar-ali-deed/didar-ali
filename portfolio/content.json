@@ -921,21 +921,18 @@
     {
       "degree": "Bachelor of Science in Computer Systems Engineering",
       "school": "University of Engineering and Technology (UET) Peshawar",
-      "period": "2021 – 2025",
-      "result": "CGPA 3.01 / 4.00"
+      "period": "2021–2025"
     },
     {
       "degree": "Higher Secondary School Certificate (HSSC) – Pre-Engineering",
       "school": "Government College Chitral",
-      "period": "2019 – 2021",
-      "result": "984 / 1100 (89.45%)",
+      "period": "2019–2021",
       "board": "BISE Peshawar"
     },
     {
       "degree": "Secondary School Certificate (SSC) – Science",
       "school": "Al Karim Public School Susum, Chitral",
-      "period": "2017 – 2019",
-      "result": "918 / 1100 (83.45%)",
+      "period": "2017–2019",
       "board": "BISE Peshawar"
     }
   ],

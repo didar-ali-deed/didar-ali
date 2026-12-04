@@ -212,13 +212,14 @@ endblock %}
             <p class="eyebrow section-name">Education</p>
             <h3 class="credentials-title" id="education-heading">Academic Background</h3>
           </div>
-          <div class="education-grid">{% for item in education %}<article class="education-card"><span class="skill-icon"
-                aria-hidden="true">⌂</span>
-              <h4>{% if loop.index == 1 %}Bachelor's Degree{% elif loop.index == 2 %}Intermediate{% else %}Matric{% endif %}</h4>
-              <p class="education-qualification">{{ item.degree }}</p>
+          <div class="education-grid">{% for item in education %}<article class="education-card">
+              <div class="education-card-heading">
+                <h4>{% if loop.index == 1 %}BSc Computer Systems Engineering{% elif loop.index == 2 %}Intermediate{% else %}Matric{% endif %}</h4>
+                <span class="education-period">{{ item.period }}</span>
+              </div>
+              {% if loop.index != 1 %}<p class="education-qualification">{{ item.degree }}</p>{% endif %}
               <p>{{ item.school }}</p>
-              <p class="secondary-text">{{ item.period }}</p><span class="tag">{{ item.result }}</span>{% if item.board %}<p
-                class="secondary-text">{{ item.board }}</p>{% endif %}
+              {% if item.board %}<p class="secondary-text">{{ item.board }}</p>{% endif %}
             </article>{% endfor %}</div>
         </section>
         <section id="certifications" class="credential-column certifications-column" aria-labelledby="certifications-heading">
