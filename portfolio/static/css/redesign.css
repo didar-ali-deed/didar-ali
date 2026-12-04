@@ -294,9 +294,10 @@ input::placeholder, textarea::placeholder { color: #898989; }
 .education-qualification { font-size: .78rem !important; }
 .education-card .skill-icon { display: none; }
 .cert-card { grid-template-columns: 118px minmax(0, 1fr); align-items: center; }
-.cert-thumb { max-height: none; height: 100%; min-height: 100px; }
-.cert-thumb img { height: 100%; min-height: 100px; object-fit: cover; }
-.cert-copy { padding: 14px; }
+.cert-card { width: 100%; min-width: 0; }
+.cert-thumb { width: 100%; min-width: 0; max-height: none; height: 100%; min-height: 100px; }
+.cert-thumb img { display: block; width: 100%; max-width: 100%; height: 100%; min-height: 100px; object-fit: contain; }
+.cert-copy { min-width: 0; padding: 14px; overflow-wrap: break-word; }
 .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 3.4vw, 40px); align-items: start; }
 .contact-grid > div { grid-column: 2; grid-row: 1; }
 .contact-grid > .contact-form { grid-column: 1; grid-row: 1; width: 100%; max-width: none; margin: 0; }
