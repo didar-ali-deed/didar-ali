@@ -327,6 +327,48 @@ input::placeholder, textarea::placeholder { color: var(--quiet); }
   .credentials-header { text-align: left; }
 }
 
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f5f4f2;
+    --surface: #ffffff;
+    --surface-raised: #f0eeeb;
+    --surface-soft: #e9e6e2;
+    --text: #1d1b19;
+    --muted: #5e5a56;
+    --quiet: #716d68;
+    --accent: #bd4c08;
+    --accent-strong: #a94205;
+    --accent-contrast: #fffaf6;
+    --accent-wash: rgb(189 76 8 / 8%);
+    --border: #dedad5;
+    --border-strong: rgb(189 76 8 / 32%);
+    --shadow: 0 18px 54px rgb(40 30 20 / 10%);
+  }
+  body::before { background: radial-gradient(ellipse at 50% -18%, rgb(255 138 69 / 13%), transparent 45%), linear-gradient(180deg, #faf9f7, #f5f4f2 52%, #f8f7f5); }
+  .site-header { background: rgb(250 249 247 / 92%); }
+  .desktop-nav .nav-link, .mobile-nav-panel .nav-link, .project-link, .project-filter, .social-button, .experience-points li { color: var(--muted); }
+  .mobile-nav-panel, .project-card, .expertise-card, .skill-card, .education-card, .cert-card, .experience-card, .contact-form, .value-row-card, .demo-main, .demo-result-card, .demo-prompt-btn, .publication-panel, .compact-disclosure, .case-study-card, .case-study-results, .case-study-actions-panel, .architecture-step { background: var(--surface); }
+  .expertise-card, .skill-card, .education-card, .cert-card, .project-card { background: linear-gradient(120deg, #fff, #f7f5f2); }
+  .expertise-card:hover, .skill-card:hover, .education-card:hover, .project-card:hover, .cert-card:hover,
+  .expertise-card:focus-within, .skill-card:focus-within, .education-card:focus-within, .project-card:focus-within, .cert-card:focus-within { background: #fffaf6; }
+  .value-row-card, .impact-strip-band, .publication-panel { background: linear-gradient(120deg, #fffaf6, #fff 65%); }
+  .impact-strip-band { background: linear-gradient(135deg, #fff8f2, #fff); }
+  .demo-main, .demo-result-card, .compact-disclosure { background: #fff; }
+  .contact-form { background: linear-gradient(145deg, #fff, #f7f5f2); }
+  .social-button, .button-secondary, .demo-prompt-btn, input, textarea { background: #fff; color: var(--text); }
+  .button-secondary, input, textarea { border-color: var(--border); }
+  .hero-kicker { color: var(--text); }
+  .hero-identification, .experience-points li, .project-impact, .project-link, .social-button, .contact-form label, .demo-form label, .case-study-list li, .tag { color: var(--text); }
+  .tag { border-color: var(--border); background: #f7f5f2; }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  .form-status { color: #267246; }
+  .section-tint { background: linear-gradient(110deg, rgb(20 20 20 / 1%), transparent 40%, rgb(189 76 8 / 2%)); }
+  .cert-thumb { background: #f0eeeb; }
+  .demo-badge { border-color: var(--border); background: rgb(255 255 255 / 94%); }
+  .site-footer { background: #eeece9; }
+}
+
 /* Multi-column layouts requested for About, Expertise, and Tools. */
 #about .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 5vw, 64px); align-items: start; }
 #about .section-intro { grid-column: 1 / -1; }
@@ -390,4 +432,16 @@ body::before {
 }
 .about-ref-split {
   background: linear-gradient(130deg, var(--surface), var(--surface-raised));
+}
+
+@media (prefers-color-scheme: light) {
+  body::before {
+    background:
+      radial-gradient(ellipse 68% 34% at 50% 0%, rgb(189 76 8 / 9%), transparent 72%),
+      radial-gradient(ellipse 42% 32% at 100% 58%, rgb(189 76 8 / 3%), transparent 76%),
+      linear-gradient(180deg, #faf9f7 0%, #f5f4f2 55%, #f7f5f2 100%);
+  }
+  .section-tint {
+    background: linear-gradient(108deg, rgb(189 76 8 / 2.5%), transparent 42%, rgb(189 76 8 / 3.5%));
+  }
 }
