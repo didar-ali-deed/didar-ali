@@ -392,3 +392,18 @@ input::placeholder, textarea::placeholder { color: #898989; }
 @media (max-width: 700px) {
   .publication-actions { align-items: flex-start; flex-direction: column; }
 }
+
+/* Shared section rhythm and clear boundaries across the portfolio. */
+.portfolio-page > section:not(.hero-section) {
+  border-bottom-color: color-mix(in srgb, var(--border) 90%, var(--text));
+}
+.section-wrap {
+  padding-block: clamp(62px, 6.5vw, 82px);
+}
+.section-intro {
+  margin-bottom: clamp(24px, 2.8vw, 32px);
+}
+@media (max-width: 700px) {
+  .section-wrap { padding-block: 52px; }
+  .section-intro { margin-bottom: 24px; }
+}
