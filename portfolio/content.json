@@ -679,6 +679,156 @@
       ],
       "fullImageWidth": 1400,
       "fullImageHeight": 933
+    },
+    {
+      "title": "Hybrid Speech Emotion Recognition",
+      "type": "Machine Learning · Speech Processing",
+      "description": "A hybrid speech emotion recognition system using RAVDESS, TESS, CREMA-D, and SAVEE, with Wav2Vec2 and a transformer model.",
+      "impact": "README includes preprocessing, feature extraction, training, evaluation, and visualization scripts.",
+      "tags": [
+        "Python",
+        "Wav2Vec2",
+        "Transformers",
+        "Speech Recognition"
+      ],
+      "disciplines": [
+        "Artificial Intelligence and Machine Learning"
+      ],
+      "repository": "https://github.com/didar-ali-deed/A-hybrid-Approach-To-SER"
+    },
+    {
+      "title": "Customer Churn Prediction",
+      "type": "Machine Learning · Data Science",
+      "description": "A local Python project covering data quality, leakage prevention, imbalanced classification, feature engineering, cost-based decisions, and SHAP explainability for telecom churn review.",
+      "impact": "Nine executed Jupyter notebooks explain the project workflow.",
+      "tags": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "SHAP"
+      ],
+      "disciplines": [
+        "Artificial Intelligence and Machine Learning",
+        "Data Analysis"
+      ],
+      "repository": "https://github.com/didar-ali-deed/customer-churn-prediction-ml"
+    },
+    {
+      "title": "Text Emotion Detection with LSTM",
+      "type": "Machine Learning · Natural Language Processing",
+      "description": "A Bidirectional LSTM model that classifies emotions in text using the Hugging Face Emotion dataset.",
+      "impact": "README documents text preprocessing, model training, and deployment scripts.",
+      "tags": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "LSTM",
+        "Hugging Face"
+      ],
+      "disciplines": [
+        "Artificial Intelligence and Machine Learning"
+      ],
+      "repository": "https://github.com/didar-ali-deed/emotion-detection-lstm"
+    },
+    {
+      "title": "FastAPI Customer Churn Prediction",
+      "type": "Machine Learning · Python Development",
+      "description": "A customer churn prediction project with a Scikit-learn model, FastAPI prediction backend, and Streamlit interface.",
+      "impact": "Includes model training, prediction APIs, input validation, and automated API tests.",
+      "tags": [
+        "Python",
+        "Scikit-learn",
+        "FastAPI",
+        "Streamlit",
+        "Pytest"
+      ],
+      "disciplines": [
+        "Artificial Intelligence and Machine Learning",
+        "Python Development"
+      ],
+      "repository": "https://github.com/didar-ali-deed/fastapi-based-churn-prediction"
+    },
+    {
+      "title": "GeminiHub",
+      "type": "Python Development · Generative AI",
+      "description": "A local AI workspace built with FastAPI and Google's Gemini API for chat, document analysis, writing, coding, and research tools.",
+      "impact": "Supports conversation history in a local SQLite database.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Google Gemini API",
+        "SQLite"
+      ],
+      "disciplines": [
+        "Artificial Intelligence and Machine Learning",
+        "Python Development"
+      ],
+      "repository": "https://github.com/didar-ali-deed/geminihub"
+    },
+    {
+      "title": "OptiPix Image Processing",
+      "type": "Python Development · Image Processing",
+      "description": "A privacy-focused image optimization platform for compression, resizing, cropping, format conversion, and batch processing.",
+      "impact": "Uses a Python image-processing API and a responsive frontend.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Pillow",
+        "OpenCV"
+      ],
+      "disciplines": [
+        "Python Development"
+      ],
+      "repository": "https://github.com/didar-ali-deed/optipix"
+    },
+    {
+      "title": "Pakistan NGO Impact Analysis",
+      "type": "Data Analysis · Data Engineering",
+      "description": "A reproducible Python project for profiling, cleaning, and exploring synthetic Pakistan NGO datasets, with a read-only FastAPI reports service.",
+      "impact": "The repository identifies its records as educational simulations, not real beneficiary, donor, or NGO outcomes.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Data Analysis"
+      ],
+      "disciplines": [
+        "Data Analysis",
+        "Data Engineering",
+        "Python Development"
+      ],
+      "repository": "https://github.com/didar-ali-deed/pakistan-ngo-impact-analysis"
+    },
+    {
+      "title": "IMDb Sentiment Analysis with BERT",
+      "type": "Machine Learning · Python Development",
+      "description": "A BERT fine-tuning pipeline for binary sentiment classification on IMDb reviews, with a FastAPI backend and React interface.",
+      "impact": "README reports 93.66% test accuracy and 93.66% F1-score.",
+      "tags": [
+        "Python",
+        "Transformers",
+        "PyTorch",
+        "FastAPI",
+        "React"
+      ],
+      "disciplines": [
+        "Artificial Intelligence and Machine Learning",
+        "Python Development"
+      ],
+      "repository": "https://github.com/didar-ali-deed/sentiment-analysis-bert-fastapi-imdb"
+    },
+    {
+      "title": "Virtual File System Emulator",
+      "type": "Systems Programming · C",
+      "description": "An in-memory Unix-like virtual file system implemented in C, with file and directory commands, permissions, symbolic links, and state save/load.",
+      "impact": "README documents file and directory management, ownership, permissions, and persistence features.",
+      "tags": [
+        "C",
+        "File Systems",
+        "Operating Systems"
+      ],
+      "disciplines": [],
+      "repository": "https://github.com/didar-ali-deed/virtual-file-system"
     }
   ],
   "skillGroups": [
