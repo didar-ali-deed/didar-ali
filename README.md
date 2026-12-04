@@ -11,8 +11,8 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 - **Server-rendered pages:** FastAPI routes and Jinja2 templates for the homepage, project index, and individual project pages.
 - **Structured portfolio content:** Projects, experience, education, skills, certifications, and profile details are maintained in `portfolio/content.json` and validated with Pydantic at application startup.
 - **Progressive project filtering:** Self-hosted HTMX 2.0.4 updates project results without a full-page reload; normal links remain available as a fallback.
-- **Appearance:** A permanent dark theme with a desktop 45/55 split layout: a sticky introduction and section navigation on the left, with the portrait, projects, and portfolio sections on the right. The layout stacks cleanly on smaller screens.
-- **Interface design:** Near-black and charcoal surfaces, orange accents, editorial headings, fine borders, restrained gradients, responsive project previews, and reduced-motion-aware transitions. The font stack prefers Space Grotesk and Inter when installed locally, then falls back to system fonts.
+- **Appearance:** A permanent dark theme with a centered single-column portfolio, horizontal top navigation, and one continuous vertical flow from the hero through contact and footer.
+- **Interface design:** Near-black and charcoal surfaces, orange accents, Space Grotesk / Inter / JetBrains Mono font stacks, fine borders, restrained gradients, full-width project previews, scroll reveals, and reduced-motion-aware transitions.
 - **Contact form:** Input validation, CSRF protection, an IP-based submission limit, and email delivery through Resend or SMTP.
 - **Browser-based sentiment demo:** A compact TinyBERT SST-2 model runs client-side through Transformers.js. Its ONNX weights are about 18 MB, downloaded only when the visitor first runs the demo; text stays in the browser.
 - **Security defaults:** Production requires an HTTPS `SITE_URL`; POST forms validate a CSRF token; responses include CSP and standard security headers.
