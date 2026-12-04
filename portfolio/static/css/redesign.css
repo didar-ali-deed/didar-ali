@@ -283,7 +283,9 @@ input::placeholder, textarea::placeholder { color: #898989; }
 .project-cover { aspect-ratio: 16 / 10; }
 .credentials-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 40px); align-items: start; }
 .credential-column { min-width: 0; scroll-margin-top: 90px; }
-.credentials-header { text-align: left; }
+.credentials-header { display: block; margin-bottom: 16px; text-align: left; }
+.credentials-header .section-name { margin: 0 0 7px; }
+.credentials-header .secondary-text { display: block; margin-top: 7px; }
 .education-grid, .cert-grid { grid-template-columns: minmax(0, 1fr); }
 .education-grid { position: relative; gap: 0; padding-left: 24px; }
 .education-grid::before { position: absolute; top: 18px; bottom: 18px; left: 7px; width: 1px; background: linear-gradient(var(--accent), var(--border)); content: ""; }
