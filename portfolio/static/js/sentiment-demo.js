@@ -1,23 +1,5 @@
 const roleTyping = document.querySelector("#role-typing");
 
-const sections = document.querySelectorAll("main section[id], #research");
-const navigationLinks = document.querySelectorAll('.site-header .nav-link[href^="#"]');
-if ("IntersectionObserver" in window && sections.length && navigationLinks.length) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      navigationLinks.forEach((link) => {
-        if (link.getAttribute("href") === `#${entry.target.id}`) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    }
-  }, { rootMargin: "-20% 0px -65% 0px" });
-  sections.forEach((section) => sectionObserver.observe(section));
-}
-
 document.body.addEventListener("htmx:beforeSwap", (event) => {
   if (event.detail.xhr.status === 429 && event.detail.target.id === "contact-status") {
     event.detail.shouldSwap = true;

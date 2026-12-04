@@ -35,20 +35,6 @@
       "03",
       "04"
     ],
-    "heroStats": [
-      {
-        "value": "1.04M",
-        "label": "retail rows validated"
-      },
-      {
-        "value": "8.1%",
-        "label": "lower holdout MAE vs baseline"
-      },
-      {
-        "value": "10",
-        "label": "identity workflow stages"
-      }
-    ],
     "valueProposition": "Building Intelligent Data Systems",
     "heroSummary": "I develop practical software and data solutions across machine learning, data engineering, business analytics, and Python-based application development. My work spans data preparation, ETL pipelines, analytical reporting, predictive modeling, and backend systems.",
     "featuredResume": "/resumes/Didar_Ali_AI_ML_Engineer_Resume.pdf"
@@ -968,51 +954,5 @@
     "year": "2025",
     "url": "https://www.vfast.org/journals/index.php/VTSE/article/view/2174",
     "description": "Published research exploring transformer-based speech representation learning for speech emotion recognition. The study leverages Wav2Vec2 to extract contextual audio features and classify emotional patterns in human speech, achieving 79% accuracy."
-  },
-  "navItems": [
-    {
-      "label": "About",
-      "href": "#about"
-    },
-    {
-      "label": "Expertise",
-      "href": "#expertise"
-    },
-    {
-      "label": "Experience",
-      "href": "#experience"
-    },
-    {
-      "label": "Projects",
-      "href": "#projects"
-    },
-    {
-      "label": "Impact",
-      "href": "#impact"
-    },
-    {
-      "label": "Education",
-      "href": "#education"
-    },
-    {
-      "label": "Certifications",
-      "href": "#certifications"
-    },
-    {
-      "label": "Skills",
-      "href": "#skills"
-    },
-    {
-      "label": "Research",
-      "href": "#research"
-    },
-    {
-      "label": "Demo",
-      "href": "#demo"
-    },
-    {
-      "label": "Contact",
-      "href": "#contact"
-    }
-  ]
+  }
 }

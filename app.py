@@ -14,7 +14,7 @@ from fastapi.templating import Jinja2Templates
 from portfolio.assets import asset_url, asset_variant_url, static_url, static_version
 from portfolio.data import (
     PROJECT_FILTERS, certifications, education, experience, filtered_projects,
-    get_project_by_identifier, nav_items, profile, publication, projects, skill_groups,
+    get_project_by_identifier, profile, publication, projects, skill_groups,
 )
 from portfolio.services.contact import send_contact_message
 from portfolio.services.feeds import rss_xml, sitemap_xml
@@ -99,7 +99,7 @@ async def security_headers(request: Request, call_next):
 def page_context(request: Request, **extra):
     return {
         "request": request, "profile": profile,
-        "nav_items": nav_items, "experience": experience, "projects": projects,
+        "experience": experience, "projects": projects,
         "skill_groups": skill_groups, "education": education,
         "certifications": certifications, "publication": publication,
         "project_filters": PROJECT_FILTERS, "site_url": settings.site_url.rstrip("/"),

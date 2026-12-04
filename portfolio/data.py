@@ -119,7 +119,6 @@ class Content(ContentModel):
     education: list[dict[str, Any]]
     certifications: list[dict[str, Any]]
     publication: dict[str, Any]
-    navItems: list[dict[str, str]]
 
 
 CONTENT_PATH: Final[Path] = Path(__file__).with_name("content.json")
@@ -141,7 +140,6 @@ skill_groups: list[dict[str, Any]] = content.skillGroups
 education: list[dict[str, Any]] = content.education
 certifications: list[dict[str, Any]] = content.certifications
 publication: dict[str, Any] = content.publication
-nav_items: list[dict[str, str]] = content.navItems
 
 PROJECT_FILTERS: Final[list[str]] = [
     "All work",
