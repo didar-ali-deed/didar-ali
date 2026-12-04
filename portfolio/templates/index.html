@@ -38,6 +38,10 @@ endblock %}
       <span class="brand-monogram" aria-hidden="true">DA</span>
       <span class="brand-stack"><strong>Didar Ali</strong><small>Engineering Portfolio</small></span>
     </a>
+    <nav class="sidebar-nav" aria-label="Portfolio sections">
+      <span class="sidebar-nav-label">Explore</span>
+      {% for item in nav_items if item.label in ['About', 'Experience', 'Projects', 'Contact'] %}<a class="nav-link" href="{{ item.href }}">{{ item.label }}<span aria-hidden="true">↗</span></a>{% endfor %}
+    </nav>
     <div class="sidebar-intro">
       <p class="eyebrow hero-kicker"><span class="pill-dot" aria-hidden="true"></span>{{ profile.availability }}</p>
       <h1 class="hero-title">{{ profile.valueProposition }}</h1>
@@ -63,10 +67,6 @@ endblock %}
         <a class="text-link" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn ↗</a>
       </div>
     </div>
-    <nav class="sidebar-nav" aria-label="Portfolio sections">
-      <span class="sidebar-nav-label">Explore</span>
-      {% for item in nav_items %}<a class="nav-link" href="{{ item.href }}">{{ item.label }}<span aria-hidden="true">↗</span></a>{% endfor %}
-    </nav>
     <p class="sidebar-location">{{ profile.location }} <span aria-hidden="true">/</span> Open to relocation</p>
   </aside>
   <div id="portfolio-content" class="portfolio-content">
