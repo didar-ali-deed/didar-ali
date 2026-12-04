@@ -680,7 +680,8 @@
       "disciplines": [
         "Artificial Intelligence and Machine Learning"
       ],
-      "repository": "https://github.com/didar-ali-deed/A-hybrid-Approach-To-SER"
+      "repository": "https://github.com/didar-ali-deed/A-hybrid-Approach-To-SER",
+      "image": "/projects/logos/hybrid-ser.svg"
     },
     {
       "title": "Customer Churn Prediction",
@@ -698,7 +699,8 @@
         "Artificial Intelligence and Machine Learning",
         "Data Analysis"
       ],
-      "repository": "https://github.com/didar-ali-deed/customer-churn-prediction-ml"
+      "repository": "https://github.com/didar-ali-deed/customer-churn-prediction-ml",
+      "image": "/projects/logos/customer-churn.svg"
     },
     {
       "title": "Text Emotion Detection with LSTM",
@@ -715,7 +717,8 @@
       "disciplines": [
         "Artificial Intelligence and Machine Learning"
       ],
-      "repository": "https://github.com/didar-ali-deed/emotion-detection-lstm"
+      "repository": "https://github.com/didar-ali-deed/emotion-detection-lstm",
+      "image": "/projects/logos/emotion-lstm.svg"
     },
     {
       "title": "FastAPI Customer Churn Prediction",
@@ -733,7 +736,8 @@
         "Artificial Intelligence and Machine Learning",
         "Python Development"
       ],
-      "repository": "https://github.com/didar-ali-deed/fastapi-based-churn-prediction"
+      "repository": "https://github.com/didar-ali-deed/fastapi-based-churn-prediction",
+      "image": "/projects/logos/fastapi-churn.svg"
     },
     {
       "title": "GeminiHub",
@@ -750,7 +754,8 @@
         "Artificial Intelligence and Machine Learning",
         "Python Development"
       ],
-      "repository": "https://github.com/didar-ali-deed/geminihub"
+      "repository": "https://github.com/didar-ali-deed/geminihub",
+      "image": "/projects/logos/geminihub.svg"
     },
     {
       "title": "OptiPix Image Processing",
@@ -766,7 +771,8 @@
       "disciplines": [
         "Python Development"
       ],
-      "repository": "https://github.com/didar-ali-deed/optipix"
+      "repository": "https://github.com/didar-ali-deed/optipix",
+      "image": "/projects/logos/optipix.svg"
     },
     {
       "title": "Pakistan NGO Impact Analysis",
@@ -783,7 +789,8 @@
         "Data Engineering",
         "Python Development"
       ],
-      "repository": "https://github.com/didar-ali-deed/pakistan-ngo-impact-analysis"
+      "repository": "https://github.com/didar-ali-deed/pakistan-ngo-impact-analysis",
+      "image": "/projects/logos/ngo-impact.svg"
     },
     {
       "title": "IMDb Sentiment Analysis with BERT",
@@ -801,7 +808,8 @@
         "Artificial Intelligence and Machine Learning",
         "Python Development"
       ],
-      "repository": "https://github.com/didar-ali-deed/sentiment-analysis-bert-fastapi-imdb"
+      "repository": "https://github.com/didar-ali-deed/sentiment-analysis-bert-fastapi-imdb",
+      "image": "/projects/logos/imdb-bert.svg"
     },
     {
       "title": "Virtual File System Emulator",
@@ -814,7 +822,8 @@
         "Operating Systems"
       ],
       "disciplines": [],
-      "repository": "https://github.com/didar-ali-deed/virtual-file-system"
+      "repository": "https://github.com/didar-ali-deed/virtual-file-system",
+      "image": "/projects/logos/virtual-fs.svg"
     }
   ],
   "skillGroups": [
@@ -956,15 +965,45 @@
     "description": "Published research exploring transformer-based speech representation learning for speech emotion recognition. The study leverages Wav2Vec2 to extract contextual audio features and classify emotional patterns in human speech, achieving 79% accuracy."
   },
   "navItems": [
-    {"label": "About", "href": "#about"},
-    {"label": "Expertise", "href": "#expertise"},
-    {"label": "Experience", "href": "#experience"},
-    {"label": "Projects", "href": "#projects"},
-    {"label": "Education", "href": "#education"},
-    {"label": "Certifications", "href": "#certifications"},
-    {"label": "Skills", "href": "#skills"},
-    {"label": "Research", "href": "#research"},
-    {"label": "Demo", "href": "#demo"},
-    {"label": "Contact", "href": "#contact"}
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Expertise",
+      "href": "#expertise"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "Projects",
+      "href": "#projects"
+    },
+    {
+      "label": "Education",
+      "href": "#education"
+    },
+    {
+      "label": "Certifications",
+      "href": "#certifications"
+    },
+    {
+      "label": "Skills",
+      "href": "#skills"
+    },
+    {
+      "label": "Research",
+      "href": "#research"
+    },
+    {
+      "label": "Demo",
+      "href": "#demo"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
   ]
 }
