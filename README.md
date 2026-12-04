@@ -11,7 +11,7 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 - **Server-rendered pages:** FastAPI routes and Jinja2 templates for the homepage, project index, and individual project pages.
 - **Structured portfolio content:** Projects, experience, education, skills, certifications, and profile details are maintained in `portfolio/content.json` and validated with Pydantic at application startup.
 - **Progressive project filtering:** Self-hosted HTMX 2.0.4 updates project results without a full-page reload; normal links remain available as a fallback.
-- **Appearance:** A centered single-column page flow with a two-column introduction, education/certification, and contact layouts that stack on mobile. Near-black and orange styling follows the visitor's light or dark system preference.
+- **Appearance:** A centered single-column page flow with a two-column introduction, education/certification, and contact layouts that stack on mobile. Near-black and orange styling uses a consistent dark theme.
 - **Interface design:** Near-black and charcoal surfaces, orange accents, Space Grotesk / Inter / JetBrains Mono font stacks, fine borders, restrained gradients, project previews, scroll reveals, and reduced-motion-aware transitions.
 - **Contact form:** Input validation, CSRF protection, an IP-based submission limit, and email delivery through Resend or SMTP.
 - **Browser-based sentiment demo:** A compact TinyBERT SST-2 model runs client-side through Transformers.js. Its ONNX weights are about 18 MB, downloaded only when the visitor first runs the demo; text stays in the browser.

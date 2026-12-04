@@ -277,7 +277,7 @@ def test_featured_portfolio_content_is_data_driven(client):
     assert len(all_items) == len(set(all_items))
 
 
-def test_color_scheme_follows_system_preference_and_ignores_old_theme_cookie(client):
+def test_black_theme_is_consistent_and_ignores_old_theme_cookie(client):
     from pathlib import Path
 
     client.cookies.set("theme", "light")
@@ -286,13 +286,13 @@ def test_color_scheme_follows_system_preference_and_ignores_old_theme_cookie(cli
     assert "/theme" not in page.text
     assert client.post("/theme", data={"theme": "light"}).status_code == 404
 
-    for filename in ("tokens.css", "global.css", "components.css"):
+    for filename in ("tokens.css", "global.css", "components.css", "redesign.css"):
         css = Path("portfolio/static/css", filename).read_text(encoding="utf-8")
         assert "prefers-color-scheme" not in css
         assert ":root.light" not in css
         assert "data-theme=\"light\"" not in css
-    redesign = Path("portfolio/static/css/redesign.css").read_text(encoding="utf-8")
-    assert "@media (prefers-color-scheme: light)" in redesign
+    tokens = Path("portfolio/static/css/tokens.css").read_text(encoding="utf-8")
+    assert "color-scheme: dark" in tokens
 
 
 def test_sentiment_runtime_is_self_hosted(client):
