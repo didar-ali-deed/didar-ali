@@ -376,3 +376,12 @@ input::placeholder, textarea::placeholder { color: #898989; }
   #about .about-copy { margin-bottom: 16px; }
   .expertise-grid, .skills-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.footer-content { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 28px; row-gap: 14px; }
+.footer-links { justify-content: flex-end; }
+.footer-copy { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .footer-content { grid-template-columns: minmax(0, 1fr); }
+  .footer-links { justify-content: flex-start; }
+  .footer-copy { grid-column: auto; }
+}
