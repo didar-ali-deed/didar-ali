@@ -385,3 +385,10 @@ input::placeholder, textarea::placeholder { color: #898989; }
   .footer-links { justify-content: flex-start; }
   .footer-copy { grid-column: auto; }
 }
+
+/* Keep research links together on wide screens and easy to tap on mobile. */
+.publication-copy { max-width: none; }
+.publication-actions { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 12px 18px; }
+@media (max-width: 700px) {
+  .publication-actions { align-items: flex-start; flex-direction: column; }
+}
