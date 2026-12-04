@@ -954,5 +954,17 @@
     "year": "2025",
     "url": "https://www.vfast.org/journals/index.php/VTSE/article/view/2174",
     "description": "Published research exploring transformer-based speech representation learning for speech emotion recognition. The study leverages Wav2Vec2 to extract contextual audio features and classify emotional patterns in human speech, achieving 79% accuracy."
-  }
+  },
+  "navItems": [
+    {"label": "About", "href": "#about"},
+    {"label": "Expertise", "href": "#expertise"},
+    {"label": "Experience", "href": "#experience"},
+    {"label": "Projects", "href": "#projects"},
+    {"label": "Education", "href": "#education"},
+    {"label": "Certifications", "href": "#certifications"},
+    {"label": "Skills", "href": "#skills"},
+    {"label": "Research", "href": "#research"},
+    {"label": "Demo", "href": "#demo"},
+    {"label": "Contact", "href": "#contact"}
+  ]
 }

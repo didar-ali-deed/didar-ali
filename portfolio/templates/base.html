@@ -109,7 +109,31 @@
 
 
 <body class="{% if request.url.path == '/' %}home-page{% endif %}">
+  {% set is_home = (request.url.path == "/") %}
+  {% set is_projects = request.url.path.startswith("/projects") %}
   <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="/#about" class="brand" aria-label="Didar Ali Home">
+        <span class="brand-monogram" aria-hidden="true">DA</span>
+        <span class="brand-stack">
+          <strong>Didar Ali</strong>
+          <small>Machine Learning · Python · Data Engineering</small>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">{% for item in nav_items %}<a class="nav-link"
+          href="{{ item.href if is_home else '/' ~ item.href }}"{% if is_projects and item.href == '#projects' %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+      <details class="mobile-nav">
+        <summary class="icon-button" aria-label="Toggle navigation menu">☰</summary>
+        <nav class="mobile-nav-panel" aria-label="Mobile navigation">{% for item in nav_items %}<a class="nav-link"
+            href="{{ item.href if is_home else '/' ~ item.href }}" {% if is_projects and item.href=='#projects' %}
+            aria-current="page" {% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+      </details>
+      <div class="header-actions"><a href="/#contact" class="header-cta">Let's talk <span
+            aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
   {% block body %}{% endblock %}
   <footer class="site-footer">
     <div class="container footer-content">

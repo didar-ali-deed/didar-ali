@@ -62,9 +62,10 @@ def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(c
     assert "<span>03</span> Projects" not in client.get("/projects").text
     assert 'class="container hero-container"' in response.text
     assert 'class="credentials-columns"' in response.text
-    assert 'class="site-header"' not in response.text
+    assert 'class="site-header"' in response.text
     assert 'aria-label="My impact in numbers"' not in response.text
     assert "My Impact in Numbers" not in response.text
+    assert 'href="#impact"' not in response.text
 
     css = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
     components = Path("portfolio/static/css/components.css").read_text(encoding="utf-8")
@@ -119,10 +120,12 @@ def test_project_detail_and_unknown_project(client):
     assert client.get("/projects/missing").status_code == 404
 
 
-def test_projects_page_keeps_footer_links_without_top_navigation(client):
+def test_projects_page_navigation_excludes_impact_and_keeps_footer_links(client):
     resp = client.get("/projects")
     assert resp.status_code == 200
-    assert 'class="site-header"' not in resp.text
+    assert 'class="site-header"' in resp.text
+    assert 'href="/#projects" aria-current="page"' in resp.text
+    assert 'href="/#impact"' not in resp.text
     assert 'class="site-footer"' in resp.text
     assert 'href="/projects"' in resp.text
 
