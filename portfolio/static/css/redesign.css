@@ -281,7 +281,7 @@ input::placeholder, textarea::placeholder { color: #898989; }
 .project-content { display: flex; flex-direction: column; align-items: flex-start; }
 .project-bottom { width: 100%; margin-top: auto; }
 .project-cover { aspect-ratio: 16 / 10; }
-.credentials-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.credentials-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 40px); align-items: start; }
 .credential-column { min-width: 0; scroll-margin-top: 90px; }
 .credentials-header { text-align: left; }
 .education-grid, .cert-grid { grid-template-columns: minmax(0, 1fr); }
@@ -297,7 +297,7 @@ input::placeholder, textarea::placeholder { color: #898989; }
 .cert-thumb { max-height: none; height: 100%; min-height: 100px; }
 .cert-thumb img { height: 100%; min-height: 100px; object-fit: cover; }
 .cert-copy { padding: 14px; }
-.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 64px); align-items: start; }
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 3.4vw, 40px); align-items: start; }
 .contact-grid > div { grid-column: 2; grid-row: 1; }
 .contact-grid > .contact-form { grid-column: 1; grid-row: 1; width: 100%; max-width: none; margin: 0; }
 .contact-grid .section-heading, .contact-grid .section-copy, .contact-grid > div > .secondary-text { text-align: left; }
@@ -305,9 +305,9 @@ input::placeholder, textarea::placeholder { color: #898989; }
 
 @media (max-width: 980px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .credentials-columns { gap: 24px; }
+  .credentials-columns { gap: clamp(24px, 3vw, 30px); }
   .cert-card { grid-template-columns: 92px minmax(0, 1fr); }
-  .contact-grid { gap: 24px; }
+  .contact-grid { gap: clamp(24px, 2.9vw, 30px); }
 }
 @media (max-width: 700px) {
   .hero-container, .credentials-columns, .contact-grid { grid-template-columns: minmax(0, 1fr); }
