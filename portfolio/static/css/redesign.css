@@ -191,10 +191,9 @@ input::placeholder, textarea::placeholder { color: var(--quiet); }
 .footer-brand-wrap { display: flex; align-items: center; gap: 10px; }
 .footer-brand { display: grid; line-height: 1.35; }
 .footer-brand strong { font-family: var(--heading-font); font-size: .9rem; }
-.footer-brand span, .footer-copy { color: var(--muted); font-size: .72rem; }
+.footer-brand span { color: var(--muted); font-size: .72rem; }
 .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .footer-links .text-link { font-size: .75rem; }
-.footer-copy { margin: 0; padding-top: 12px; border-top: 1px solid var(--border); }
 .project-detail-section .container { width: min(calc(100% - 48px), 1000px); }
 .case-study-hero { max-width: 850px; margin: 0 auto; padding: 45px 0 30px; }
 .case-study-title { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; }
@@ -349,11 +348,9 @@ input::placeholder, textarea::placeholder { color: var(--quiet); }
 
 .footer-content { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 28px; row-gap: 14px; }
 .footer-links { justify-content: flex-end; }
-.footer-copy { grid-column: 1 / -1; }
 @media (max-width: 760px) {
   .footer-content { grid-template-columns: minmax(0, 1fr); }
   .footer-links { justify-content: flex-start; }
-  .footer-copy { grid-column: auto; }
 }
 
 /* Keep research links together on wide screens and easy to tap on mobile. */
