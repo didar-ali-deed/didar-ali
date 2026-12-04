@@ -48,7 +48,8 @@ def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(c
         "Experience",
         "Projects",
         "Impact",
-        "Education & Learning",
+        "Education &amp; Certifications",
+        "Education",
         "Certifications",
         "Skills & Tools",
         "Published Research · 2025",
@@ -60,6 +61,8 @@ def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(c
     )
     assert 'class="section-heading">\n          <p class="eyebrow section-name">Contact</p>\n          <h2>Let\'s Work Together</h2>' in response.text
     assert "<span>03</span> Projects" not in client.get("/projects").text
+    assert 'class="container hero-container"' in response.text
+    assert 'class="credentials-columns"' in response.text
 
     css = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
     components = Path("portfolio/static/css/components.css").read_text(encoding="utf-8")
@@ -93,10 +96,14 @@ def test_project_detail_and_unknown_project(client):
         resp = client.get(f"/projects/{project.number}")
         assert resp.status_code == 200
         assert project.title in resp.text
+        if project.caseStudy:
+            for section_title in (
+                "Problem Being Addressed",
+                "Technical Approach",
+                "System Architecture",
+            ):
+                assert section_title in resp.text
         for section_title in (
-            "Problem Being Addressed",
-            "Technical Approach",
-            "System Architecture",
             "Implementation Details",
             "Technology Stack",
             "Results and Measurable Outcomes",
@@ -210,12 +217,12 @@ def test_featured_portfolio_content_is_data_driven(client):
     assert len(all_items) == len(set(all_items))
 
 
-def test_dark_theme_is_permanent_and_ignores_old_theme_cookie(client):
+def test_color_scheme_follows_system_preference_and_ignores_old_theme_cookie(client):
     from pathlib import Path
 
     client.cookies.set("theme", "light")
     page = client.get("/")
-    assert '<html lang="en" class="dark" data-theme="dark">' in page.text
+    assert '<html lang="en">' in page.text
     assert "/theme" not in page.text
     assert client.post("/theme", data={"theme": "light"}).status_code == 404
 
@@ -224,6 +231,8 @@ def test_dark_theme_is_permanent_and_ignores_old_theme_cookie(client):
         assert "prefers-color-scheme" not in css
         assert ":root.light" not in css
         assert "data-theme=\"light\"" not in css
+    redesign = Path("portfolio/static/css/redesign.css").read_text(encoding="utf-8")
+    assert "@media (prefers-color-scheme: light)" in redesign
 
 
 def test_sentiment_runtime_is_self_hosted(client):
@@ -258,13 +267,14 @@ def test_project_grid_css_uses_maximum_three_columns_without_legacy_overrides():
 
     global_css = Path("portfolio/static/css/global.css").read_text(encoding="utf-8")
     components_css = Path("portfolio/static/css/components.css").read_text(encoding="utf-8")
-    combined = global_css + "\n" + components_css
+    redesign_css = Path("portfolio/static/css/redesign.css").read_text(encoding="utf-8")
+    combined = global_css + "\n" + components_css + "\n" + redesign_css
 
     assert "#projects .project-grid" not in combined
     assert "repeat(5," not in combined
     assert "repeat(4," not in combined
     assert "nth-child(4n" not in combined
     assert "nth-child(3n" not in combined
-    assert "repeat(3, minmax(0, 1fr))" in global_css
-    assert "repeat(2, minmax(0, 1fr))" in global_css
+    assert "repeat(3, minmax(0, 1fr))" in redesign_css
+    assert "repeat(2, minmax(0, 1fr))" in redesign_css
     assert "summary" in global_css and ":focus-visible" in global_css

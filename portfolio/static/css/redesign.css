@@ -266,3 +266,82 @@ input::placeholder, textarea::placeholder { color: #757575; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Requested section layouts. These rules follow the original redesign layer. */
+.hero-section { text-align: left; }
+.hero-container { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); align-items: center; gap: clamp(36px, 7vw, 90px); }
+.hero-copy { width: 100%; max-width: 680px; margin: 0; }
+.hero-title { max-width: 700px; }
+.hero-identification, .hero-summary { margin-left: 0; margin-right: 0; }
+.hero-actions, .hero-social { justify-content: flex-start; }
+.portrait-card { width: min(100%, 400px); height: clamp(330px, 42vw, 470px); margin: 0 auto; border-radius: 22px; }
+.experience-card { grid-template-columns: minmax(0, 1fr); }
+.project-grid { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.project-card { grid-template-rows: auto 1fr; }
+.project-content { display: flex; flex-direction: column; align-items: flex-start; }
+.project-bottom { width: 100%; margin-top: auto; }
+.project-cover { aspect-ratio: 16 / 10; }
+.credentials-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.credential-column { min-width: 0; scroll-margin-top: 90px; }
+.credentials-header { text-align: left; }
+.education-grid, .cert-grid { grid-template-columns: minmax(0, 1fr); }
+.education-grid { position: relative; gap: 0; padding-left: 24px; }
+.education-grid::before { position: absolute; top: 18px; bottom: 18px; left: 7px; width: 1px; background: linear-gradient(var(--accent), var(--border)); content: ""; }
+.education-card { position: relative; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; padding: 20px 4px 20px 14px; }
+.education-card::before { position: absolute; top: 28px; left: -21px; width: 9px; height: 9px; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); content: ""; }
+.education-card:hover { transform: none; border-color: var(--border); background: transparent; }
+.education-card h4 { margin: 3px 0 7px; font-family: var(--heading-font); font-size: 1.05rem; }
+.education-qualification { font-size: .78rem !important; }
+.education-card .skill-icon { display: none; }
+.cert-card { grid-template-columns: 118px minmax(0, 1fr); align-items: center; }
+.cert-thumb { max-height: none; height: 100%; min-height: 100px; }
+.cert-thumb img { height: 100%; min-height: 100px; object-fit: cover; }
+.cert-copy { padding: 14px; }
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 64px); align-items: start; }
+.contact-grid > div { grid-column: 2; grid-row: 1; }
+.contact-grid > .contact-form { grid-column: 1; grid-row: 1; width: 100%; max-width: none; margin: 0; }
+.contact-grid .section-heading, .contact-grid .section-copy, .contact-grid > div > .secondary-text { text-align: left; }
+.social-links { grid-template-columns: minmax(0, 1fr); max-width: none; margin-inline: 0; }
+
+@media (max-width: 980px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .credentials-columns { gap: 24px; }
+  .cert-card { grid-template-columns: 92px minmax(0, 1fr); }
+  .contact-grid { gap: 24px; }
+}
+@media (max-width: 700px) {
+  .hero-container, .credentials-columns, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { text-align: center; }
+  .hero-identification, .hero-summary { margin-inline: auto; }
+  .hero-actions, .hero-social { justify-content: center; }
+  .portrait-card { width: min(78vw, 340px); height: min(92vw, 390px); margin-top: 30px; }
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-grid > div, .contact-grid > .contact-form { grid-column: auto; grid-row: auto; }
+  .contact-grid > .contact-form { order: 0; }
+  .contact-grid > div { order: 1; }
+  .credentials-header { text-align: left; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root { color-scheme: light; --bg: #f5f4f2; --surface: #ffffff; --surface-raised: #f0eeeb; --surface-soft: #e9e6e2; --text: #1d1b19; --muted: #5e5a56; --quiet: #716d68; --accent: #bd4c08; --accent-strong: #a94205; --accent-contrast: #fffaf6; --accent-wash: rgb(189 76 8 / 8%); --border: #dedad5; --border-strong: rgb(189 76 8 / 32%); --shadow: 0 18px 54px rgb(40 30 20 / 10%); }
+  body::before { background: radial-gradient(ellipse at 50% -18%, rgb(255 138 69 / 13%), transparent 45%), linear-gradient(180deg, #faf9f7, #f5f4f2 52%, #f8f7f5); }
+  .site-header { background: rgb(250 249 247 / 92%); }
+  .desktop-nav .nav-link, .mobile-nav-panel .nav-link, .project-link, .project-filter, .social-button, .experience-points li { color: var(--muted); }
+  .mobile-nav-panel, .project-card, .expertise-card, .skill-card, .education-card, .cert-card, .experience-card, .contact-form, .value-row-card, .demo-main, .demo-result-card, .demo-prompt-btn, .publication-panel, .compact-disclosure, .case-study-card, .case-study-results, .case-study-actions-panel, .architecture-step { background: var(--surface); }
+  .expertise-card, .skill-card, .education-card, .cert-card, .project-card { background: linear-gradient(120deg, #fff, #f7f5f2); }
+  .expertise-card:hover, .skill-card:hover, .education-card:hover, .project-card:hover, .cert-card:hover { background: #fffaf6; }
+  .value-row-card, .impact-strip-band, .publication-panel { background: linear-gradient(120deg, #fffaf6, #fff 65%); }
+  .impact-strip-band { background: linear-gradient(135deg, #fff8f2, #fff); }
+  .demo-main, .demo-result-card, .compact-disclosure { background: #fff; }
+  .contact-form { background: linear-gradient(145deg, #fff, #f7f5f2); }
+  .social-button, .button-secondary, .demo-prompt-btn, input, textarea { background: #fff; color: var(--text); }
+  .button-secondary { border-color: var(--border); }
+  input, textarea { border-color: var(--border); }
+  .hero-kicker { color: var(--text); }
+  .hero-identification, .experience-points li, .project-impact, .project-link, .social-button, .contact-form label, .tag { color: var(--text); }
+  .tag { border-color: var(--border); background: #f7f5f2; }
+  .section-tint { background: linear-gradient(110deg, rgb(20 20 20 / 1%), transparent 40%, rgb(189 76 8 / 2%)); }
+  .cert-thumb { background: #f0eeeb; }
+  .demo-badge { border-color: var(--border); background: rgb(255 255 255 / 94%); }
+  .site-footer { background: #eeece9; }
+}

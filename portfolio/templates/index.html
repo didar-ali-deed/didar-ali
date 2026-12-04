@@ -195,32 +195,36 @@ endblock %}
     </div>
   </section>
 
-  <section id="education" class="section-wrap section-tint">
+  <section id="education-certifications" class="section-wrap section-tint">
     <div class="container">
       <div class="section-intro">
         <div class="section-heading">
-          <p class="eyebrow section-name">Education & Learning</p>
+          <p class="eyebrow section-name">Education &amp; Certifications</p>
           <h2>An Engineering Foundation</h2>
         </div>
         <p class="section-copy">My Computer Systems Engineering degree grounds my work in software and intelligent
           systems.
           I continue building applied skills in analytics, cybersecurity, and Python.</p>
       </div>
-      <div class="education-grid">{% for item in education %}<article class="education-card"><span class="skill-icon"
-            aria-hidden="true">⌂</span>
-          <h3>{{ item.degree }}</h3>
-          <p>{{ item.school }}</p>
-          <p class="secondary-text">{{ item.period }}</p><span class="tag">{{ item.result }}</span>{% if item.board %}<p
-            class="secondary-text">{{ item.board }}</p>{% endif %}
-        </article>{% endfor %}</div>
-    </div>
-  </section>
-
-  <section id="certifications" class="section-wrap certifications-section">
-    <div class="container credentials">
+      <div class="credentials-columns">
+        <section id="education" class="credential-column education-column" aria-labelledby="education-heading">
+          <div class="credentials-header">
+            <p class="eyebrow section-name">Education</p>
+            <h3 class="credentials-title" id="education-heading">Academic Background</h3>
+          </div>
+          <div class="education-grid">{% for item in education %}<article class="education-card"><span class="skill-icon"
+                aria-hidden="true">⌂</span>
+              <h4>{% if loop.index == 1 %}Bachelor's Degree{% elif loop.index == 2 %}Intermediate{% else %}Matric{% endif %}</h4>
+              <p class="education-qualification">{{ item.degree }}</p>
+              <p>{{ item.school }}</p>
+              <p class="secondary-text">{{ item.period }}</p><span class="tag">{{ item.result }}</span>{% if item.board %}<p
+                class="secondary-text">{{ item.board }}</p>{% endif %}
+            </article>{% endfor %}</div>
+        </section>
+        <section id="certifications" class="credential-column certifications-column" aria-labelledby="certifications-heading">
         <div class="credentials-header">
           <p class="eyebrow section-name">Certifications</p>
-          <h3 class="credentials-title">Professional Certifications</h3>
+          <h3 class="credentials-title" id="certifications-heading">Professional Certifications</h3>
           <span class="secondary-text">{{ certifications|length }} verified credentials</span>
         </div>
         <div class="cert-grid">{% for cert in certifications %}<article class="cert-card"><a class="cert-thumb"
@@ -232,6 +236,8 @@ endblock %}
               <p>{{ cert.date }}</p>
             </div>
           </article>{% endfor %}</div>
+        </section>
+      </div>
     </div>
   </section>
 
