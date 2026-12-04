@@ -345,3 +345,23 @@ input::placeholder, textarea::placeholder { color: #757575; }
   .demo-badge { border-color: var(--border); background: rgb(255 255 255 / 94%); }
   .site-footer { background: #eeece9; }
 }
+
+/* Multi-column layouts requested for About, Expertise, and Tools. */
+#about .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 5vw, 64px); align-items: start; }
+#about .section-intro { grid-column: 1 / -1; }
+#about .section-intro .section-heading { text-align: left; }
+#about .about-copy { max-width: none; margin: 0; }
+#about .about-ref-right { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 0; }
+.expertise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 980px) {
+  .expertise-grid, .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  #about .container { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  #about .section-intro { grid-column: auto; }
+  #about .section-intro .section-heading { text-align: center; }
+  #about .about-copy { margin-bottom: 16px; }
+  .expertise-grid, .skills-grid { grid-template-columns: minmax(0, 1fr); }
+}
