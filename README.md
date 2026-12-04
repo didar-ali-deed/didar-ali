@@ -17,7 +17,7 @@ A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. I
 - **Browser-based sentiment demo:** A compact TinyBERT SST-2 model runs client-side through Transformers.js. Its ONNX weights are about 18 MB, downloaded only when the visitor first runs the demo; text stays in the browser.
 - **Security defaults:** Production requires an HTTPS `SITE_URL`; POST forms validate a CSRF token; responses include CSP and standard security headers.
 - **Optional server-side inference endpoint:** `POST /api/demo/sentiment`, enabled when the optional ML dependencies are installed.
-- **Search and discovery:** XML sitemap, RSS feed, robots.txt, canonical URLs, Open Graph metadata, and JSON-LD structured data.
+- **Search and discovery:** XML sitemap, robots.txt, canonical URLs, Open Graph metadata, and JSON-LD structured data.
 
 ## Tech stack
 
@@ -133,7 +133,6 @@ Do not commit `.env`, API keys, SMTP credentials, or other secrets. The browser-
 | `/api/demo/sentiment` | POST | Optional server-side sentiment inference |
 | `/sitemap.xml` | GET | XML sitemap |
 | `/robots.txt` | GET | Crawler directives and sitemap location |
-| `/feed.xml` | GET | RSS feed |
 
 Example:
 

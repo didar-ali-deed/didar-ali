@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}{{ project.title }} | Didar Ali Engineer{% endblock %}
-{% block meta_description %}{{ project.description }}{% endblock %}
+{% block title %}{{ project.title }} | Didar Ali{% endblock %}
+{% block meta_description %}{{ project.metaDescription or project.description }}{% endblock %}
 {% block og_image %}{% if project.fullImage or project.image %}{{ site_url }}{{ (project.fullImage or project.image)|asset }}{% else %}{{ site_url }}{{ url_for('static', path='assets/og-image.jpg') }}{% endif %}{% endblock %}
 {% block og_image_width %}{{ project.fullImageWidth or 960 }}{% endblock %}
 {% block og_image_height %}{{ project.fullImageHeight or 540 }}{% endblock %}

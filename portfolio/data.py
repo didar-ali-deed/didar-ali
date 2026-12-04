@@ -91,6 +91,7 @@ class Project(ContentModel):
     title: str = Field(..., description="Project headline title")
     type: str = Field(..., description="Engineering domain category")
     description: str = Field(..., description="Project summary description")
+    metaDescription: Optional[str] = Field(default=None, description="Concise search and social description")
     image: Optional[str] = Field(default=None, description="Relative static path to project card image")
     fullImage: Optional[str] = Field(default=None, description="Relative static path to detail preview image")
     fullImageWidth: Optional[int] = Field(default=None, description="Width of the full image in pixels")

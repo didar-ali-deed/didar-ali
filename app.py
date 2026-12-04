@@ -17,7 +17,7 @@ from portfolio.data import (
     get_project_by_identifier, nav_items, profile, publication, projects, skill_groups,
 )
 from portfolio.services.contact import send_contact_message
-from portfolio.services.feeds import rss_xml, sitemap_xml
+from portfolio.services.feeds import sitemap_xml
 from portfolio.services.ml_demo import predict_sentiment
 from portfolio.security import enforce_rate_limit, new_csrf_token, require_csrf
 from portfolio.settings import settings
@@ -46,7 +46,7 @@ async def security_headers(request: Request, call_next):
     if request.method == "GET" and not (
         page_path.startswith("/static/")
         or page_path in {
-            "/api/projects", "/robots.txt", "/sitemap.xml", "/feed.xml",
+            "/api/projects", "/robots.txt", "/sitemap.xml",
             "/googlef2d797e53aa5a1b2.html",
         }
     ):
@@ -151,6 +151,8 @@ def project_detail(request: Request, number: str):
     project = get_project_by_identifier(number)
     if project is None:
         return templates.TemplateResponse(request, "404.html", page_context(request), status_code=404)
+    if number != project.number:
+        return RedirectResponse(f"/projects/{project.number}", status_code=301)
     # Find previous and next projects based on dynamic order
     current_idx = projects.index(project)
     prev_project = projects[current_idx - 1] if current_idx > 0 else None
@@ -232,11 +234,6 @@ def sentiment_demo(request: Request, text: str = Form(...)):
 @app.get("/sitemap.xml", include_in_schema=False)
 def sitemap():
     return Response(sitemap_xml(), media_type="application/xml", headers={"Cache-Control": "public, max-age=3600"})
-
-
-@app.get("/feed.xml")
-def feed():
-    return Response(rss_xml(), media_type="application/rss+xml")
 
 
 @app.get("/robots.txt", response_class=Response, include_in_schema=False)

@@ -1,3 +1,4 @@
+import json
 import re
 
 from portfolio.data import profile, projects, skill_groups
@@ -7,7 +8,7 @@ def test_home_renders_portfolio_and_assets(client):
     response = client.get("/")
     assert response.status_code == 200
     assert "Didar Ali" in response.text
-    assert "<title>Didar Ali — Artificial Intelligence and Machine Learning Engineer, Data Engineer, Python Developer, and Data Analyst</title>" in response.text
+    assert "<title>Didar Ali | Machine Learning Engineer &amp; Python Developer</title>" in response.text
     assert "Selected Work" in response.text
     assert "/static/assets/profile/portrait.webp" in response.text
 
@@ -118,6 +119,61 @@ def test_project_detail_and_unknown_project(client):
             assert asset_path in resp.text
             assert client.get(asset_path).status_code == 200
     assert client.get("/projects/missing").status_code == 404
+
+
+def test_project_slug_redirects_to_canonical_number(client):
+    response = client.get("/projects/ai-health-super-app", follow_redirects=False)
+    assert response.status_code == 301
+    assert response.headers["location"] == "/projects/06"
+
+
+def test_indexable_pages_have_unique_metadata_and_valid_json_ld(client):
+    from portfolio.settings import settings
+
+    paths = ["/", "/projects", *(f"/projects/{project.number}" for project in projects)]
+    titles = []
+    descriptions = []
+    for path in paths:
+        response = client.get(path)
+        assert response.status_code == 200
+        html = response.text
+        title = re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip()
+        description = re.search(r'<meta name="description" content="(.*?)">', html, re.S).group(1).strip()
+        canonical = re.search(r'<link rel="canonical" href="(.*?)">', html).group(1)
+        robots = re.search(r'<meta name="robots" content="(.*?)">', html).group(1)
+        canonical_url = settings.site_url.rstrip("/") + path
+
+        assert canonical == canonical_url
+        assert f'<meta property="og:url" content="{canonical_url}">' in html
+        assert 'name="twitter:image:alt"' in html
+        assert "noindex" not in robots
+        assert len(re.findall(r"<h1\b", html)) == 1
+        assert len(description) <= 160
+        titles.append(title)
+        descriptions.append(description)
+
+        blocks = re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', html, re.S)
+        assert blocks
+        for block in blocks:
+            json.loads(block)
+
+    assert len(titles) == len(set(titles))
+    assert len(descriptions) == len(set(descriptions))
+
+
+def test_published_research_metadata_includes_verified_authors_and_doi(client):
+    page = client.get("/")
+    blocks = re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', page.text, re.S)
+    documents = [json.loads(block) for block in blocks]
+    profile_page = next(document for document in documents if document.get("@type") == "ProfilePage")
+    article = profile_page["hasPart"]
+
+    assert article["datePublished"] == "2025-09-27"
+    assert article["sameAs"] == "https://doi.org/10.21015/vtse.v13i3.2174"
+    assert "Muhammad Shahab" in page.text
+    assert "Yasir Saleem Afridi" in page.text
+    assert "Rehmat Ullah" in page.text
+    assert len(article["author"]) == 4
 
 
 def test_projects_page_navigation_excludes_impact_and_keeps_footer_links(client):

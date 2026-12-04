@@ -1,8 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Didar Ali — Artificial Intelligence and Machine Learning Engineer, Data Engineer, Python Developer, and Data Analyst{% endblock %}
-{% block meta_description %}Didar Ali builds practical software and data solutions across Artificial Intelligence and
-Machine Learning, data engineering, Python development, and data analytics, with published speech emotion research.{%
-endblock %}
+{% block title %}Didar Ali | Machine Learning Engineer &amp; Python Developer{% endblock %}
+{% block meta_description %}Didar Ali is a Machine Learning Engineer, Python Developer, and Data Engineer building practical software, pipelines, analytics, and published speech research.{% endblock %}
 {% block structured_data %}
 <script type="application/ld+json">
 {
@@ -15,9 +13,13 @@ endblock %}
     "@type": "ScholarlyArticle",
     "headline": {{ publication.title|tojson }},
     "description": {{ publication.description|tojson }},
-    "datePublished": {{ publication.year|tojson }},
+    "datePublished": {{ publication.datePublished|tojson }},
     "url": {{ publication.url|tojson }},
-    "author": { "@id": {{ (site_url ~ "/#person")|tojson }} },
+    "sameAs": {{ publication.doiUrl|tojson }},
+    "author": [
+      { "@id": {{ (site_url ~ "/#person")|tojson }} }{% for author in publication.coauthors %},
+      { "@type": "Person", "name": {{ author|tojson }} }{% endfor %}
+    ],
     "publisher": {
       "@type": "Organization",
       "name": {{ publication.publisher|tojson }}
@@ -262,6 +264,7 @@ endblock %}
           <h3>{{ publication.title }}</h3>
           <p>{{ publication.description }}</p>
           <p class="secondary-text">{{ publication.publisher }}</p>
+          <p class="secondary-text">With {{ publication.coauthors|join(", ") }}</p>
         </div>
         <div class="publication-actions">
           <a href="{{ publication.url }}" target="_blank" rel="noreferrer" class="button button-secondary">Read

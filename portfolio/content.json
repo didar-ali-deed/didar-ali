@@ -124,6 +124,7 @@
     {
       "number": "02",
       "title": "NovaCart E-Commerce Analytics",
+      "metaDescription": "A synthetic e-commerce case study using Python, 25 SQLite queries, and a four-page Power BI report on sales, profit, customers, returns, and operations.",
       "caseStudy": {
         "problem": "Disconnected e-commerce exports across orders, customers, products, payments, marketing, and returns obscure true profitability and category-level return drivers.",
         "approach": "Audited and reconciled six raw CSV tables with Pandas, loaded them into a relational SQLite store for structured querying, and built a four-page Power BI model using Power Query and DAX.",
@@ -191,6 +192,7 @@
     {
       "number": "09",
       "title": "UCI Retail Observatory",
+      "metaDescription": "A 25-stage Python and SQL retail pipeline with data validation, business analysis, next-day sales forecasting, and a three-page Power BI report.",
       "caseStudy": {
         "problem": "Historical retail logs contain cancellations, missing identifiers, and duplicate rows, while naive feature engineering introduces look-ahead leakage that invalidates demand forecasts.",
         "approach": "Constructed a 25-stage modular Python and SQL pipeline with strict quarantine reconciliation, pairing 22 business SQL queries and a three-page Power BI dashboard with chronological holdout and expanding-window cross-validation.",
@@ -336,6 +338,7 @@
     {
       "number": "05",
       "title": "Speech Emotion Recognition",
+      "metaDescription": "Train and evaluate a Wav2Vec2 speech emotion model on RAVDESS and TESS, with noise-robust testing and deployable inference.",
       "caseStudy": {
         "problem": "Acoustic emotion classifiers often overfit clean studio recordings and lose accuracy across speakers or realistic ambient noise.",
         "approach": "Developed an audio preprocessing and fine-tuning pipeline built on self-supervised Wav2Vec2 embeddings over merged RAVDESS and TESS corpora, incorporating 16 kHz normalization and Gaussian noise augmentation.",
@@ -404,6 +407,7 @@
     {
       "number": "06",
       "title": "Artificial Intelligence Health Super App",
+      "metaDescription": "An educational health screening demo with machine-learning workflows for tabular data, voice features, and chest X-rays. Not for clinical diagnosis.",
       "caseStudy": {
         "problem": "Multi-modal health screening demos commonly scatter tabular, voice, and medical-imaging models across standalone notebooks without unified authentication or history logging.",
         "approach": "Unified three independent machine learning pathways—XGBoost for tabular diabetes inputs, a Deep Neural Network on Librosa voice features for Parkinson's screening, and a TensorFlow/Keras CNN for chest X-rays—inside a single Streamlit and FastAPI application backed by SQLite.",
@@ -476,6 +480,7 @@
     {
       "number": "07",
       "title": "Sentiment Analysis Lab",
+      "metaDescription": "Compare BERT sentiment models through FastAPI and React, ONNX Runtime, and a lightweight web app for single-text and batch analysis.",
       "caseStudy": {
         "problem": "Transformer sentiment services often force a tradeoff between full-scale benchmark accuracy and lightweight web deployment when shipping heavy ~700 MB PyTorch dependencies.",
         "approach": "Built both a fine-tuned bert-base-uncased model served via FastAPI and React and a lightweight DistilBERT SST-2 inference path compiled onto ONNX Runtime behind a Flask REST API supporting single-text and batch analysis.",
@@ -539,6 +544,7 @@
     {
       "number": "08",
       "title": "CFPB Complaint Intelligence",
+      "metaDescription": "A reproducible Python and SQLite pipeline for CFPB complaints, with data quality reports, relational analysis, Power BI-ready views, and timeliness modeling.",
       "caseStudy": {
         "problem": "Real federal consumer complaint exports contain high-cardinality text, duplicates, and quality anomalies that complicate memory-safe ETL and analytical SQL modeling.",
         "approach": "Engineered a streaming Python and SQLite ETL pipeline with chunked profiling and disk-backed deduplication, producing a normalized star schema, Power BI-ready exports, Seaborn diagnostics, and time-aware timeliness classification.",
@@ -610,6 +616,7 @@
     {
       "number": "10",
       "title": "Maternal Disease Risk Prediction",
+      "metaDescription": "An educational FastAPI demo that estimates maternal health risk from clinical inputs. For research and learning, not clinical diagnosis.",
       "caseStudy": {
         "problem": "Tabular clinical risk classifiers often stay trapped in exploratory scripts instead of being exposed through a validated web service for real-time evaluation.",
         "approach": "Packaged a Scikit-learn and Pandas preprocessing and classification pipeline into a serialized artifact served via a FastAPI endpoint and responsive HTML form deployed on Render.",
@@ -685,6 +692,7 @@
     },
     {
       "title": "Customer Churn Prediction",
+      "metaDescription": "Review telecom churn with Python, covering data quality, leakage prevention, class imbalance, cost-based decisions, and SHAP explanations.",
       "type": "Machine Learning · Data Science",
       "description": "A local Python project covering data quality, leakage prevention, imbalanced classification, feature engineering, cost-based decisions, and SHAP explainability for telecom churn review.",
       "impact": "Nine executed Jupyter notebooks explain the project workflow.",
@@ -958,9 +966,16 @@
     }
   ],
   "publication": {
-    "title": "Vocal Sentiments: Transformer-Based Speech Emotion Recognition",
+    "title": "Vocal Sentiments: Transformer Based Speech Emotion Recognition",
     "publisher": "VFAST Transactions on Software Engineering",
     "year": "2025",
+    "datePublished": "2025-09-27",
+    "doiUrl": "https://doi.org/10.21015/vtse.v13i3.2174",
+    "coauthors": [
+      "Muhammad Shahab",
+      "Yasir Saleem Afridi",
+      "Rehmat Ullah"
+    ],
     "url": "https://www.vfast.org/journals/index.php/VTSE/article/view/2174",
     "description": "Published research exploring transformer-based speech representation learning for speech emotion recognition. The study leverages Wav2Vec2 to extract contextual audio features and classify emotional patterns in human speech, achieving 79% accuracy."
   },

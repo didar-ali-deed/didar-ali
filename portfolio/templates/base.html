@@ -9,13 +9,11 @@
   <!-- SEO -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Didar Ali">
-  <meta name="description"
-    content="{% block meta_description %}Portfolio of Didar Ali: Artificial Intelligence and Machine Learning Engineer, Data Engineer, Python Developer, and Data Analyst from Pakistan. Explore software, data pipelines, analytics, and applications.{% endblock %}">
+  <meta name="description" content="{% block meta_description %}Didar Ali is a Machine Learning Engineer, Python Developer, and Data Engineer building practical software, data pipelines, and analytics tools.{% endblock %}">
 
-  <title>{% block title %}Didar Ali — Artificial Intelligence and Machine Learning Engineer, Data Engineer, Python Developer, and Data Analyst{% endblock %}</title>
+  <title>{% block title %}Didar Ali | Machine Learning Engineer &amp; Python Developer{% endblock %}</title>
 
   <link rel="canonical" href="{{ site_url }}{{ request.url.path }}">
-  <link rel="alternate" type="application/rss+xml" title="Didar Ali — Projects" href="{{ site_url }}/feed.xml">
 
   <!-- Website identity -->
   <meta property="og:type" content="website">
@@ -34,6 +32,7 @@
   <meta name="twitter:title" content="{{ self.title()|striptags }}">
   <meta name="twitter:description" content="{{ self.meta_description()|striptags }}">
   <meta name="twitter:image" content="{{ self.og_image()|striptags }}">
+  <meta name="twitter:image:alt" content="{{ self.og_image_alt()|striptags }}">
 
   <!-- Favicon -->
   <link rel="icon" href="{{ static_url('assets/favicon-48.png') }}" type="image/png" sizes="48x48">
@@ -150,7 +149,6 @@
             aria-hidden="true">↗</span></a>
         <a class="text-link" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn <span
             aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/feed.xml">RSS Feed</a>
       </nav>
       <p class="footer-copy">© {{ now_year }} Didar Ali · Computer Systems Engineer</p>
     </div>
