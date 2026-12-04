@@ -11,11 +11,12 @@
   --accent-strong: #ff8a45;
   --accent-contrast: #160900;
   --accent-wash: rgb(255 107 26 / 9%);
-  --border: rgb(255 255 255 / 9%);
+  --border: #282828;
   --border-strong: rgb(255 107 26 / 30%);
   --success: #8bd5a7;
-  --font: "Space Grotesk", Inter, "Segoe UI", Arial, sans-serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font: Inter, "Segoe UI", Arial, sans-serif;
+  --heading-font: "Space Grotesk", Inter, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --container: 1160px;
   --radius: 16px;
   --radius-sm: 10px;

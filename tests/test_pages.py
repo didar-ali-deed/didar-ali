@@ -43,10 +43,15 @@ def test_home_section_headings_have_no_numbers_and_contact_uses_shared_heading(c
     labels = re.findall(r'<p class="eyebrow section-name">([^<]+)</p>', response.text)
 
     assert labels == [
+        "About Me",
+        "Areas of Expertise",
         "Experience",
         "Projects",
+        "Impact",
         "Education & Learning",
+        "Certifications",
         "Skills & Tools",
+        "Published Research · 2025",
         "Interactive Demo",
         "Contact",
     ]

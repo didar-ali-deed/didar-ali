@@ -828,12 +828,28 @@
       "href": "#about"
     },
     {
+      "label": "Expertise",
+      "href": "#expertise"
+    },
+    {
       "label": "Experience",
       "href": "#experience"
     },
     {
       "label": "Projects",
       "href": "#projects"
+    },
+    {
+      "label": "Impact",
+      "href": "#impact"
+    },
+    {
+      "label": "Education",
+      "href": "#education"
+    },
+    {
+      "label": "Certifications",
+      "href": "#certifications"
     },
     {
       "label": "Skills",
@@ -846,10 +862,6 @@
     {
       "label": "Demo",
       "href": "#demo"
-    },
-    {
-      "label": "Education",
-      "href": "#education"
     },
     {
       "label": "Contact",

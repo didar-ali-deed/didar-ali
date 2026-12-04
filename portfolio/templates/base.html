@@ -111,14 +111,14 @@
 <body class="{% if request.url.path == '/' %}home-page{% endif %}">
   {% set is_home = (request.url.path == "/") %}
   {% set is_projects = request.url.path.startswith("/projects") %}
-  <a class="skip-link" href="{{ '#portfolio-content' if request.url.path == '/' else '#main-content' }}">Skip to content</a>
-  {% if request.url.path != '/' %}<header class="site-header">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
     <div class="container header-content">
       <a href="/#about" class="brand" aria-label="Didar Ali Home">
         <span class="brand-monogram" aria-hidden="true">DA</span>
         <span class="brand-stack">
           <strong>Didar Ali</strong>
-          <small>AI, Data &amp; Python Engineer</small>
+          <small>Machine Learning · Python · Data Engineering</small>
         </span>
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">{% for item in nav_items %}<a class="nav-link"
@@ -133,7 +133,7 @@
             aria-hidden="true">↗</span></a>
       </div>
     </div>
-  </header>{% endif %}
+  </header>
   {% block body %}{% endblock %}
   <footer class="site-footer">
     <div class="container footer-content">
