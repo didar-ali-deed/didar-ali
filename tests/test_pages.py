@@ -14,7 +14,7 @@ def test_home_renders_portfolio_and_assets(client):
 
 def test_profile_uses_broad_role_and_full_terms_in_headings(client):
     response = client.get("/")
-    assert "Artificial Intelligence and Machine Learning Engineer · Data Engineer · Python Developer · Data Analyst" in response.text
+    assert "Artificial Intelligence and Machine Learning Engineer, Data Engineer, Python Developer, Data Analyst" in response.text
     assert '"jobTitle": "Artificial Intelligence and Machine Learning Engineer, Data Engineer, Python Developer, and Data Analyst"' in response.text
     headings = re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", response.text, flags=re.S)
     visible = " ".join(re.sub(r"<[^>]+>", " ", heading) for heading in headings)
@@ -29,7 +29,7 @@ def test_home_security_policy_and_htmx_config_support_self_hosted_styles(client)
     assert "style-src 'self';" in csp
     assert "font-src 'self' data:;" in csp
     assert "https://cdn.jsdelivr.net" not in csp
-    assert 'inter-latin.woff2' in response.text
+    assert 'inter-latin.woff2' not in response.text
     assert "unsafe-inline" not in csp
     assert 'content=\'{"includeIndicatorStyles":false}\'' in response.text
     assert response.text.index('name="htmx-config"') < response.text.index("htmx-2.0.4.min.js")
