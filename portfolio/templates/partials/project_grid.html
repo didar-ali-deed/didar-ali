@@ -1,4 +1,4 @@
-{% macro render_project_card(project, sizes_attr, is_marquee=false, is_clone=false, is_lcp=false) %}
+{% macro render_project_card(project, sizes_attr, is_marquee=false, is_clone=false, is_lcp=false, is_featured=false) %}
   <article class="project-card{% if is_marquee %} marquee-card{% endif %}">
     <div class="project-preview">
       <div class="project-cover">{% if project.image %}<img
@@ -6,7 +6,7 @@
           srcset="{{ project.image|asset_variant(360) }} 360w, {{ project.image|asset_variant(540) }} 540w, {{ project.image|asset_variant(680) }} 680w, {{ project.image|asset }} 960w"
           sizes="{{ sizes_attr }}"
           alt="{{ project.title }} project thumbnail" width="960" height="540"
-          loading="{{ 'eager' if is_lcp else 'lazy' }}"{% if is_lcp %} fetchpriority="high"{% endif %} decoding="async">{% else
+          loading="{{ 'eager' if is_lcp or is_featured else 'lazy' }}"{% if is_lcp %} fetchpriority="high"{% endif %} decoding="async">{% else
         %}<span class="project-placeholder" aria-hidden="true">⌘</span>{% endif %}{% if project.demo %}<span class="demo-badge">Live Demo</span>{% endif %}</div><span class="preview-hint"
         aria-hidden="true">View project ↗</span>
     </div>
@@ -47,7 +47,7 @@
 {% else %}
 <div class="project-grid featured-project-grid" aria-label="Featured projects">
   {% for project in filtered_projects %}
-  {{ render_project_card(project, "(max-width: 640px) 92vw, (max-width: 1023px) 45vw, 360px", is_lcp=loop.first) }}
+  {{ render_project_card(project, "(max-width: 640px) 92vw, (max-width: 1023px) 45vw, 360px", is_lcp=loop.first, is_featured=true) }}
   {% endfor %}
 </div>
 {% endif %}

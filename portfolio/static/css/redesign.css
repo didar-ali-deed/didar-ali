@@ -231,14 +231,14 @@ input::placeholder, textarea::placeholder { color: #757575; }
 .project-card:nth-child(4) { animation-delay: .18s; }
 .project-card:nth-child(5) { animation-delay: .24s; }
 .project-card:nth-child(6) { animation-delay: .3s; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes portrait-arrive { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes rise-in { from { opacity: 1; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes portrait-arrive { from { opacity: 1; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes ambient-shift { from { background-position: 0 0, 0 0; } to { background-position: 0 20px, 0 0; } }
 @supports (animation-timeline: view()) {
   .portfolio-page > section:not(.hero-section) { animation: section-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 22%; }
   .project-card { animation: card-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 24%; }
-  @keyframes section-reveal { from { opacity: .45; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes card-reveal { from { opacity: .45; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes section-reveal { from { opacity: 1; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes card-reveal { from { opacity: 1; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 }
 @media (max-width: 980px) {
   .desktop-nav { gap: 10px; }
