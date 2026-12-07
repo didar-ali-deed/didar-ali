@@ -47,7 +47,7 @@ async def security_headers(request: Request, call_next):
         page_path.startswith("/static/")
         or page_path in {
             "/api/projects", "/robots.txt", "/sitemap.xml",
-            "/googlef2d797e53aa5a1b2.html",
+            "/googled76449e602f2ddd6.html",
         }
     ):
         csrf_token = request.cookies.get("csrf_token", "")
@@ -241,6 +241,6 @@ def robots():
     return Response("User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: " + settings.site_url.rstrip("/") + "/sitemap.xml\n", media_type="text/plain")
 
 
-@app.get("/googlef2d797e53aa5a1b2.html")
+@app.get("/googled76449e602f2ddd6.html")
 def google_verification():
-    return FileResponse(ROOT / "portfolio/static/assets/googlef2d797e53aa5a1b2.html", media_type="text/html")
+    return FileResponse(ROOT / "portfolio/static/assets/googled76449e602f2ddd6.html", media_type="text/html")
