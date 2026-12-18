@@ -533,3 +533,12 @@ input:focus, textarea:focus {
     transition-duration: .01ms !important;
   }
 }
+
+/* Keep the two Interactive Demo cards aligned to the same width. */
+#demo .demo-project-link,
+#demo .demo-disclosure {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
