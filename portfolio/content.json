@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Didar Ali",
-    "roleLine": "AI & Data Engineer · Python Developer · Data Analyst",
+    "roleLine": "Artificial Intelligence and Machine Learning Engineer · Data Engineer · Python Developer · Data Analyst",
     "location": "Rawalpindi, Pakistan",
     "email": "didarali1129@gmail.com",
     "phone": "+92 345 0698861",
@@ -37,7 +37,8 @@
     ],
     "valueProposition": "Building Intelligent Data Systems",
     "heroSummary": "I develop practical software and data solutions across machine learning, data engineering, business analytics, and Python-based application development. My work spans data preparation, ETL pipelines, analytical reporting, predictive modeling, and backend systems.",
-    "featuredResume": "/resumes/Didar_Ali_AI_ML_Engineer_Resume.pdf"
+    "featuredResume": "/resumes/Didar_Ali_AI_ML_Engineer_Resume.pdf",
+    "heroRoleLine": "AI & Data Engineer · Python Developer · Data Analyst"
   },
   "experience": [
     {
