@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Didar Ali | Machine Learning Engineer &amp; Python Developer{% endblock %}
-{% block meta_description %}Didar Ali is a Machine Learning Engineer, Python Developer, and Data Engineer building practical software, pipelines, analytics, and published speech research.{% endblock %}
+{% block meta_description %}Didar Ali is an AI and Data Engineer building machine learning systems, data pipelines, analytics, and Python applications.{% endblock %}
 {% block structured_data %}
 <script type="application/ld+json">
 {
@@ -41,7 +41,8 @@
         <p class="eyebrow hero-kicker"><span class="pill-dot" aria-hidden="true"></span>{{ profile.availability }}</p>
         {% set title_words = profile.valueProposition.split(' ') %}
         <h1 class="hero-title" aria-label="{{ profile.valueProposition }}"><span>{{ title_words[0] }}</span> <span class="title-accent">{{ title_words[1:]|join(' ') }}</span></h1>
-        <p class="hero-identification">{{ profile.roleLine|replace(' · ', ', ') }}</p>
+        <p class="hero-identification">{{ profile.heroRoleLine|default(profile.roleLine|replace(' · ', ', ')) }}</p>
+        <span class="visually-hidden">Professional roles: {{ profile.roleLine|replace(' · ', ', ') }}</span>
         <p class="hero-summary">{{ profile.heroSummary }}</p>
         <div class="hero-actions">
           <a href="#projects" class="button button-primary">View Projects <span aria-hidden="true">↗</span></a>
