@@ -1,187 +1,373 @@
-# Didar Ali — Developer Portfolio
+<!-- ========================================================= -->
+<!--                    DIDAR ALI · README                    -->
+<!-- ========================================================= -->
 
-A server-rendered personal portfolio built with **FastAPI, Jinja2, and HTMX**. It presents selected work across data engineering, analytics, applied machine learning, and Python development, with project detail pages, downloadable CVs, a contact form, and an optional interactive sentiment-analysis demo.
+<p align="center">
+  <img src="portfolio/static/assets/og-image.jpg" alt="Didar Ali — AI, Data Engineering and Python Portfolio" width="100%">
+</p>
 
-- **Live portfolio:** https://didar-ali.vercel.app
-- **GitHub:** https://github.com/didar-ali-deed
-- **LinkedIn:** https://linkedin.com/in/didar-ali-deed
+<h1 align="center">Didar Ali</h1>
 
-## What it includes
+<p align="center">
+  <strong>AI &amp; Data Engineer · Python Developer · Data Analyst</strong>
+</p>
 
-- **Server-rendered pages:** FastAPI routes and Jinja2 templates for the homepage, project index, and individual project pages.
-- **Structured portfolio content:** Projects, experience, education, skills, certifications, and profile details are maintained in `portfolio/content.json` and validated with Pydantic at application startup.
-- **Progressive project filtering:** Self-hosted HTMX 2.0.4 updates project results without a full-page reload; normal links remain available as a fallback.
-- **Appearance:** A centered single-column page flow with a two-column introduction, education/certification, and contact layouts that stack on mobile. Near-black and orange styling uses a consistent dark theme.
-- **Interface design:** Near-black and charcoal surfaces, orange accents, Space Grotesk / Inter / JetBrains Mono font stacks, fine borders, restrained gradients, project previews, scroll reveals, and reduced-motion-aware transitions.
-- **Contact form:** Input validation, CSRF protection, an IP-based submission limit, and email delivery through Resend or SMTP.
-- **Browser-based sentiment demo:** A compact TinyBERT SST-2 model runs client-side through Transformers.js. Its ONNX weights are about 18 MB, downloaded only when the visitor first runs the demo; text stays in the browser.
-- **Security defaults:** Production requires an HTTPS `SITE_URL`; POST forms validate a CSRF token; responses include CSP and standard security headers.
-- **Optional server-side inference endpoint:** `POST /api/demo/sentiment`, enabled when the optional ML dependencies are installed.
-- **Search and discovery:** XML sitemap, robots.txt, canonical URLs, Open Graph metadata, and JSON-LD structured data.
+<p align="center">
+  Building practical machine-learning systems, reliable data pipelines, analytical products, and Python applications.
+</p>
+
+<p align="center">
+  <a href="https://didar-ali.vercel.app"><img src="https://img.shields.io/badge/Live_Portfolio-Visit-ff8a3d?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit live portfolio"></a>
+  <a href="https://github.com/didar-ali-deed/didar-ali/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/didar-ali-deed/didar-ali/ci.yml?branch=main&style=for-the-badge&label=CI&logo=githubactions" alt="CI status"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11 or newer"></a>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"></a>
+</p>
+
+<p align="center">
+  <a href="https://linkedin.com/in/didar-ali-deed">LinkedIn</a> ·
+  <a href="mailto:didarali1129@gmail.com">Email</a> ·
+  <a href="https://github.com/didar-ali-deed">GitHub Profile</a> ·
+  <a href="https://didar-ali.vercel.app">Portfolio</a>
+</p>
+
+---
+
+## About
+
+I am a Computer Systems Engineering graduate from **UET Peshawar**, working across artificial intelligence and machine learning, data engineering, Python development, and data analytics.
+
+This repository contains the source code for my personal portfolio. It presents selected projects, professional experience, education, certifications, published research, and ways to get in touch. The site is designed to be fast, responsive, accessible, and straightforward to maintain.
+
+<p align="center">
+  <a href="https://didar-ali.vercel.app/resumes/Didar_Ali_AI_ML_Engineer_Resume.pdf">AI / ML Engineer CV</a> ·
+  <a href="https://didar-ali.vercel.app/resumes/Didar_Ali_Data_Analyst_Resume.pdf">Data Analyst CV</a> ·
+  <a href="https://didar-ali.vercel.app/resumes/Didar_Ali_Python_Software_Engineer_CV.pdf">Python Developer CV</a>
+</p>
+
+## Featured work
+
+A selection of projects featured on the live portfolio. Open each repository for implementation details and source code.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/didar-ali-deed/nyc-taxi-pulse">
+        <img src="portfolio/static/assets/projects/nyc-taxi-analytics.webp" alt="NYC Taxi Pulse analytics dashboard" width="100%">
+        <strong>NYC Taxi Pulse ↗</strong>
+      </a>
+      <br>
+      Python · SQL · SQLite · Power BI
+      <br>
+      An end-to-end analysis of public taxi trips, with data validation, a relational star schema, and BI reporting.
+      <br>
+      <sub><strong>1M</strong> validated trips · <strong>$27.30M</strong> recorded revenue</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/didar-ali-deed/advanced-data-analytics-ml-pipeline">
+        <img src="portfolio/static/assets/projects/uci-retail-observatory.webp" alt="UCI Retail Observatory dashboard" width="100%">
+        <strong>UCI Retail Observatory ↗</strong>
+      </a>
+      <br>
+      Python · SQL · Scikit-learn · Power BI
+      <br>
+      A 25-stage retail data pipeline with strict validation, business analysis, and leakage-aware sales forecasting.
+      <br>
+      <sub><strong>1.04M</strong> accepted rows · <strong>8.1%</strong> lower holdout MAE than baseline</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/didar-ali-deed/Identity-Verification-System">
+        <img src="portfolio/static/assets/projects/identity-verification.webp" alt="Identity verification system project" width="100%">
+        <strong>Identity Verification System ↗</strong>
+      </a>
+      <br>
+      FastAPI · PostgreSQL · Celery · OCR · Biometrics
+      <br>
+      A multi-stage KYC workflow combining document extraction, face matching, liveness checks, policy rules, and audit records.
+      <br>
+      <sub><strong>10</strong> workflow stages · <strong>9</strong> PostgreSQL audit tables</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/didar-ali-deed/Vocal-Sentiment-SER">
+        <img src="portfolio/static/assets/projects/speech-emotion-recognition.webp" alt="Speech emotion recognition project" width="100%">
+        <strong>Speech Emotion Recognition ↗</strong>
+      </a>
+      <br>
+      Python · PyTorch · Wav2Vec2 · Transformers
+      <br>
+      A speech emotion recognition pipeline using transformer audio representations, with evaluation and deployable inference.
+      <br>
+      <sub><strong>79.01%</strong> reported accuracy · Published research</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://didar-ali.vercel.app/#projects"><strong>Explore all projects on the portfolio →</strong></a>
+</p>
+
+> **Data note:** NovaCart E-Commerce Analytics is a synthetic-data case study. Its financial figures are illustrative, not real business results.
+
+## What the portfolio includes
+
+| Area | Details |
+|---|---|
+| Portfolio pages | Responsive homepage, project index, and individual project case studies |
+| Structured content | Projects, skills, experience, education, certifications, and profile data in `portfolio/content.json`, validated at startup |
+| Project discovery | Tag-based filtering with HTMX partial updates and regular-link fallback |
+| Interactive demo | In-browser TinyBERT SST-2 sentiment classifier; the model is downloaded on first use |
+| Contact | Validated contact form with CSRF protection, spam honeypot, rate limiting, and Resend or SMTP delivery |
+| Search visibility | Sitemap, robots.txt, canonical URLs, Open Graph metadata, and JSON-LD structured data |
+| Security | Content Security Policy, secure cookie settings in production, and standard HTTP security headers |
+| Performance and accessibility | Self-hosted assets, responsive layouts, keyboard focus styles, and reduced-motion support |
 
 ## Tech stack
 
-| Area | Technologies |
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Jinja2-B41717?style=flat-square&logo=jinja&logoColor=white" alt="Jinja2">
+  <img src="https://img.shields.io/badge/HTMX-3366CC?style=flat-square&logo=htmx&logoColor=white" alt="HTMX">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111111" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white" alt="Pydantic">
+  <img src="https://img.shields.io/badge/ONNX_Runtime-005CED?style=flat-square&logo=onnx&logoColor=white" alt="ONNX Runtime">
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
+</p>
+
+| Layer | Technologies |
 |---|---|
 | Backend | Python 3.11+, FastAPI, Uvicorn |
 | Templates and interactions | Jinja2, HTMX |
-| Data validation | Pydantic |
+| Data and validation | JSON, Pydantic |
 | Frontend | HTML, CSS, JavaScript |
-| Machine learning demo | Transformers.js, ONNX Runtime Web, TinyBERT SST-2 |
-| Optional server-side ML | Transformers, PyTorch, configurable DistilBERT |
-| Email | Resend API or SMTP |
-| Deployment | Render (native Python runtime), Vercel |
-
-## Project structure
-
-```text
-.
-├── app.py
-├── portfolio/
-│   ├── content.json
-│   ├── data.py
-│   ├── settings.py
-│   ├── services/
-│   │   ├── contact.py
-│   │   ├── feeds.py
-│   │   └── ml_demo.py
-│   ├── templates/
-│   └── static/
-│       ├── assets/       # Profile, project, certificate, and resume files used by the portfolio
-│       ├── css/          # Design tokens, global styles, components, and responsive layout overrides
-│       ├── js/           # Navigation, HTMX, and the interactive sentiment demo
-│       └── vendors/      # Self-hosted sentiment inference runtime
-├── tests/
-├── .env.example
-├── .python-version
-├── pyproject.toml
-├── render.yaml
-└── requirements.txt
-```
+| Browser ML demo | Transformers.js, ONNX Runtime Web, TinyBERT SST-2 |
+| Optional server-side ML | Transformers, PyTorch, configurable DistilBERT model |
+| Email delivery | Resend API or SMTP |
+| Hosting | Vercel, Render |
 
 ## Run locally
 
-**Requirements:** Python 3.11 or newer.
+### Requirements
 
-1. Clone the repository:
+- Python **3.11 or newer**
+- Git
 
-   ```bash
-   git clone https://github.com/didar-ali-deed/didar-ali.git
-   cd didar-ali
-   ```
+### 1. Clone the repository
 
-2. Create and activate a virtual environment:
+```bash
+git clone https://github.com/didar-ali-deed/didar-ali.git
+cd didar-ali
+```
 
-   ```bash
-   python -m venv .venv
+### 2. Create a virtual environment
 
-   # Windows PowerShell
-   .venv\Scripts\Activate.ps1
+```bash
+python -m venv .venv
 
-   # macOS / Linux
-   source .venv/bin/activate
-   ```
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 
-3. Install dependencies and start the development server:
+# macOS / Linux
+source .venv/bin/activate
+```
 
-   ```bash
-   python -m pip install -r requirements.txt
-   uvicorn app:app --reload
-   ```
+### 3. Install dependencies
 
-4. Open http://127.0.0.1:8000.
+```bash
+python -m pip install -r requirements.txt
+```
 
-The project browser supports filters such as `/projects?tag=ml`, `/projects?tag=data`, `/projects?tag=data-eng`, and `/projects?tag=python`.
+### 4. Configure the environment
+
+Copy the example file:
+
+```bash
+# Windows PowerShell
+Copy-Item .env.example .env
+
+# macOS / Linux
+cp .env.example .env
+```
+
+Set at least the local canonical URL:
+
+```dotenv
+SITE_URL=http://localhost:8000
+```
+
+Configure contact email delivery only when you want the contact form to send messages. See [Configuration](#configuration) for the available variables.
+
+### 5. Start the development server
+
+```bash
+uvicorn app:app --reload
+```
+
+Open **http://127.0.0.1:8000**.
+
+Project filters are available through URLs such as:
+
+- `/projects?tag=ml`
+- `/projects?tag=data`
+- `/projects?tag=data-eng`
+- `/projects?tag=python`
 
 ## Configuration
 
-Copy the example environment file:
-
-```bash
-# macOS / Linux
-cp .env.example .env
-
-# Windows PowerShell
-Copy-Item .env.example .env
-```
-
-Configure the values required by your deployment:
+The application reads environment variables from the deployment environment and, for local development, from `.env`.
 
 | Variable | Purpose |
 |---|---|
-| `SITE_URL` | Canonical origin. Use `http://localhost:8000` locally and set the public HTTPS origin in production. Production startup fails if it is missing or invalid. |
-| `CONTACT_TO` | Destination email address for contact submissions. |
-| `RESEND_API_KEY` | Optional Resend API key. When configured, Resend takes precedence over SMTP. |
-| `CONTACT_FROM` | Sender identity accepted by Resend. |
-| `SMTP_HOST`, `SMTP_PORT` | SMTP server and port when using SMTP delivery on a host that permits outbound SMTP. |
-| `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP credentials. Use an app password where the provider requires one. |
-| `SMTP_FROM` | Sender address for SMTP (and fallback sender identity). |
-| `SECURE_COOKIES` | Forced on in production; configurable for local HTTPS development. |
-| `SENTIMENT_MODEL` | Optional Hugging Face model identifier for server-side sentiment inference. |
+| `SITE_URL` | Canonical site origin. Use `http://localhost:8000` locally; production requires a public HTTPS origin without a path. |
+| `CONTACT_TO` | Destination email address for contact-form messages. |
+| `RESEND_API_KEY` | Optional Resend API key. When configured, Resend is preferred over SMTP. |
+| `CONTACT_FROM` | Sender identity used with Resend. |
+| `SMTP_HOST`, `SMTP_PORT` | SMTP server hostname and port when using SMTP delivery. |
+| `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP credentials. Use an app password where required by your provider. |
+| `SMTP_FROM` | Sender address for SMTP delivery. |
+| `SECURE_COOKIES` | Enables secure cookies; production hosting enforces this setting. |
+| `SENTIMENT_MODEL` | Hugging Face model identifier for optional server-side sentiment inference. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional Upstash Redis credentials for rate limiting across serverless cold starts. |
 
-Do not commit `.env`, API keys, SMTP credentials, or other secrets. The browser-based homepage demo does not require server-side PyTorch or Transformers packages.
+Never commit `.env`, API keys, SMTP credentials, or other secrets.
 
-## API and routes
+The homepage sentiment demo runs in the visitor's browser and does **not** require the optional server-side ML dependencies.
 
-| Route | Method | Description |
+## Routes and API
+
+| Route | Method | Purpose |
 |---|---|---|
 | `/` | GET | Portfolio homepage |
-| `/projects` | GET | Project index with optional tag filter |
-| `/projects/{number}` | GET | Project detail page |
+| `/projects` | GET | Project index with optional tag filtering |
+| `/projects/{number}` | GET | Individual project case study |
 | `/api/projects` | GET | Filtered project data as JSON |
 | `/contact` | POST | Validate and deliver a contact message |
-| `/api/demo/sentiment` | POST | Optional server-side sentiment inference |
+| `/api/demo/sentiment` | POST | Optional server-side sentiment prediction |
 | `/sitemap.xml` | GET | XML sitemap |
-| `/robots.txt` | GET | Crawler directives and sitemap location |
+| `/robots.txt` | GET | Crawler rules and sitemap location |
 
-Example:
+Example request:
 
 ```bash
 curl "http://127.0.0.1:8000/api/projects?tag=ml"
 ```
 
-## Tests
+## Optional server-side ML support
 
-Install the test dependencies and run pytest:
+The interactive homepage uses a client-side TinyBERT SST-2 model. The separate `POST /api/demo/sentiment` endpoint uses the optional server-side ML dependencies.
 
-```bash
-python -m pip install -e ".[test]"
-pytest
-```
-
-## Deployment
-
-### Render (native Python)
-
-The included `render.yaml` configures a native Python web service on Render's Free plan.
-
-- **Build command:** `pip install -r requirements.txt`
-- **Start command:** `uvicorn app:app --host 0.0.0.0 --port $PORT`
-- **Health check:** `/`
-- **Python version:** Read from `.python-version`.
-
-Set the required environment variables in the Render dashboard, especially `SITE_URL` (your Render HTTPS URL) and `CONTACT_TO`. Configure `RESEND_API_KEY` and `CONTACT_FROM` if you want the contact form to send email through Resend. Render Free web services spin down after 15 minutes without inbound traffic and can take about a minute to wake up. Free instances are suitable for demos and hobby projects, not always-on production hosting.
-
-Render Free web services block outbound SMTP ports commonly used by SMTP providers (465 and 587). Use the Resend API over HTTPS for contact-form email on Render Free.
-
-### Vercel
-
-`vercel.json` configures the project for Vercel's FastAPI runtime. Set `SITE_URL` and the contact/email environment variables in the project settings.
-
-GitHub Pages is not a direct deployment target for this application because it serves static files and does not run the FastAPI backend.
-
-The contact endpoint is limited to 5 submissions per hour per client IP; the optional sentiment API is limited to 10 requests per minute. The limiter is process-local, so deployments that run multiple instances should also apply a shared store or edge firewall rule.
-
-## Notes on the sentiment demo
-
-The homepage demo downloads the [TinyBERT SST-2 model](https://huggingface.co/JustMon1kAa/bert-tiny-sst2-homework) in the visitor's browser. Its ONNX weights are about 17.6 MB, plus tokenizer and model metadata, reducing the initial model download from roughly 70 MB. The pinned model revision is configured in `portfolio/static/js/sentiment-demo.js`. The optional server-side endpoint is separate, uses `SENTIMENT_MODEL`, and requires the `ml` extra:
+Install them with:
 
 ```bash
 python -m pip install -e ".[ml]"
 ```
 
-The model card reports 76.4% accuracy on SST-2 validation data and describes TinyBERT as an educational experiment for short English movie reviews. The sentiment result is a model prediction, not a professional assessment of a person's emotional state.
+The server-side model is configured with `SENTIMENT_MODEL` and defaults to `distilbert-base-uncased-finetuned-sst-2-english`.
+
+### About the browser demo
+
+The browser demo downloads the [TinyBERT SST-2 model](https://huggingface.co/JustMon1kAa/bert-tiny-sst2-homework) on first use. Its ONNX weights are approximately **17.6 MB**, plus tokenizer and model metadata. The model revision is pinned in `portfolio/static/js/sentiment-demo.js`.
+
+The model card reports **76.4% accuracy** on SST-2 validation data and describes the model as an educational experiment for short English movie reviews. Predictions are illustrative sentiment classifications, not professional assessments of a person's emotional state.
+
+## Tests and quality checks
+
+Install the test tools and run the suite:
+
+```bash
+python -m pip install pytest httpx
+python -m pytest -q
+```
+
+GitHub Actions runs the test suite and a Lighthouse job for performance, accessibility, and SEO budgets on pushes and pull requests targeting `main`.
+
+## Deployment
+
+### Vercel
+
+The repository includes `vercel.json` for the FastAPI application.
+
+1. Import this GitHub repository into Vercel.
+2. Set `SITE_URL` to the production HTTPS origin.
+3. Configure `CONTACT_TO` and your preferred email provider variables if the contact form should deliver messages.
+4. Deploy.
+
+### Render
+
+The repository includes `render.yaml` for a native Python web service.
+
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `uvicorn app:app --host 0.0.0.0 --port $PORT`
+- **Health check:** `/`
+- **Python version:** Read from `.python-version`
+
+Set `SITE_URL` to the public Render HTTPS origin and configure the contact email variables in the Render dashboard.
+
+Render's free web services do not support common outbound SMTP ports such as 465 and 587. Use the Resend API over HTTPS for contact email on Render Free.
+
+### Rate limiting
+
+The contact endpoint allows **5 submissions per hour** per client IP. The optional server-side sentiment endpoint allows **10 requests per minute**. Rate limiting uses process-local state unless Upstash Redis is configured; multi-instance deployments should use a shared store or an edge firewall rule.
+
+> GitHub Pages is not a direct deployment target because it serves static files and cannot run the FastAPI backend.
+
+## Repository structure
+
+```text
+.
+├── app.py
+├── portfolio/
+│   ├── content.json             # Portfolio content and project data
+│   ├── data.py                  # Content loading and validation
+│   ├── settings.py              # Environment-backed settings
+│   ├── security.py              # CSRF and request-rate protection
+│   ├── services/
+│   │   ├── contact.py           # Contact email delivery
+│   │   ├── feeds.py             # Sitemap generation
+│   │   └── ml_demo.py           # Optional server-side inference
+│   ├── templates/               # Jinja2 pages and partials
+│   └── static/
+│       ├── assets/              # Images, certificates, and CV files
+│       ├── css/                 # Design tokens, components, responsive styles
+│       ├── js/                  # Navigation, HTMX, and sentiment demo
+│       └── vendors/             # Self-hosted browser ML runtime
+├── tests/
+├── .github/workflows/ci.yml
+├── .env.example
+├── .python-version
+├── pyproject.toml
+├── render.yaml
+├── requirements.txt
+└── vercel.json
+```
+
+## Published research
+
+**Vocal Sentiments: Transformer Based Speech Emotion Recognition**  
+*VFAST Transactions on Software Engineering · 2025*
+
+The paper explores Wav2Vec2 contextual audio representations for speech emotion recognition and reports **79% accuracy**.
+
+- [Read the publication](https://www.vfast.org/journals/index.php/VTSE/article/view/2174)
+- [DOI: 10.21015/vtse.v13i3.2174](https://doi.org/10.21015/vtse.v13i3.2174)
+- [View the implementation](https://github.com/didar-ali-deed/Vocal-Sentiment-SER)
+
+## Connect
+
+<p align="center">
+  <a href="https://didar-ali.vercel.app"><strong>Portfolio</strong></a> ·
+  <a href="https://linkedin.com/in/didar-ali-deed"><strong>LinkedIn</strong></a> ·
+  <a href="https://github.com/didar-ali-deed"><strong>GitHub</strong></a> ·
+  <a href="mailto:didarali1129@gmail.com"><strong>Email</strong></a>
+</p>
+
+<p align="center">
+  <sub>Based in Rawalpindi, Pakistan · Open to relocation and professional opportunities</sub>
+</p>
+
+---
 
 ## License
 
-No license file is currently included. Unless a license is added, the repository should be treated as having all rights reserved; do not assume the source is open for reuse.
+No license file is currently included. Unless a license is added, all rights are reserved; do not assume that the source code is open for reuse.
