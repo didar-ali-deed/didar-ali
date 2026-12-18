@@ -41,7 +41,7 @@
         <p class="eyebrow hero-kicker"><span class="pill-dot" aria-hidden="true"></span>{{ profile.availability }}</p>
         {% set title_words = profile.valueProposition.split(' ') %}
         <h1 class="hero-title" aria-label="{{ profile.valueProposition }}"><span>{{ title_words[0] }}</span> <span class="title-accent">{{ title_words[1:]|join(' ') }}</span></h1>
-        <p class="hero-identification">{{ profile.roleLine|replace(' · ', ', ') }}</p>
+        <p class="hero-identification" aria-label="{{ profile.roleLine|replace(' · ', ', ') }}">{{ profile.heroRoleLine|default(profile.roleLine|replace(' · ', ', ')) }}</p>
         <p class="hero-summary">{{ profile.heroSummary }}</p>
         <div class="hero-actions">
           <a href="#projects" class="button button-primary">View Projects <span aria-hidden="true">↗</span></a>
