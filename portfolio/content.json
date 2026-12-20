@@ -833,6 +833,74 @@
       "disciplines": [],
       "repository": "https://github.com/didar-ali-deed/virtual-file-system",
       "image": "/projects/logos/virtual-fs.svg"
+    },
+    {
+      "title": "HostelDesk",
+      "metaDescription": "A Dockerized hostel management application with resident and room operations, payment receipts, financial ledger controls, audit trails, and staff role-based access.",
+      "type": "Full-Stack Python · Business Operations Software",
+      "description": "Designed and developed a hostel operations platform that brings resident records, room and bed allocation, rent collection, payment receipts, financial tracking, and staff access control into one application.",
+      "impact": "Hostel operations · financial ledger · payment receipts · multi-user RBAC",
+      "outcome": "A role-aware hostel management system with auditable financial workflows and persistent data.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Docker",
+        "HTML",
+        "JavaScript",
+        "Role-Based Access Control",
+        "Financial Ledger"
+      ],
+      "disciplines": [
+        "Python Development",
+        "Data Engineering"
+      ],
+      "repository": "https://github.com/didar-ali-deed/hostel",
+      "demoNote": "The application is currently provided as a private/local deployment rather than a public demo. Contact me to discuss the project or arrange a walkthrough.",
+      "bullets": [
+        "Built resident, room, and bed management workflows for day-to-day hostel operations.",
+        "Implemented payment recording, compact payment receipts, rent tracking, and financial ledger workflows.",
+        "Added audit-oriented controls and safeguards for sensitive financial operations.",
+        "Introduced individual staff accounts with Owner/Admin, Manager, Accountant, and Receptionist roles, enforced by backend authorization.",
+        "Packaged the application with Docker Compose and persistent database storage."
+      ],
+      "caseStudy": {
+        "problem": "Hostel operations often spread resident information, room occupancy, rent collection, receipts, and staff responsibilities across separate records and manual processes, making day-to-day tracking and financial accountability harder.",
+        "approach": "Developed a centralized FastAPI application with persistent SQLite storage, Docker-based deployment, role-aware staff access, and dedicated operational and financial workflows. Existing records are retained through additive database changes.",
+        "architecture": [
+          {
+            "stage": "01",
+            "title": "Operations Interface",
+            "detail": "Provide staff-facing workflows for resident records, room occupancy, and hostel administration."
+          },
+          {
+            "stage": "02",
+            "title": "FastAPI Application",
+            "detail": "Validate requests and coordinate resident, room, payment, and staff-account operations."
+          },
+          {
+            "stage": "03",
+            "title": "Persistent Data Layer",
+            "detail": "Store hostel records and financial activity in a persistent SQLite database."
+          },
+          {
+            "stage": "04",
+            "title": "Financial Workflows",
+            "detail": "Track payments and rent, generate receipts, and maintain auditable financial operations."
+          },
+          {
+            "stage": "05",
+            "title": "Staff Access Control",
+            "detail": "Apply role-based permissions for Owner/Admin, Manager, Accountant, and Receptionist accounts."
+          },
+          {
+            "stage": "06",
+            "title": "Containerized Deployment",
+            "detail": "Run the application through Docker Compose with persistent data storage."
+          }
+        ],
+        "result": "Delivered a unified hostel management application covering resident and room operations, payment receipts, financial tracking, and staff access control. The repository includes automated tests and a production Docker configuration."
+      }
     }
   ],
   "skillGroups": [
